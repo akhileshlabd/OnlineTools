@@ -187,8 +187,8 @@
 
     <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
     <details class="p-3 bg-light rounded border mb-2">
-        <summary class="fw-bold" style="cursor:pointer;">How do I edit or replace existing text in a PDF?</summary>
-        <p class="mt-2 text-muted mb-0">Because PDFs store text as fixed-position glyphs rather than flowing paragraphs, the cleanest browser-native method is <strong>Whiteout + Text</strong>: draw a Whiteout rectangle over the outdated word or number, then click <em>Text</em> to type the replacement cleanly on top.</p>
+        <summary class="fw-bold" style="cursor:pointer;">How does Smart PDF Reconstruction make existing PDF text editable?</summary>
+        <p class="mt-2 text-muted mb-0">When you upload a PDF, Free Qube extracts every text run and its exact coordinates via <code>PDF.js</code>, preserves all photos, logos, and borders in place, and converts text lines into live editable text boxes—so you can double-click and edit words directly.</p>
     </details>
     <details class="p-3 bg-light rounded border mb-2">
         <summary class="fw-bold" style="cursor:pointer;">Can I fill out PDF forms that don't have clickable fields?</summary>
@@ -228,11 +228,11 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentPage = 1;
     let totalPages = 1;
     let activeTool = 'select';
-    let pageStates = {}; // { pageNum: fabricJSON }
+    let pageStates = {};   // { pageNum: fabricJSON }
+    let pageBgUrls = {};   // { pageNum: cleanNonTextBgDataUrl }
     let undoStack = [];
     const RENDER_SCALE = 1.4;
 
-    // File upload handlers
     dropZone.addEventListener('click', () => fileInput.click());
     dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-danger', 'bg-white'); });
     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-danger', 'bg-white'));
@@ -246,18 +246,16 @@ document.addEventListener('DOMContentLoaded', function() {
         fileInput.value = '';
     });
 
-    // Built-in Templates
     document.querySelectorAll('.template-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-            const tpl = btn.getAttribute('data-tpl');
-            await createTemplatePdf(tpl);
+            await createTemplatePdf(btn.getAttribute('data-tpl'));
         });
     });
 
     async function createTemplatePdf(tpl) {
         const { PDFDocument, StandardFonts, rgb } = PDFLib;
         const doc = await PDFDocument.create();
-        const page = doc.addPage([595.28, 841.89]); // A4
+        const page = doc.addPage([595.28, 841.89]);
         const font = await doc.embedFont(StandardFonts.Helvetica);
         const bold = await doc.embedFont(StandardFonts.HelveticaBold);
 
@@ -275,14 +273,14 @@ document.addEventListener('DOMContentLoaded', function() {
             page.drawText('Qty', { x: 340, y: 643, size: 10, font: bold, color: rgb(0.1, 0.1, 0.1) });
             page.drawText('Amount', { x: 470, y: 643, size: 10, font: bold, color: rgb(0.1, 0.1, 0.1) });
             page.drawLine({ start: { x: 45, y: 580 }, end: { x: 550, y: 580 }, thickness: 0.5, color: rgb(0.8, 0.8, 0.8) });
-            page.drawText('Total Due: $0.00', { x: 430, y: 530, size: 13, font: bold, color: rgb(0.08, 0.24, 0.45) });
+            page.drawText('Total Due: /bin/zsh.00', { x: 430, y: 530, size: 13, font: bold, color: rgb(0.08, 0.24, 0.45) });
             fileName = 'invoice_edited.pdf';
         } else if (tpl === 'letter') {
             page.drawLine({ start: { x: 50, y: 770 }, end: { x: 545, y: 770 }, thickness: 2, color: rgb(0.1, 0.5, 0.35) });
             page.drawText('YOUR ORGANIZATION NAME', { x: 50, y: 785, size: 16, font: bold, color: rgb(0.1, 0.5, 0.35) });
-            page.drawText('Date: ____________', { x: 50, y: 730, size: 11, font: font, color: rgb(0.2, 0.2, 0.2) });
+            page.drawText('Date: December 24, 2026', { x: 50, y: 730, size: 11, font: font, color: rgb(0.2, 0.2, 0.2) });
             page.drawText('Dear Recipient,', { x: 50, y: 690, size: 11, font: bold, color: rgb(0.1, 0.1, 0.1) });
-            page.drawText('Click Text in the toolbar above to write your letter content here.', { x: 50, y: 660, size: 11, font: font, color: rgb(0.45, 0.45, 0.45) });
+            page.drawText('Double-click any line of text on this template to customize your letter.', { x: 50, y: 660, size: 11, font: font, color: rgb(0.35, 0.35, 0.35) });
             fileName = 'letter_edited.pdf';
         } else {
             fileName = 'new_document.pdf';
@@ -305,6 +303,7 @@ document.addEventListener('DOMContentLoaded', function() {
         rawPdfBytes = bytes;
         fileName = outName;
         pageStates = {};
+        pageBgUrls = {};
         undoStack = [];
         pdfJsDoc = await pdfjsLib.getDocument({ data: rawPdfBytes.slice(0) }).promise;
         totalPages = pdfJsDoc.numPages;
@@ -314,9 +313,23 @@ document.addEventListener('DOMContentLoaded', function() {
         await renderCurrentPage();
     }
 
-    async function renderCurrentPage() {
-        document.getElementById('pageIndicator').textContent = `Page ${currentPage} of ${totalPages}`;
-        const page = await pdfJsDoc.getPage(currentPage);
+    function rgbToHex(r, g, b) {
+        return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
+    }
+
+    function hexToRgbNorm(hex) {
+        const clean = (hex || '#111827').replace('#', '');
+        const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+        return {
+            r: ((num >> 16) & 255) / 255,
+            g: ((num >> 8) & 255) / 255,
+            b: (num & 255) / 255
+        };
+    }
+
+    // Smart PDF Reconstruction: separates non-text images/graphics from text, keeping images at exact coordinates
+    async function reconstructPage(pageNum) {
+        const page = await pdfJsDoc.getPage(pageNum);
         const viewport = page.getViewport({ scale: RENDER_SCALE });
 
         const bgCanvas = document.createElement('canvas');
@@ -327,26 +340,130 @@ document.addEventListener('DOMContentLoaded', function() {
         bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
         await page.render({ canvasContext: bgCtx, viewport: viewport }).promise;
 
-        const bgDataUrl = bgCanvas.toDataURL('image/png');
-        fabricCanvas.clear();
-        fabricCanvas.setWidth(viewport.width);
-        fabricCanvas.setHeight(viewport.height);
+        const textContent = await page.getTextContent();
+        const rawItems = [];
 
-        await new Promise(resolve => {
-            fabric.Image.fromURL(bgDataUrl, function(img) {
-                fabricCanvas.setBackgroundImage(img, () => {
-                    if (pageStates[currentPage]) {
-                        fabricCanvas.loadFromJSON(pageStates[currentPage], () => {
-                            fabricCanvas.setBackgroundImage(img, fabricCanvas.renderAll.bind(fabricCanvas));
-                            resolve();
-                        });
-                    } else {
-                        fabricCanvas.renderAll();
-                        resolve();
+        for (const item of textContent.items) {
+            if (!item.str || !item.str.trim()) continue;
+            const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
+            const fontSize = Math.max(6, Math.hypot(tx[0], tx[1]));
+            const x = tx[4];
+            const baselineY = tx[5];
+            const w = Math.max(4, item.width * RENDER_SCALE);
+            const h = fontSize * 1.15;
+            const top = baselineY - fontSize * 0.88;
+
+            // Sample background color just outside top-left of text box
+            const sx = Math.max(0, Math.min(bgCanvas.width - 1, Math.round(x - 2)));
+            const sy = Math.max(0, Math.min(bgCanvas.height - 1, Math.round(top - 1)));
+            const bgPx = bgCtx.getImageData(sx, sy, 1, 1).data;
+            const bgHex = rgbToHex(bgPx[0], bgPx[1], bgPx[2]);
+
+            // Sample text ink color (pixel furthest in brightness from bg)
+            let bestColor = '#111827';
+            let maxContrast = -1;
+            const boxX = Math.max(0, Math.round(x));
+            const boxY = Math.max(0, Math.round(top));
+            const boxW = Math.min(bgCanvas.width - boxX, Math.round(w));
+            const boxH = Math.min(bgCanvas.height - boxY, Math.round(h));
+            if (boxW > 2 && boxH > 2) {
+                const sample = bgCtx.getImageData(boxX, boxY, boxW, boxH).data;
+                for (let i = 0; i < sample.length; i += 16) {
+                    const diff = Math.abs(sample[i] - bgPx[0]) + Math.abs(sample[i+1] - bgPx[1]) + Math.abs(sample[i+2] - bgPx[2]);
+                    if (diff > maxContrast) {
+                        maxContrast = diff;
+                        bestColor = rgbToHex(sample[i], sample[i+1], sample[i+2]);
                     }
-                });
+                }
+            }
+
+            rawItems.push({
+                str: item.str,
+                x: x,
+                top: top,
+                baselineY: baselineY,
+                width: w,
+                height: h,
+                fontSize: fontSize,
+                bgHex: bgHex,
+                color: maxContrast > 25 ? bestColor : '#111827',
+                fontName: item.fontName || ''
+            });
+        }
+
+        // Erase original text from bgCanvas using sampled local background color (preserves photos, logos, banners, borders)
+        for (const r of rawItems) {
+            bgCtx.fillStyle = r.bgHex;
+            bgCtx.fillRect(r.x - 1.5, r.top - 1, r.width + 3, r.height + 2.5);
+        }
+
+        // Group adjacent text items on the same baseline into clean editable lines
+        rawItems.sort((a, b) => (Math.abs(a.baselineY - b.baselineY) < 4 ? a.x - b.x : a.baselineY - b.baselineY));
+        const groupedLines = [];
+        for (const it of rawItems) {
+            const last = groupedLines[groupedLines.length - 1];
+            if (last && Math.abs(last.baselineY - it.baselineY) < Math.max(4, it.fontSize * 0.35) && (it.x - (last.x + last.width)) < it.fontSize * 1.4 && (it.x - last.x) > -4) {
+                const gap = it.x - (last.x + last.width);
+                last.str += (gap > it.fontSize * 0.2 ? ' ' : '') + it.str;
+                last.width = Math.max(last.width, (it.x + it.width) - last.x);
+            } else {
+                groupedLines.push({ ...it });
+            }
+        }
+
+        const cleanBgUrl = bgCanvas.toDataURL('image/png');
+        pageBgUrls[pageNum] = cleanBgUrl;
+
+        const fabricObjects = groupedLines.map(line => {
+            return new fabric.IText(line.str, {
+                left: line.x,
+                top: line.top,
+                fontFamily: 'Helvetica',
+                fontSize: Math.round(line.fontSize * 10) / 10,
+                fill: line.color
             });
         });
+
+        return { cleanBgUrl, width: viewport.width, height: viewport.height, fabricObjects };
+    }
+
+    async function renderCurrentPage() {
+        document.getElementById('pageIndicator').textContent = `Page ${currentPage} of ${totalPages}`;
+
+        if (!pageBgUrls[currentPage]) {
+            const recon = await reconstructPage(currentPage);
+            fabricCanvas.clear();
+            fabricCanvas.setWidth(recon.width);
+            fabricCanvas.setHeight(recon.height);
+
+            await new Promise(resolve => {
+                fabric.Image.fromURL(recon.cleanBgUrl, function(img) {
+                    fabricCanvas.setBackgroundImage(img, () => {
+                        recon.fabricObjects.forEach(obj => fabricCanvas.add(obj));
+                        fabricCanvas.renderAll();
+                        saveCurrentPageState();
+                        resolve();
+                    });
+                });
+            });
+        } else {
+            const page = await pdfJsDoc.getPage(currentPage);
+            const vp = page.getViewport({ scale: RENDER_SCALE });
+            fabricCanvas.clear();
+            fabricCanvas.setWidth(vp.width);
+            fabricCanvas.setHeight(vp.height);
+
+            await new Promise(resolve => {
+                fabric.Image.fromURL(pageBgUrls[currentPage], function(img) {
+                    fabricCanvas.loadFromJSON(pageStates[currentPage], () => {
+                        fabricCanvas.setBackgroundImage(img, () => {
+                            fabricCanvas.renderAll();
+                            resolve();
+                        });
+                    });
+                });
+            });
+        }
     }
 
     function saveCurrentPageState() {
@@ -362,7 +479,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (undoStack.length > 20) undoStack.shift();
     }
 
-    // Tool switching
     const toolBtns = ['btnSelect', 'btnText', 'btnWhiteout', 'btnDraw', 'btnHighlight'];
     function setTool(tool, btnId) {
         activeTool = tool;
@@ -430,7 +546,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Stamps
     document.querySelectorAll('.stamp-opt').forEach(el => {
         el.addEventListener('click', (e) => {
             e.preventDefault();
@@ -455,7 +570,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Insert Image
     document.getElementById('btnImage').addEventListener('click', () => imgInsertInput.click());
     imgInsertInput.addEventListener('change', () => {
         if (!imgInsertInput.files.length) return;
@@ -473,7 +587,6 @@ document.addEventListener('DOMContentLoaded', function() {
         imgInsertInput.value = '';
     });
 
-    // Delete & Undo
     document.getElementById('btnDeleteObj').addEventListener('click', () => {
         const obj = fabricCanvas.getActiveObject();
         if (obj) {
@@ -490,7 +603,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Page Navigation & Add Blank Page
     document.getElementById('btnPrevPage').addEventListener('click', async () => {
         if (currentPage <= 1) return;
         saveCurrentPageState();
@@ -520,37 +632,85 @@ document.addEventListener('DOMContentLoaded', function() {
         startCard.style.display = 'block';
     });
 
-    // Export via pdf-lib (flattens annotations onto exact PDF page dimensions cleanly)
+    // Export Reconstructed PDF: non-text image layer + native crisp vector text via pdf-lib
     document.getElementById('btnExport').addEventListener('click', async () => {
         saveCurrentPageState();
         const btn = document.getElementById('btnExport');
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Saving PDF...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Building PDF...';
 
         try {
-            const doc = await PDFLib.PDFDocument.load(rawPdfBytes);
-            const pages = doc.getPages();
+            const { PDFDocument, StandardFonts, rgb } = PDFLib;
+            const outDoc = await PDFDocument.create();
+            const helvetica = await outDoc.embedFont(StandardFonts.Helvetica);
 
-            for (let p = 1; p <= pages.length; p++) {
-                const state = pageStates[p];
-                if (!state || !state.objects || state.objects.length === 0) continue;
+            for (let p = 1; p <= totalPages; p++) {
+                if (!pageBgUrls[p]) {
+                    const recon = await reconstructPage(p);
+                    const tmpCanvas = new fabric.StaticCanvas(null, { width: recon.width, height: recon.height });
+                    recon.fabricObjects.forEach(o => tmpCanvas.add(o));
+                    const j = tmpCanvas.toJSON();
+                    delete j.backgroundImage;
+                    pageStates[p] = j;
+                    tmpCanvas.dispose();
+                }
 
-                const pdfPage = pages[p - 1];
-                const { width, height } = pdfPage.getSize();
-                const vp = await (await pdfJsDoc.getPage(p)).getViewport({ scale: RENDER_SCALE });
+                const pdfJsPage = await pdfJsDoc.getPage(p);
+                const origVp = pdfJsPage.getViewport({ scale: 1.0 });
+                const renderVp = pdfJsPage.getViewport({ scale: RENDER_SCALE });
+                const scaleFactor = origVp.width / renderVp.width;
 
-                // Render transparent overlay of Fabric objects onto temporary canvas
-                const tempEl = document.createElement('canvas');
-                const tempFabric = new fabric.StaticCanvas(tempEl, { width: vp.width, height: vp.height });
-                await new Promise(res => tempFabric.loadFromJSON(state, () => { tempFabric.renderAll(); res(); }));
+                const outPage = outDoc.addPage([origVp.width, origVp.height]);
 
-                const overlayDataUrl = tempFabric.toDataURL({ format: 'png', multiplier: 2 });
-                const pngImg = await doc.embedPng(overlayDataUrl);
-                pdfPage.drawImage(pngImg, { x: 0, y: 0, width: width, height: height });
-                tempFabric.dispose();
+                // 1. Draw clean non-text graphics/images layer at exact original positions
+                const bgImg = await outDoc.embedPng(pageBgUrls[p]);
+                outPage.drawImage(bgImg, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+
+                // 2. Separate vector text objects vs non-text annotations (drawings, images, shapes, stamps)
+                const state = pageStates[p] || { objects: [] };
+                const nonTextObjects = [];
+
+                for (const obj of (state.objects || [])) {
+                    if (obj.type === 'i-text' && obj.text) {
+                        const pdfSize = (obj.fontSize || 16) * (obj.scaleY || 1) * scaleFactor;
+                        const pdfX = (obj.left || 0) * scaleFactor;
+                        let pdfY = origVp.height - (((obj.top || 0) + ((obj.fontSize || 16) * (obj.scaleY || 1) * 0.85)) * scaleFactor);
+                        const c = hexToRgbNorm(obj.fill);
+
+                        try {
+                            const lines = String(obj.text).split('\n');
+                            for (const ln of lines) {
+                                outPage.drawText(ln, {
+                                    x: pdfX,
+                                    y: pdfY,
+                                    size: pdfSize,
+                                    font: helvetica,
+                                    color: rgb(c.r, c.g, c.b)
+                                });
+                                pdfY -= pdfSize * 1.18;
+                            }
+                        } catch (unicodeErr) {
+                            // Fallback for non-WinAnsi symbols (✓, ✗, emojis, etc.)
+                            nonTextObjects.push(obj);
+                        }
+                    } else {
+                        nonTextObjects.push(obj);
+                    }
+                }
+
+                // 3. Draw any remaining non-text objects (images, freehand paths, shapes, unicode stamps)
+                if (nonTextObjects.length > 0) {
+                    const tempEl = document.createElement('canvas');
+                    const tempFabric = new fabric.StaticCanvas(tempEl, { width: renderVp.width, height: renderVp.height });
+                    await new Promise(res => tempFabric.loadFromJSON({ objects: nonTextObjects }, () => { tempFabric.renderAll(); res(); }));
+                    const overlayUrl = tempFabric.toDataURL({ format: 'png', multiplier: 2 });
+                    const overlayPng = await outDoc.embedPng(overlayUrl);
+                    outPage.drawImage(overlayPng, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+                    tempFabric.dispose();
+                }
             }
 
-            const outBytes = await doc.save();
+            const outBytes = await outDoc.save();
             const blob = new Blob([outBytes], { type: 'application/pdf' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -562,7 +722,7 @@ document.addEventListener('DOMContentLoaded', function() {
             URL.revokeObjectURL(url);
         } catch (err) {
             console.error(err);
-            Swal.fire('Export Error', err.message || 'Could not export edited PDF.', 'error');
+            Swal.fire('Export Error', err.message || 'Could not export reconstructed PDF.', 'error');
         } finally {
             btn.disabled = false;
             btn.innerHTML = '<i class="fas fa-download me-1"></i> Apply &amp; Download PDF';
