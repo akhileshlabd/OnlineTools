@@ -66,127 +66,19 @@
 <!-- Immediate Categorized PDF Tool Grid (Above the Fold) -->
 <div class="row g-3 g-md-4 mb-5" id="pdfToolsGrid">
 
-    <!-- Merge PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
-        <a href="{{ url_for('pdf.pdf_merger') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-object-group"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Merge PDF</h2>
-            <p class="text-muted small mb-0">Combine multiple PDF files in the exact order you want in seconds.</p>
-        </a>
-    </div>
-
-    <!-- Split PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
-        <a href="{{ url_for('pdf.pdf_splitter') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-file-export"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Split PDF</h2>
-            <p class="text-muted small mb-0">Extract individual pages or custom page ranges into a new PDF.</p>
-        </a>
-    </div>
-
-    <!-- Word to PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
-        <a href="{{ url_for('pdf.word_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-file-word"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Word to PDF</h2>
-            <p class="text-muted small mb-0">Convert DOCX documents into clean, vector-accurate PDF files.</p>
-        </a>
-    </div>
-
-    <!-- Excel to PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
-        <a href="{{ url_for('pdf.excel_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-file-excel"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Excel to PDF</h2>
-            <p class="text-muted small mb-0">Turn XLSX &amp; XLS spreadsheets into formatted, printable PDF tables.</p>
-        </a>
-    </div>
-
-    <!-- Image to PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
-        <a href="{{ url_for('pdf.image_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-file-image"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Image to PDF</h2>
-            <p class="text-muted small mb-0">Pack JPG, PNG, and WebP photos into a tidy PDF document.</p>
-        </a>
-    </div>
-
-    <!-- Lock PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
-        <a href="{{ url_for('pdf.lock_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-lock"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Lock PDF</h2>
-            <p class="text-muted small mb-0">Encrypt sensitive PDF files with password protection locally.</p>
-        </a>
-    </div>
-
-    <!-- Rotate PDF -->
+    <!-- 1. PDF Editor & Templates (#1 Pain Point) -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
-        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='rotate_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+        <a href="{{ url_for('pdf.edit_pdf') }}" class="pdf-tool-card p-4 shadow-xs border-danger border-opacity-25">
             <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-sync"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-edit"></i></div>
+                <span class="badge bg-danger text-white rounded-pill" style="font-size: 0.7rem;">Most Popular</span>
             </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Rotate PDF</h2>
-            <p class="text-muted small mb-0">Fix sideways scanned pages by rotating 90, 180, or 270 degrees.</p>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF Editor &amp; Templates</h2>
+            <p class="text-muted small mb-0">Edit PDF text &amp; images directly or create from templates locally.</p>
         </a>
     </div>
 
-    <!-- Remove Page -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
-        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='remove_page') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-trash-alt"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Remove Page</h2>
-            <p class="text-muted small mb-0">Delete unwanted cover sheets or blank pages from any PDF file.</p>
-        </a>
-    </div>
-
-    <!-- Add Blank Page -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
-        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='add_blank') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-secondary bg-opacity-10 text-secondary"><i class="fas fa-plus-square"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Add Blank Page</h2>
-            <p class="text-muted small mb-0">Append a clean spacer page for double-sided printing or notes.</p>
-        </a>
-    </div>
-
-    <!-- Add Watermark -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
-        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='watermark') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-info bg-opacity-10 text-info"><i class="fas fa-water"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Add Watermark</h2>
-            <p class="text-muted small mb-0">Stamp custom text watermarks across PDF pages before sharing.</p>
-        </a>
-    </div>
-
-    <!-- Compress PDF -->
+    <!-- 2. Compress PDF (Highest Portal/Email Search Volume) -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="optimize">
         <a href="{{ url_for('pdf.compress_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
             <div class="d-flex justify-content-between align-items-start mb-3">
@@ -198,19 +90,43 @@
         </a>
     </div>
 
-    <!-- Organize PDF -->
+    <!-- 3. Merge PDF (Top Global Search) -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
-        <a href="{{ url_for('pdf.organize_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+        <a href="{{ url_for('pdf.pdf_merger') }}" class="pdf-tool-card p-4 shadow-xs">
             <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-layer-group"></i></div>
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-object-group"></i></div>
                 <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
             </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Organize PDF</h2>
-            <p class="text-muted small mb-0">Drag-and-drop reorder, rotate, duplicate, or delete pages visually.</p>
+            <h2 class="h5 fw-bold text-dark mb-2">Merge PDF</h2>
+            <p class="text-muted small mb-0">Combine multiple PDF files in the exact order you want in seconds.</p>
         </a>
     </div>
 
-    <!-- PDF to JPG / PNG -->
+    <!-- 4. Word to PDF (Top Global Search) -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.word_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-file-word"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Word to PDF</h2>
+            <p class="text-muted small mb-0">Convert DOCX documents into clean, vector-accurate PDF files.</p>
+        </a>
+    </div>
+
+    <!-- 5. Split PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.pdf_splitter') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-file-export"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Split PDF</h2>
+            <p class="text-muted small mb-0">Extract individual pages or custom page ranges into a new PDF.</p>
+        </a>
+    </div>
+
+    <!-- 6. PDF to JPG / PNG -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
         <a href="{{ url_for('pdf.pdf_to_jpg') }}" class="pdf-tool-card p-4 shadow-xs">
             <div class="d-flex justify-content-between align-items-start mb-3">
@@ -222,19 +138,19 @@
         </a>
     </div>
 
-    <!-- PDF Editor & Templates -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
-        <a href="{{ url_for('pdf.edit_pdf') }}" class="pdf-tool-card p-4 shadow-xs border-danger border-opacity-25">
+    <!-- 7. Image to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.image_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
             <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-edit"></i></div>
-                <span class="badge bg-danger text-white rounded-pill" style="font-size: 0.7rem;">Studio</span>
+                <div class="pdf-tool-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-file-image"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
             </div>
-            <h2 class="h5 fw-bold text-dark mb-2">PDF Editor &amp; Templates</h2>
-            <p class="text-muted small mb-0">Edit PDFs or create from templates—add text, whiteout, images &amp; shapes.</p>
+            <h2 class="h5 fw-bold text-dark mb-2">Image to PDF</h2>
+            <p class="text-muted small mb-0">Pack JPG, PNG, and WebP photos into a tidy PDF document.</p>
         </a>
     </div>
 
-    <!-- Sign PDF -->
+    <!-- 8. Sign PDF -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
         <a href="{{ url_for('pdf.sign_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
             <div class="d-flex justify-content-between align-items-start mb-3">
@@ -246,127 +162,7 @@
         </a>
     </div>
 
-    <!-- Page Numbers -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
-        <a href="{{ url_for('pdf.page_numbers') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-list-ol"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Page Numbers</h2>
-            <p class="text-muted small mb-0">Stamp custom page numbers with cover-skip and margin alignment.</p>
-        </a>
-    </div>
-
-    <!-- Crop PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
-        <a href="{{ url_for('pdf.crop_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-info bg-opacity-10 text-info"><i class="fas fa-crop-alt"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Crop PDF</h2>
-            <p class="text-muted small mb-0">Trim excess white margins and borders losslessly across all pages.</p>
-        </a>
-    </div>
-
-    <!-- Redact PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
-        <a href="{{ url_for('pdf.redact_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-dark bg-opacity-10 text-dark"><i class="fas fa-user-secret"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Redact PDF</h2>
-            <p class="text-muted small mb-0">Permanently black out sensitive data and flatten pages locally.</p>
-        </a>
-    </div>
-
-    <!-- Exclusive: Metadata Scrubber -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
-        <a href="{{ url_for('pdf.metadata_scrubber') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-user-shield"></i></div>
-                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">Exclusive</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Metadata Scrubber</h2>
-            <p class="text-muted small mb-0">Inspect &amp; wipe hidden Author, software, and timestamp leaks.</p>
-        </a>
-    </div>
-
-    <!-- Exclusive: Visual PDF Compare -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
-        <a href="{{ url_for('pdf.compare_pdf') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-columns"></i></div>
-                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">Exclusive</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Visual PDF Compare</h2>
-            <p class="text-muted small mb-0">Side-by-side contract diff highlighting every pixel change in red.</p>
-        </a>
-    </div>
-
-    <!-- PDF to Text / Markdown -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
-        <a href="{{ url_for('pdf.pdf_to_text') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-file-alt"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">PDF to Text / MD</h2>
-            <p class="text-muted small mb-0">Extract clean Markdown or plain text from PDFs locally.</p>
-        </a>
-    </div>
-
-    <!-- HTML to PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
-        <a href="{{ url_for('pdf.html_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-code"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">HTML to PDF</h2>
-            <p class="text-muted small mb-0">Convert HTML/CSS code into crisp A4 or Letter PDFs with live preview.</p>
-        </a>
-    </div>
-
-    <!-- Flatten PDF -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
-        <a href="{{ url_for('pdf.flatten_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-dark bg-opacity-10 text-dark"><i class="fas fa-layer-group"></i></div>
-                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Flatten PDF</h2>
-            <p class="text-muted small mb-0">Lock filled forms and annotations into static, uneditable pages.</p>
-        </a>
-    </div>
-
-    <!-- 2027 Future: Accessibility Checker -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
-        <a href="{{ url_for('pdf.accessibility_checker') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-universal-access"></i></div>
-                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">2027 Future</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">Accessibility Audit</h2>
-            <p class="text-muted small mb-0">WCAG &amp; screen-reader readiness score with instant fix checklist.</p>
-        </a>
-    </div>
-
-    <!-- 2027 Future: PDF to AI JSON -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
-        <a href="{{ url_for('pdf.pdf_to_ai_json') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-robot"></i></div>
-                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">2027 Future</span>
-            </div>
-            <h2 class="h5 fw-bold text-dark mb-2">PDF to AI JSON</h2>
-            <p class="text-muted small mb-0">Token-aware RAG chunker for LLMs &amp; vector databases locally.</p>
-        </a>
-    </div>
-
-    <!-- 2027 Future: Smart Resume PDF Builder -->
+    <!-- 9. Smart Resume Builder (High Career Search Volume) -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
         <a href="{{ url_for('pdf.resume_builder') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
             <div class="d-flex justify-content-between align-items-start mb-3">
@@ -378,7 +174,211 @@
         </a>
     </div>
 
-    <!-- 2027 Future: Smart TOC Builder -->
+    <!-- 10. Excel to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.excel_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-file-excel"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Excel to PDF</h2>
+            <p class="text-muted small mb-0">Turn XLSX &amp; XLS spreadsheets into formatted, printable PDF tables.</p>
+        </a>
+    </div>
+
+    <!-- 11. Organize PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.organize_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-layer-group"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Organize PDF</h2>
+            <p class="text-muted small mb-0">Drag-and-drop reorder, rotate, duplicate, or delete pages visually.</p>
+        </a>
+    </div>
+
+    <!-- 12. Lock PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.lock_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-lock"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Lock PDF</h2>
+            <p class="text-muted small mb-0">Encrypt sensitive PDF files with password protection locally.</p>
+        </a>
+    </div>
+
+    <!-- 13. Redact PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.redact_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-dark bg-opacity-10 text-dark"><i class="fas fa-user-secret"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Redact PDF</h2>
+            <p class="text-muted small mb-0">Permanently black out sensitive data and flatten pages locally.</p>
+        </a>
+    </div>
+
+    <!-- 14. Rotate PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='rotate_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-sync"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Rotate PDF</h2>
+            <p class="text-muted small mb-0">Fix sideways scanned pages by rotating 90, 180, or 270 degrees.</p>
+        </a>
+    </div>
+
+    <!-- 15. PDF to Text / Markdown -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.pdf_to_text') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-file-alt"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF to Text / MD</h2>
+            <p class="text-muted small mb-0">Extract clean Markdown or plain text from PDFs locally.</p>
+        </a>
+    </div>
+
+    <!-- 16. Add Watermark -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='watermark') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-info bg-opacity-10 text-info"><i class="fas fa-water"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Add Watermark</h2>
+            <p class="text-muted small mb-0">Stamp custom text watermarks across PDF pages before sharing.</p>
+        </a>
+    </div>
+
+    <!-- 17. Page Numbers -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.page_numbers') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-list-ol"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Page Numbers</h2>
+            <p class="text-muted small mb-0">Stamp custom page numbers with cover-skip and margin alignment.</p>
+        </a>
+    </div>
+
+    <!-- 18. Crop PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.crop_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-info bg-opacity-10 text-info"><i class="fas fa-crop-alt"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Crop PDF</h2>
+            <p class="text-muted small mb-0">Trim excess white margins and borders losslessly across all pages.</p>
+        </a>
+    </div>
+
+    <!-- 19. Remove Page -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='remove_page') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-trash-alt"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Remove Page</h2>
+            <p class="text-muted small mb-0">Delete unwanted cover sheets or blank pages from any PDF file.</p>
+        </a>
+    </div>
+
+    <!-- 20. Flatten PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.flatten_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-dark bg-opacity-10 text-dark"><i class="fas fa-layer-group"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Flatten PDF</h2>
+            <p class="text-muted small mb-0">Lock filled forms and annotations into static, uneditable pages.</p>
+        </a>
+    </div>
+
+    <!-- 21. HTML to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.html_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-code"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">HTML to PDF</h2>
+            <p class="text-muted small mb-0">Convert HTML/CSS code into crisp A4 or Letter PDFs with live preview.</p>
+        </a>
+    </div>
+
+    <!-- 22. Add Blank Page -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='add_blank') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-secondary bg-opacity-10 text-secondary"><i class="fas fa-plus-square"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Add Blank Page</h2>
+            <p class="text-muted small mb-0">Append a clean spacer page for double-sided printing or notes.</p>
+        </a>
+    </div>
+
+    <!-- 23. Metadata Scrubber (Exclusive) -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.metadata_scrubber') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-user-shield"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">Exclusive</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Metadata Scrubber</h2>
+            <p class="text-muted small mb-0">Inspect &amp; wipe hidden Author, software, and timestamp leaks.</p>
+        </a>
+    </div>
+
+    <!-- 24. Visual PDF Compare (Exclusive) -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
+        <a href="{{ url_for('pdf.compare_pdf') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-columns"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">Exclusive</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Visual PDF Compare</h2>
+            <p class="text-muted small mb-0">Side-by-side contract diff highlighting every pixel change in red.</p>
+        </a>
+    </div>
+
+    <!-- 25. Accessibility Audit (2027 Future) -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
+        <a href="{{ url_for('pdf.accessibility_checker') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-universal-access"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">2027 Future</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Accessibility Audit</h2>
+            <p class="text-muted small mb-0">WCAG &amp; screen-reader readiness score with instant fix checklist.</p>
+        </a>
+    </div>
+
+    <!-- 26. PDF to AI JSON (2027 Future) -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
+        <a href="{{ url_for('pdf.pdf_to_ai_json') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-robot"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">2027 Future</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF to AI JSON</h2>
+            <p class="text-muted small mb-0">Token-aware RAG chunker for LLMs &amp; vector databases locally.</p>
+        </a>
+    </div>
+
+    <!-- 27. Smart TOC Builder (2027 Future) -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
         <a href="{{ url_for('pdf.bookmark_toc') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
             <div class="d-flex justify-content-between align-items-start mb-3">
