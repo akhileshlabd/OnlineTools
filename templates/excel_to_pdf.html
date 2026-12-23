@@ -134,3 +134,129 @@
 
 <div class="ad-slot-container ad-slot-responsive my-4"></div>
 {% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const processCard = document.getElementById('processCard');
+    const processStatus = document.getElementById('processStatus');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-success', 'bg-white');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-success', 'bg-white');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-success', 'bg-white');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleExcelFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files.length > 0) {
+            handleExcelFile(fileInput.files[0]);
+            fileInput.value = '';
+        }
+    });
+
+    async function handleExcelFile(file) {
+        const lowerName = file.name.toLowerCase();
+        if (!lowerName.endsWith('.xlsx') && !lowerName.endsWith('.xls')) {
+            Swal.fire('Unsupported File', 'Please select a valid Excel file (.xlsx or .xls).', 'warning');
+            return;
+        }
+
+        uploadCard.style.display = 'none';
+        processCard.style.display = 'block';
+        processStatus.textContent = 'Reading Excel workbook locally...';
+
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+
+            if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
+                throw new Error('No worksheets found inside this Excel file.');
+            }
+
+            const sheetName = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[sheetName];
+            const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+
+            if (!rows || rows.length === 0) {
+                throw new Error('The active worksheet appears to be empty.');
+            }
+
+            processStatus.textContent = 'Rendering vector PDF tables...';
+
+            const maxCols = rows.reduce((max, r) => Math.max(max, r.length), 0);
+            const orientation = maxCols > 6 ? 'landscape' : 'portrait';
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: orientation, unit: 'pt', format: 'a4' });
+
+            doc.setFontSize(12);
+            doc.setTextColor(33, 37, 41);
+            doc.text(`${file.name} — ${sheetName}`, 40, 36);
+
+            const head = [rows[0].map(cell => String(cell ?? ''))];
+            const body = rows.slice(1).map(row => {
+                const padded = [];
+                for (let i = 0; i < maxCols; i++) {
+                    padded.push(String(row[i] ?? ''));
+                }
+                return padded;
+            });
+
+            doc.autoTable({
+                head: head,
+                body: body,
+                startY: 50,
+                theme: 'grid',
+                styles: {
+                    fontSize: maxCols > 10 ? 7 : 9,
+                    cellPadding: 4,
+                    overflow: 'linebreak'
+                },
+                headStyles: {
+                    fillColor: [25, 135, 84],
+                    textColor: 255,
+                    fontStyle: 'bold'
+                },
+                margin: { top: 50, right: 30, bottom: 30, left: 30 }
+            });
+
+            const outName = file.name.replace(/\.(xlsx|xls)$/i, '') + '.pdf';
+            doc.save(outName);
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Converted!',
+                text: `${outName} has been downloaded.`,
+                timer: 2500,
+                showConfirmButton: false
+            });
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Conversion Error', err.message || 'Could not parse this Excel file.', 'error');
+        } finally {
+            processCard.style.display = 'none';
+            uploadCard.style.display = 'block';
+        }
+    }
+});
+</script>
+{% endblock %}

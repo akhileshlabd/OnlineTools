@@ -128,3 +128,98 @@
 
 <div class="ad-slot-container ad-slot-responsive my-4"></div>
 {% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const processCard = document.getElementById('processCard');
+    const processStatus = document.getElementById('processStatus');
+    const renderContainer = document.getElementById('renderContainer');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-danger', 'bg-white');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-danger', 'bg-white');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-danger', 'bg-white');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleWordFile(e.dataTransfer.files[0]);
+        }
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files.length > 0) {
+            handleWordFile(fileInput.files[0]);
+            fileInput.value = '';
+        }
+    });
+
+    async function handleWordFile(file) {
+        if (!file.name.toLowerCase().endsWith('.docx')) {
+            Swal.fire('Unsupported File', 'Please select a valid Word document (.docx). Legacy .doc files should be saved as .docx first.', 'warning');
+            return;
+        }
+
+        uploadCard.style.display = 'none';
+        processCard.style.display = 'block';
+        processStatus.textContent = 'Parsing DOCX document locally...';
+
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const result = await mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
+
+            processStatus.textContent = 'Compiling PDF pages...';
+
+            renderContainer.innerHTML = result.value || '<p>(Empty document)</p>';
+            renderContainer.style.display = 'block';
+            renderContainer.style.position = 'fixed';
+            renderContainer.style.left = '-9999px';
+            renderContainer.style.top = '0';
+            renderContainer.style.width = '794px';
+            renderContainer.style.background = '#ffffff';
+            renderContainer.style.color = '#000000';
+
+            const outName = file.name.replace(/\.docx$/i, '') + '.pdf';
+            const opt = {
+                margin: [15, 15, 15, 15],
+                filename: outName,
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            await html2pdf().set(opt).from(renderContainer).save();
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Converted!',
+                text: `${outName} has been downloaded.`,
+                timer: 2500,
+                showConfirmButton: false
+            });
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Conversion Error', err.message || 'Could not convert this Word document.', 'error');
+        } finally {
+            renderContainer.style.display = 'none';
+            renderContainer.innerHTML = '';
+            processCard.style.display = 'none';
+            uploadCard.style.display = 'block';
+        }
+    }
+});
+</script>
+{% endblock %}
