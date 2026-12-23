@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Repair PDF Online Free | Fix Corrupted PDF XRef &amp; Pages - Free Qube{% endblock %}
+{% block meta_desc %}Repair damaged or corrupted PDF files locally in your browser. Rebuild broken XRef tables and recover readable pages with zero server uploads or watermarks.{% endblock %}
+{% block meta_keywords %}repair pdf, fix corrupted pdf free, recover damaged pdf online, rebuild pdf xref local{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 820px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-danger"><i class="fas fa-tools fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">Repair PDF</h1>
+        <p class="text-muted mb-2">Rebuild damaged PDF cross-reference tables and recover readable pages locally.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-shield-alt me-1"></i> Zero Server Uploads
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            </span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-tools text-danger mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select Damaged PDF File</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="processCard" style="display: none;">
+        <div class="card-body p-4 text-center">
+            <div class="spinner-border text-danger mb-3" role="status"></div>
+            <h5 class="fw-bold" id="statusText">Rebuilding PDF structure locally...</h5>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-lock me-2"></i> <strong>100% Client-Side Privacy:</strong> Damaged files are reconstructed inside your browser's memory via <code>pdf-lib</code> and <code>PDF.js</code>—never uploaded to external servers.
+    </div>
+</div>
+
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 820px;">
+    <h2 class="h3 fw-bold mb-3">Recover &amp; Rebuild Corrupted PDF Files Locally</h2>
+    <p class="text-muted">Interrupted downloads, broken email attachments, and buggy PDF generators often leave behind corrupted cross-reference (XRef) tables or malformed trailers that prevent Adobe Reader from opening your file. <strong>Free Qube Repair PDF</strong> uses a dual-stage browser recovery pipeline to rebuild valid PDF structure locally.</p>
+
+    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Fixing Incomplete Downloads:</strong> Reconstruct valid XRef headers and trailers on partially corrupted PDFs.</li>
+        <li><strong>Fallback Page Recovery:</strong> When structural repair isn't enough, our fallback renderer extracts every recoverable page via <code>PDF.js</code> into a fresh, clean PDF.</li>
+        <li><strong>Recovering Broken Email Attachments:</strong> Repair PDFs that fail to open in Adobe Acrobat, macOS Preview, or Chrome due to truncated end-of-file markers.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Upload Damaged PDF:</strong> Select your broken `.pdf` file in the dropzone above.</li>
+        <li><strong>Dual-Stage Recovery:</strong> Your browser attempts lossless XRef rebuilding first, falling back to visual page recovery if needed.</li>
+        <li><strong>Download Repaired PDF:</strong> Save the clean, repaired PDF immediately.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">What types of PDF corruption can be repaired?</summary>
+        <p class="mt-2 text-muted mb-0">Broken XRef tables, missing EOF markers, malformed object streams, and minor header offsets are commonly recovered cleanly.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are my damaged confidential files uploaded?</summary>
+        <p class="mt-2 text-muted mb-0">Never. All repair logic executes inside your browser.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Is this repair tool completely free?</summary>
+        <p class="mt-2 text-muted mb-0">Yes, with zero watermarks or fees.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const processCard = document.getElementById('processCard');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-danger', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-danger', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-danger', 'bg-white');
+        if (e.dataTransfer.files.length) repairPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) repairPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    async function repairPdf(file) {
+        uploadCard.style.display = 'none';
+        processCard.style.display = 'block';
+        const outName = file.name.replace(/\.pdf$/i, '') + '_repaired.pdf';
+
+        try {
+            const bytes = await file.arrayBuffer();
+            try {
+                // Stage 1: Lossless XRef & stream rebuild via pdf-lib
+                document.getElementById('statusText').textContent = 'Stage 1: Rebuilding XRef tables losslessly...';
+                const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+                const newDoc = await PDFLib.PDFDocument.create();
+                const copied = await newDoc.copyPages(doc, doc.getPageIndices());
+                copied.forEach(p => newDoc.addPage(p));
+                const outBytes = await newDoc.save();
+                downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), outName);
+                Swal.fire({ icon: 'success', title: 'Repaired!', text: `${outName} rebuilt cleanly.`, timer: 2400, showConfirmButton: false });
+            } catch (stage1Err) {
+                // Stage 2: Page-by-page visual recovery via PDF.js
+                document.getElementById('statusText').textContent = 'Stage 2: Recovering readable pages via PDF.js...';
+                const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+                const { jsPDF } = window.jspdf;
+                let out = null;
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const vp = page.getViewport({ scale: 1.6 });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = vp.width;
+                    canvas.height = vp.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+                    const ptW = (vp.width / 1.6) * 0.75;
+                    const ptH = (vp.height / 1.6) * 0.75;
+                    const orient = ptW > ptH ? 'landscape' : 'portrait';
+                    if (!out) out = new jsPDF({ orientation: orient, unit: 'pt', format: [ptW, ptH] });
+                    else out.addPage([ptW, ptH], orient);
+                    out.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, ptW, ptH);
+                }
+                out.save(outName);
+                Swal.fire({ icon: 'success', title: 'Recovered!', text: `${outName} recovered and saved.`, timer: 2400, showConfirmButton: false });
+            }
+        } catch (err) {
+            Swal.fire('Repair Failed', 'This file is too severely damaged to recover readable streams.', 'error');
+        } finally {
+            processCard.style.display = 'none';
+            uploadCard.style.display = 'block';
+        }
+    }
+
+    function downloadBlob(blob, name) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}PDF to Excel Converter Free Online (.XLSX) | Extract Tables - Free Qube{% endblock %}
+{% block meta_desc %}Extract tables and structured rows from PDF documents into editable Microsoft Excel (.xlsx) spreadsheets directly in your browser. 100% private with zero uploads.{% endblock %}
+{% block meta_keywords %}pdf to excel, convert pdf to xlsx free, extract pdf tables to excel, pdf to spreadsheet local{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 820px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-success"><i class="fas fa-file-excel fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">PDF to Excel (.XLSX)</h1>
+        <p class="text-muted mb-2">Extract PDF tables and aligned columns into an editable Excel workbook locally.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-shield-alt me-1"></i> Zero Server Uploads
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            </span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-file-excel text-success mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF File</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF with tables here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="processCard" style="display: none;">
+        <div class="card-body p-4 text-center">
+            <div class="spinner-border text-success mb-3" role="status"></div>
+            <h5 class="fw-bold" id="statusText">Detecting rows &amp; columns locally...</h5>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-lock me-2"></i> <strong>100% Client-Side Privacy:</strong> Financial statements, invoices, and payroll PDFs stay inside your browser's memory—never uploaded to external servers.
+    </div>
+</div>
+
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 820px;">
+    <h2 class="h3 fw-bold mb-3">Extract PDF Tables into Excel (.XLSX) Locally</h2>
+    <p class="text-muted">Copying financial tables or bank statements from a PDF into Excel manually breaks column alignment. <strong>Free Qube PDF to Excel</strong> reads every text item's X/Y coordinates via <code>PDF.js</code>, groups items by row and column spacing, and exports a clean multi-sheet <code>.xlsx</code> workbook via SheetJS.</p>
+
+    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Bank Statements &amp; Invoices:</strong> Extract transaction tables into Excel for reconciliation and budgeting without uploading private financial records.</li>
+        <li><strong>Research &amp; Data Tables:</strong> Pull structured statistics from published reports into spreadsheets in seconds.</li>
+        <li><strong>Zero Privacy Risk:</strong> Ideal for payroll sheets, tax audits, and internal enterprise budgets that cannot be uploaded to external cloud servers.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Select PDF:</strong> Drop your tabular PDF into the upload box above.</li>
+        <li><strong>Coordinate Table Detection:</strong> Our browser engine reconstructs rows and columns per page into separate Excel worksheets.</li>
+        <li><strong>Download .XLSX:</strong> Save and open the workbook directly in Microsoft Excel or Google Sheets.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are multi-page PDF tables preserved?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Each PDF page is exported as its own clean worksheet (`Page_1`, `Page_2`, etc.) inside the `.xlsx` workbook.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are my financial PDFs uploaded to a server?</summary>
+        <p class="mt-2 text-muted mb-0">Never. All parsing and `.xlsx` generation happen locally inside your browser.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Is this tool completely free?</summary>
+        <p class="mt-2 text-muted mb-0">Yes, with unlimited conversions and zero watermarks.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const processCard = document.getElementById('processCard');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-success', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-success', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-success', 'bg-white');
+        if (e.dataTransfer.files.length) convertPdfToExcel(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) convertPdfToExcel(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    async function convertPdfToExcel(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        uploadCard.style.display = 'none';
+        processCard.style.display = 'block';
+
+        try {
+            const bytes = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+            const wb = XLSX.utils.book_new();
+
+            for (let i = 1; i <= pdf.numPages; i++) {
+                document.getElementById('statusText').textContent = `Parsing table rows on page ${i} of ${pdf.numPages}...`;
+                const page = await pdf.getPage(i);
+                const tc = await page.getTextContent();
+
+                // Group items by Y baseline
+                const rowsMap = [];
+                for (const it of tc.items) {
+                    const str = it.str.trim();
+                    if (!str) continue;
+                    const x = it.transform[4];
+                    const y = Math.round(it.transform[5]);
+                    let row = rowsMap.find(r => Math.abs(r.y - y) <= 4);
+                    if (!row) {
+                        row = { y, cells: [] };
+                        rowsMap.push(row);
+                    }
+                    row.cells.push({ x, str });
+                }
+
+                rowsMap.sort((a, b) => b.y - a.y);
+                const aoa = rowsMap.map(r => {
+                    r.cells.sort((a, b) => a.x - b.x);
+                    // Merge very close horizontal tokens into one cell, split wider gaps into separate columns
+                    const cols = [];
+                    for (const c of r.cells) {
+                        if (cols.length && (c.x - cols[cols.length - 1].endX) < 12) {
+                            cols[cols.length - 1].text += ' ' + c.str;
+                            cols[cols.length - 1].endX = c.x + c.str.length * 4.5;
+                        } else {
+                            cols.push({ text: c.str, endX: c.x + c.str.length * 4.5 });
+                        }
+                    }
+                    return cols.map(c => c.text);
+                });
+
+                const ws = XLSX.utils.aoa_to_sheet(aoa.length ? aoa : [['(No selectable text found on this page)']]);
+                XLSX.utils.book_append_sheet(wb, ws, `Page_${i}`);
+            }
+
+            const outName = file.name.replace(/\.pdf$/i, '') + '.xlsx';
+            XLSX.writeFile(wb, outName);
+            Swal.fire({ icon: 'success', title: 'Converted!', text: `${outName} downloaded.`, timer: 2200, showConfirmButton: false });
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Conversion Error', err.message || 'Could not convert PDF to Excel.', 'error');
+        } finally {
+            processCard.style.display = 'none';
+            uploadCard.style.display = 'block';
+        }
+    }
+});
+</script>
+{% endblock %}

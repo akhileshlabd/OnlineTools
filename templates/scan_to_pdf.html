@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Scan to PDF Free Online | Camera &amp; Document Enhancement - Free Qube{% endblock %}
+{% block meta_desc %}Scan paper documents using your webcam or phone camera, apply crisp black-and-white scanner contrast enhancement, and export a multi-page PDF locally in your browser.{% endblock %}
+{% block meta_keywords %}scan to pdf, webcam document scanner, photo to scanned pdf, document scanner online free{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 900px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-danger"><i class="fas fa-camera fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">Scan to PDF (Document Scanner)</h1>
+        <p class="text-muted mb-2">Capture pages from your camera or photos, enhance contrast like a flatbed scanner, and export PDF.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-shield-alt me-1"></i> Zero Server Uploads
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-magic me-1"></i> Auto Scan Contrast Filter
+            </span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 text-center">
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-3">
+                <button type="button" id="startCamBtn" class="btn btn-danger rounded-pill px-4 fw-bold">
+                    <i class="fas fa-video me-2"></i> Open Camera Scanner
+                </button>
+                <button type="button" id="uploadPhotoBtn" class="btn btn-outline-dark rounded-pill px-4 fw-bold">
+                    <i class="fas fa-upload me-2"></i> Upload Document Photos
+                </button>
+                <input type="file" id="photoInput" accept="image/*" multiple class="d-none">
+            </div>
+
+            <div class="form-check form-switch d-inline-flex align-items-center gap-2 mb-3">
+                <input class="form-check-input" type="checkbox" id="bwEnhanceToggle" checked>
+                <label class="form-check-label small fw-bold" for="bwEnhanceToggle">Apply Crisp B&amp;W Document Scanner Filter</label>
+            </div>
+
+            <!-- Live Camera View -->
+            <div id="camContainer" style="display: none;" class="mt-3">
+                <video id="camVideo" autoplay playsinline class="rounded border shadow-sm w-100 mb-3" style="max-height: 380px; background: #000;"></video>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="button" id="captureBtn" class="btn btn-success rounded-pill px-4 fw-bold"><i class="fas fa-camera me-1"></i> Capture Page</button>
+                    <button type="button" id="stopCamBtn" class="btn btn-outline-secondary rounded-pill px-3">Close Camera</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scanned Pages Queue -->
+    <div id="pagesCard" class="card shadow-sm border-0 mb-4" style="display: none;">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Scanned Pages (<span id="scanCount">0</span>)</h5>
+                <button type="button" id="exportScanBtn" class="btn btn-danger rounded-pill px-4 fw-bold">
+                    <i class="fas fa-file-pdf me-1"></i> Save Scanned PDF
+                </button>
+            </div>
+            <div class="row g-3" id="scansGrid"></div>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-lock me-2"></i> <strong>100% Client-Side Privacy:</strong> Camera frames and document photos never leave your device. All scanner filtering and PDF assembly run locally.
+    </div>
+</div>
+
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 900px;">
+    <h2 class="h3 fw-bold mb-3">Turn Camera Captures &amp; Photos into Crisp Scanned PDFs</h2>
+    <p class="text-muted">Don't have a physical flatbed scanner nearby? <strong>Free Qube Scan to PDF</strong> lets you snap receipts, handwritten notes, or signed contracts using your laptop webcam or mobile phone, applies high-contrast black-and-white scanner enhancement, and bundles every page into a clean PDF.</p>
+
+    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Receipts &amp; Expense Reports:</strong> Capture multiple paper receipts and export a single clean PDF for accounting.</li>
+        <li><strong>Homework &amp; Signed Forms:</strong> Enhance faint pencil or pen photos into sharp, readable black-and-white pages.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Capture or Upload:</strong> Click <em>Open Camera Scanner</em> to snap pages live, or upload existing photos from your device.</li>
+        <li><strong>Enhance Contrast:</strong> Leave the <em>B&amp;W Document Scanner Filter</em> enabled to brighten paper backgrounds and sharpen ink.</li>
+        <li><strong>Export PDF:</strong> Click <em>Save Scanned PDF</em> to download your multi-page document.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Is my webcam feed recorded or sent to a server?</summary>
+        <p class="mt-2 text-muted mb-0">Never. The camera stream stays strictly inside your local browser tab.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Can I combine multiple captured pages into one PDF?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Capture or upload as many pages as needed, remove any blurry ones, and export them together.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Can I turn off the black-and-white filter for color IDs?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Uncheck the B&amp;W Document Scanner Filter toggle to keep full original color.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const startCamBtn = document.getElementById('startCamBtn');
+    const stopCamBtn = document.getElementById('stopCamBtn');
+    const captureBtn = document.getElementById('captureBtn');
+    const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+    const photoInput = document.getElementById('photoInput');
+    const camContainer = document.getElementById('camContainer');
+    const camVideo = document.getElementById('camVideo');
+    const pagesCard = document.getElementById('pagesCard');
+    const scansGrid = document.getElementById('scansGrid');
+    const bwToggle = document.getElementById('bwEnhanceToggle');
+
+    let stream = null;
+    let scannedImages = [];
+
+    startCamBtn.addEventListener('click', async () => {
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+            camVideo.srcObject = stream;
+            camContainer.style.display = 'block';
+        } catch (err) {
+            Swal.fire('Camera Unavailable', 'Could not access camera. You can upload document photos instead.', 'info');
+        }
+    });
+
+    stopCamBtn.addEventListener('click', () => {
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        camContainer.style.display = 'none';
+    });
+
+    captureBtn.addEventListener('click', () => {
+        const c = document.createElement('canvas');
+        c.width = camVideo.videoWidth;
+        c.height = camVideo.videoHeight;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(camVideo, 0, 0);
+        if (bwToggle.checked) applyScannerFilter(ctx, c.width, c.height);
+        scannedImages.push(c.toDataURL('image/jpeg', 0.9));
+        renderScans();
+    });
+
+    uploadPhotoBtn.addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', async () => {
+        for (const f of photoInput.files) {
+            const img = await loadImage(f);
+            const c = document.createElement('canvas');
+            c.width = img.width;
+            c.height = img.height;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            if (bwToggle.checked) applyScannerFilter(ctx, c.width, c.height);
+            scannedImages.push(c.toDataURL('image/jpeg', 0.9));
+        }
+        photoInput.value = '';
+        renderScans();
+    });
+
+    function applyScannerFilter(ctx, w, h) {
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+            const gray = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+            const enhanced = Math.min(255, Math.max(0, (gray - 128) * 1.45 + 145));
+            d[i] = d[i+1] = d[i+2] = enhanced;
+        }
+        ctx.putImageData(imgData, 0, 0);
+    }
+
+    function loadImage(file) {
+        return new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = (e) => {
+                const img = new Image();
+                img.onload = () => res(img);
+                img.onerror = rej;
+                img.src = e.target.result;
+            };
+            r.readAsDataURL(file);
+        });
+    }
+
+    function renderScans() {
+        pagesCard.style.display = scannedImages.length ? 'block' : 'none';
+        document.getElementById('scanCount').textContent = scannedImages.length;
+        scansGrid.innerHTML = '';
+        scannedImages.forEach((url, idx) => {
+            const col = document.createElement('div');
+            col.className = 'col-6 col-md-4';
+            col.innerHTML = `
+                <div class="card border shadow-xs p-2 text-center">
+                    <img src="${url}" class="img-fluid rounded mb-2" style="max-height:180px; object-fit:contain;">
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-scan" data-idx="${idx}">Remove Page ${idx + 1}</button>
+                </div>
+            `;
+            scansGrid.appendChild(col);
+        });
+        scansGrid.querySelectorAll('.remove-scan').forEach(btn => {
+            btn.addEventListener('click', () => {
+                scannedImages.splice(parseInt(btn.dataset.idx), 1);
+                renderScans();
+            });
+        });
+    }
+
+    document.getElementById('exportScanBtn').addEventListener('click', () => {
+        if (!scannedImages.length) return;
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        scannedImages.forEach((url, i) => {
+            if (i > 0) doc.addPage('a4', 'portrait');
+            doc.addImage(url, 'JPEG', 10, 10, 190, 277, undefined, 'FAST');
+        });
+        doc.save('scanned_document.pdf');
+    });
+});
+</script>
+{% endblock %}

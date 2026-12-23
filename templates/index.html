@@ -53,7 +53,7 @@
 
     <!-- Category Filter Pills -->
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="pdfCategoryTabs" role="tablist">
-        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools (27)</button>
+        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools (33)</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="organize">Organize</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="optimize">Optimize</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="convert">Convert</button>
@@ -114,7 +114,19 @@
         </a>
     </div>
 
-    <!-- 5. Split PDF -->
+    <!-- 5. PDF to Word (Top Global Search) -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.pdf_to_word') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-file-word"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF to Word</h2>
+            <p class="text-muted small mb-0">Convert PDF documents into editable .DOCX Word files locally.</p>
+        </a>
+    </div>
+
+    <!-- 6. Split PDF -->
     <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
         <a href="{{ url_for('pdf.pdf_splitter') }}" class="pdf-tool-card p-4 shadow-xs">
             <div class="d-flex justify-content-between align-items-start mb-3">
@@ -387,6 +399,66 @@
             </div>
             <h2 class="h5 fw-bold text-dark mb-2">Smart TOC Builder</h2>
             <p class="text-muted small mb-0">Auto-detect headings and prepend a Table of Contents page.</p>
+        </a>
+    </div>
+
+    <!-- 28. PDF to Excel -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.pdf_to_excel') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-file-excel"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF to Excel</h2>
+            <p class="text-muted small mb-0">Extract PDF tables and columns into editable .XLSX spreadsheets.</p>
+        </a>
+    </div>
+
+    <!-- 29. PowerPoint to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.ppt_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-file-powerpoint"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PowerPoint to PDF</h2>
+            <p class="text-muted small mb-0">Convert .PPTX decks into clean widescreen PDF handouts locally.</p>
+        </a>
+    </div>
+
+    <!-- 30. OCR PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="optimize">
+        <a href="{{ url_for('pdf.ocr_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-eye"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">WASM OCR</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">OCR PDF</h2>
+            <p class="text-muted small mb-0">Extract text from scanned image PDFs locally via Tesseract WASM.</p>
+        </a>
+    </div>
+
+    <!-- 31. Repair PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="optimize">
+        <a href="{{ url_for('pdf.repair_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-tools"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Repair PDF</h2>
+            <p class="text-muted small mb-0">Rebuild broken XRef tables &amp; recover damaged PDFs locally.</p>
+        </a>
+    </div>
+
+    <!-- 32. Scan to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.scan_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-camera"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Camera</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Scan to PDF</h2>
+            <p class="text-muted small mb-0">Capture pages from camera or photos with B&amp;W scan filter.</p>
         </a>
     </div>
 

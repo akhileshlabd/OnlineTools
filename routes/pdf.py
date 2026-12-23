@@ -100,6 +100,30 @@ def bookmark_toc():
 def resume_builder():
     return render_template('resume_builder.html')
 
+@pdf_bp.route('/pdf-to-word', methods=['GET'])
+def pdf_to_word():
+    return render_template('pdf_to_word.html')
+
+@pdf_bp.route('/pdf-to-excel', methods=['GET'])
+def pdf_to_excel():
+    return render_template('pdf_to_excel.html')
+
+@pdf_bp.route('/ppt-to-pdf', methods=['GET'])
+def ppt_to_pdf():
+    return render_template('ppt_to_pdf.html')
+
+@pdf_bp.route('/ocr-pdf', methods=['GET'])
+def ocr_pdf():
+    return render_template('ocr_pdf.html')
+
+@pdf_bp.route('/repair-pdf', methods=['GET'])
+def repair_pdf():
+    return render_template('repair_pdf.html')
+
+@pdf_bp.route('/scan-to-pdf', methods=['GET'])
+def scan_to_pdf():
+    return render_template('scan_to_pdf.html')
+
 @pdf_bp.route('/merge', methods=['GET'])
 def alias_merge():
     return redirect(url_for('pdf.pdf_merger'), code=301)

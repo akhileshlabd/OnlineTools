@@ -145,6 +145,36 @@
         <h3>Smart Resume Builder</h3>
         <p>Upload resume to auto-prefill, switch templates &amp; export PDF free.</p>
     </a>
+    <a href="{{ url_for('pdf.pdf_to_word') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-file-word"></i></div>
+        <h3>PDF to Word</h3>
+        <p>Convert PDF documents into editable .DOCX Word files locally.</p>
+    </a>
+    <a href="{{ url_for('pdf.pdf_to_excel') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-file-excel"></i></div>
+        <h3>PDF to Excel</h3>
+        <p>Extract PDF tables into editable .XLSX spreadsheets locally.</p>
+    </a>
+    <a href="{{ url_for('pdf.ppt_to_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-file-powerpoint"></i></div>
+        <h3>PowerPoint to PDF</h3>
+        <p>Convert .PPTX decks into clean widescreen PDF handouts locally.</p>
+    </a>
+    <a href="{{ url_for('pdf.ocr_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-eye"></i></div>
+        <h3>OCR PDF</h3>
+        <p>Extract text from scanned PDFs locally via Tesseract WASM.</p>
+    </a>
+    <a href="{{ url_for('pdf.repair_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-tools"></i></div>
+        <h3>Repair PDF</h3>
+        <p>Rebuild broken XRef tables &amp; recover damaged PDFs locally.</p>
+    </a>
+    <a href="{{ url_for('pdf.scan_to_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-camera"></i></div>
+        <h3>Scan to PDF</h3>
+        <p>Capture pages from camera or photos with B&amp;W scan filter.</p>
+    </a>
 
 
     {% for key, tool in pdf_tools.items() %}
