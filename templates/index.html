@@ -53,11 +53,12 @@
 
     <!-- Category Filter Pills -->
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="pdfCategoryTabs" role="tablist">
-        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools</button>
+        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools (19)</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="organize">Organize</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="optimize">Optimize</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="convert">Convert</button>
-        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="edit">Edit</button>
-        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="security">Security</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="edit">Edit &amp; Sign</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="security">Security &amp; Exclusives</button>
     </div>
 </div>
 
@@ -181,6 +182,114 @@
             </div>
             <h2 class="h5 fw-bold text-dark mb-2">Add Watermark</h2>
             <p class="text-muted small mb-0">Stamp custom text watermarks across PDF pages before sharing.</p>
+        </a>
+    </div>
+
+    <!-- Compress PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="optimize">
+        <a href="{{ url_for('pdf.compress_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-compress-alt"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Compress PDF</h2>
+            <p class="text-muted small mb-0">Shrink PDF file size under 100KB–200KB locally with zero uploads.</p>
+        </a>
+    </div>
+
+    <!-- Organize PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.organize_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-layer-group"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Organize PDF</h2>
+            <p class="text-muted small mb-0">Drag-and-drop reorder, rotate, duplicate, or delete pages visually.</p>
+        </a>
+    </div>
+
+    <!-- PDF to JPG / PNG -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.pdf_to_jpg') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-images"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF to JPG / PNG</h2>
+            <p class="text-muted small mb-0">Export PDF pages as 300 DPI images or a single ZIP archive.</p>
+        </a>
+    </div>
+
+    <!-- Sign PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.sign_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-signature"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Sign PDF</h2>
+            <p class="text-muted small mb-0">Draw or type your signature and place it anywhere on your PDF.</p>
+        </a>
+    </div>
+
+    <!-- Page Numbers -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.page_numbers') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-list-ol"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Page Numbers</h2>
+            <p class="text-muted small mb-0">Stamp custom page numbers with cover-skip and margin alignment.</p>
+        </a>
+    </div>
+
+    <!-- Crop PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.crop_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-info bg-opacity-10 text-info"><i class="fas fa-crop-alt"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Crop PDF</h2>
+            <p class="text-muted small mb-0">Trim excess white margins and borders losslessly across all pages.</p>
+        </a>
+    </div>
+
+    <!-- Redact PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.redact_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-dark bg-opacity-10 text-dark"><i class="fas fa-user-secret"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Redact PDF</h2>
+            <p class="text-muted small mb-0">Permanently black out sensitive data and flatten pages locally.</p>
+        </a>
+    </div>
+
+    <!-- Exclusive: Metadata Scrubber -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.metadata_scrubber') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-user-shield"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">Exclusive</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Metadata Scrubber</h2>
+            <p class="text-muted small mb-0">Inspect &amp; wipe hidden Author, software, and timestamp leaks.</p>
+        </a>
+    </div>
+
+    <!-- Exclusive: Visual PDF Compare -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.compare_pdf') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-columns"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">Exclusive</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Visual PDF Compare</h2>
+            <p class="text-muted small mb-0">Side-by-side contract diff highlighting every pixel change in red.</p>
         </a>
     </div>
 

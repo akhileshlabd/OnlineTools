@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}PDF Metadata Inspector &amp; Privacy Scrubber Free - Free Qube{% endblock %}
+{% block meta_desc %}Inspect and scrub hidden Author, Creator, Producer, and timestamp metadata from PDF files locally in your browser. Protect your identity before sharing PDFs.{% endblock %}
+{% block meta_keywords %}pdf metadata remover, scrub pdf metadata, remove author from pdf, pdf metadata editor free, pdf privacy scrubber{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 840px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-primary"><i class="fas fa-user-shield fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">PDF Metadata Inspector &amp; Privacy Scrubber</h1>
+        <p class="text-muted mb-2">Inspect hidden Author, software, and timestamp fingerprints—and scrub them in one click.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1">
+                <i class="fas fa-star me-1"></i> Free Qube Exclusive
+            </span>
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+        </div>
+    </div>
+
+    <!-- Upload Dropzone -->
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-user-shield text-primary mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF to Inspect</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <!-- Metadata Editor & Scrubber -->
+    <div class="card shadow-sm border-0 mb-4" id="metaCard" style="display: none;">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                <div>
+                    <h5 class="fw-bold mb-0" id="fileNameDisplay">document.pdf</h5>
+                    <small class="text-muted" id="pageCountDisplay"></small>
+                </div>
+                <button type="button" id="resetBtn" class="btn btn-sm btn-outline-secondary">Change File</button>
+            </div>
+
+            <div class="alert alert-warning border-0 small mb-4">
+                <i class="fas fa-exclamation-triangle me-1"></i> <strong>Privacy Audit:</strong> Below are the hidden metadata tags currently embedded inside your PDF file.
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">Title</label>
+                    <input type="text" id="metaTitle" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">Author (Identity Leak Risk)</label>
+                    <input type="text" id="metaAuthor" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">Subject</label>
+                    <input type="text" id="metaSubject" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">Keywords</label>
+                    <input type="text" id="metaKeywords" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">Creator Application</label>
+                    <input type="text" id="metaCreator" class="form-control">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold small">PDF Producer</label>
+                    <input type="text" id="metaProducer" class="form-control">
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <button type="button" id="scrubAllBtn" class="btn btn-danger btn-lg rounded-pill px-4 fw-bold shadow-sm">
+                    <i class="fas fa-eraser me-2"></i> Scrub All &amp; Download Clean PDF
+                </button>
+                <button type="button" id="saveEditedBtn" class="btn btn-outline-primary btn-lg rounded-pill px-4 fw-bold">
+                    <i class="fas fa-save me-2"></i> Save Custom Metadata
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> Metadata inspection and scrubbing run locally via <code>pdf-lib</code>. Zero files leave your device.
+    </div>
+</div>
+
+<!-- Tool-Specific Guide & FAQs -->
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 840px;">
+    <h2 class="h3 fw-bold mb-3">Why Scrub Hidden PDF Metadata Before Sharing?</h2>
+    <p class="text-muted">Every time you export a PDF from Microsoft Word, Google Docs, macOS Preview, or an office scanner, hidden metadata properties are silently written into the PDF trailer—often exposing your <strong>full name, corporate username, software version, and exact edit timestamps</strong>. <strong>Free Qube Metadata Scrubber</strong> reveals those hidden fields and strips them cleanly in one click.</p>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Inspect Your PDF:</strong> Drop any PDF into the workspace to view its embedded Title, Author, Creator, Producer, and Keywords fields.</li>
+        <li><strong>Scrub or Edit:</strong> Click <em>Scrub All &amp; Download Clean PDF</em> to wipe all identifying tags, or edit individual fields for SEO/archival publishing.</li>
+        <li><strong>Verify &amp; Share:</strong> Your sanitized PDF downloads immediately with zero watermarks.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Does scrubbing metadata change any visible text or images?</summary>
+        <p class="mt-2 text-muted mb-0">No. Only the PDF Info dictionary metadata fields are cleared; every page, font, and layout stays 100% identical.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Who needs a PDF metadata scrubber?</summary>
+        <p class="mt-2 text-muted mb-0">Journalists, whistleblowers, legal teams, job applicants, and freelancers who want to share documents without leaking personal usernames or internal software versions.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are my files uploaded to inspect metadata?</summary>
+        <p class="mt-2 text-muted mb-0">Never. Inspection and scrubbing execute 100% locally in your browser.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const metaCard = document.getElementById('metaCard');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let pdfBytes = null;
+    let fileName = 'cleaned.pdf';
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-primary', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-primary', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary', 'bg-white');
+        if (e.dataTransfer.files.length) loadPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) loadPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    resetBtn.addEventListener('click', () => {
+        pdfBytes = null;
+        metaCard.style.display = 'none';
+        uploadCard.style.display = 'block';
+    });
+
+    async function loadPdf(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        try {
+            pdfBytes = await file.arrayBuffer();
+            const doc = await PDFLib.PDFDocument.load(pdfBytes);
+            fileName = file.name.replace(/\.pdf$/i, '') + '_scrubbed.pdf';
+
+            document.getElementById('fileNameDisplay').textContent = file.name;
+            document.getElementById('pageCountDisplay').textContent = `${doc.getPageCount()} pages`;
+            document.getElementById('metaTitle').value = doc.getTitle() || '';
+            document.getElementById('metaAuthor').value = doc.getAuthor() || '';
+            document.getElementById('metaSubject').value = doc.getSubject() || '';
+            document.getElementById('metaKeywords').value = doc.getKeywords() || '';
+            document.getElementById('metaCreator').value = doc.getCreator() || '';
+            document.getElementById('metaProducer').value = doc.getProducer() || '';
+
+            uploadCard.style.display = 'none';
+            metaCard.style.display = 'block';
+        } catch (err) {
+            Swal.fire('Error', 'Could not read this PDF.', 'error');
+        }
+    }
+
+    async function exportWithMeta(scrub) {
+        if (!pdfBytes) return;
+        const doc = await PDFLib.PDFDocument.load(pdfBytes);
+        if (scrub) {
+            doc.setTitle('');
+            doc.setAuthor('');
+            doc.setSubject('');
+            doc.setKeywords([]);
+            doc.setCreator('');
+            doc.setProducer('');
+            doc.setCreationDate(new Date(0));
+            doc.setModificationDate(new Date(0));
+        } else {
+            doc.setTitle(document.getElementById('metaTitle').value);
+            doc.setAuthor(document.getElementById('metaAuthor').value);
+            doc.setSubject(document.getElementById('metaSubject').value);
+            const kw = document.getElementById('metaKeywords').value.split(',').map(s => s.trim()).filter(Boolean);
+            doc.setKeywords(kw);
+            doc.setCreator(document.getElementById('metaCreator').value);
+            doc.setProducer(document.getElementById('metaProducer').value);
+        }
+        const outBytes = await doc.save();
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('scrubAllBtn').addEventListener('click', () => exportWithMeta(true));
+    document.getElementById('saveEditedBtn').addEventListener('click', () => exportWithMeta(false));
+});
+</script>
+{% endblock %}

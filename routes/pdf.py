@@ -32,6 +32,42 @@ def image_to_pdf():
 def lock_pdf():
     return render_template('lock_pdf.html')
 
+@pdf_bp.route('/compress-pdf', methods=['GET'])
+def compress_pdf():
+    return render_template('compress_pdf.html')
+
+@pdf_bp.route('/pdf-to-jpg', methods=['GET'])
+def pdf_to_jpg():
+    return render_template('pdf_to_jpg.html')
+
+@pdf_bp.route('/organize-pdf', methods=['GET'])
+def organize_pdf():
+    return render_template('organize_pdf.html')
+
+@pdf_bp.route('/page-numbers', methods=['GET'])
+def page_numbers():
+    return render_template('page_numbers.html')
+
+@pdf_bp.route('/sign-pdf', methods=['GET'])
+def sign_pdf():
+    return render_template('sign_pdf.html')
+
+@pdf_bp.route('/redact-pdf', methods=['GET'])
+def redact_pdf():
+    return render_template('redact_pdf.html')
+
+@pdf_bp.route('/crop-pdf', methods=['GET'])
+def crop_pdf():
+    return render_template('crop_pdf.html')
+
+@pdf_bp.route('/metadata-scrubber', methods=['GET'])
+def metadata_scrubber():
+    return render_template('metadata_scrubber.html')
+
+@pdf_bp.route('/compare-pdf', methods=['GET'])
+def compare_pdf():
+    return render_template('compare_pdf.html')
+
 @pdf_bp.route('/merge', methods=['GET'])
 def alias_merge():
     return redirect(url_for('pdf.pdf_merger'), code=301)

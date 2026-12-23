@@ -42,6 +42,15 @@
     <url><loc>{{ url_for('pdf.excel_to_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
     <url><loc>{{ url_for('pdf.image_to_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
     <url><loc>{{ url_for('pdf.lock_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.compress_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.pdf_to_jpg', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.organize_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.page_numbers', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.sign_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.redact_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.crop_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.metadata_scrubber', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+    <url><loc>{{ url_for('pdf.compare_pdf', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
     <!-- Dynamic Client-Side PDF Tools -->
     {% for id, tool in pdf_tools.items() %}

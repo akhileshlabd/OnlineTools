@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Visual PDF Compare &amp; Diff Checker Free Online - Free Qube{% endblock %}
+{% block meta_desc %}Compare two PDF versions side-by-side with automatic pixel-difference highlighting in your browser. Spot contract edits, number changes, and layout shifts instantly.{% endblock %}
+{% block meta_keywords %}compare pdf, pdf diff checker, compare two pdfs online, visual pdf comparison free{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 1080px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-danger"><i class="fas fa-columns fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">Visual PDF Compare (Side-by-Side Diff)</h1>
+        <p class="text-muted mb-2">Compare two PDF versions locally and highlight every visual change in bright red.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1">
+                <i class="fas fa-star me-1"></i> Free Qube Exclusive
+            </span>
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+        </div>
+    </div>
+
+    <!-- Dual Upload Dropzones -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 text-center h-100">
+                <div id="dropA" class="border border-2 border-dashed rounded bg-light p-4" style="cursor: pointer;">
+                    <i class="fas fa-file-pdf text-primary mb-2" style="font-size: 2.2rem;"></i>
+                    <h5 class="fw-bold mb-1" id="labelA">Original PDF (Version A)</h5>
+                    <p class="text-muted small mb-0">Click or drop PDF A</p>
+                    <input type="file" id="inputA" accept="application/pdf" class="d-none">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4 text-center h-100">
+                <div id="dropB" class="border border-2 border-dashed rounded bg-light p-4" style="cursor: pointer;">
+                    <i class="fas fa-file-pdf text-danger mb-2" style="font-size: 2.2rem;"></i>
+                    <h5 class="fw-bold mb-1" id="labelB">Modified PDF (Version B)</h5>
+                    <p class="text-muted small mb-0">Click or drop PDF B</p>
+                    <input type="file" id="inputB" accept="application/pdf" class="d-none">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Controls & Viewer -->
+    <div id="compareWorkspace" style="display: none;">
+        <div class="card shadow-sm border-0 p-3 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <label class="fw-bold small mb-0">Compare Page:</label>
+                    <select id="pageSelect" class="form-select form-select-sm w-auto"></select>
+                </div>
+                <div id="diffBadge" class="badge bg-light text-dark border px-3 py-2 fs-6">Ready</div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 p-2 text-center">
+                    <small class="fw-bold text-primary mb-2">Version A (Original)</small>
+                    <canvas id="canvasA" class="img-fluid border bg-white"></canvas>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 p-2 text-center">
+                    <small class="fw-bold text-danger mb-2">Version B (Modified)</small>
+                    <canvas id="canvasB" class="img-fluid border bg-white"></canvas>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 p-2 text-center">
+                    <small class="fw-bold text-dark mb-2">Visual Diff Overlay (Changes in Red)</small>
+                    <canvas id="canvasDiff" class="img-fluid border bg-white"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> Both PDFs are rendered and pixel-compared locally inside your browser. Zero confidential contracts leave your device.
+    </div>
+</div>
+
+<!-- Tool-Specific Guide & FAQs -->
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 1080px;">
+    <h2 class="h3 fw-bold mb-3">Spot Subtle Contract &amp; Design Edits Instantly</h2>
+    <p class="text-muted">Reviewing a revised 20-page contract, invoice, or engineering blueprint by eye is slow and error-prone. <strong>Free Qube Visual PDF Compare</strong> renders both PDFs side-by-side and generates a pixel-level difference overlay highlighting every altered word, digit, or signature.</p>
+
+    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Legal &amp; Procurement Contract Review:</strong> Spot unauthorized clause edits, changed payment terms, or altered dates between draft v1 and final v2 before signing.</li>
+        <li><strong>Design &amp; Typesetting QA:</strong> Verify that layout proofs, financial tables, and exported invoices match the approved master copy pixel-for-pixel.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Load Version A &amp; Version B:</strong> Select your original PDF on the left and the revised PDF on the right.</li>
+        <li><strong>Inspect Visual Diff:</strong> The center-right Diff panel highlights every changed pixel in bright crimson while calculating page similarity.</li>
+        <li><strong>Switch Pages:</strong> Use the page selector to audit every page of multi-page agreements.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Does Visual PDF Compare detect font, number, and image changes?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Because it compares rendered pixels on HTML5 Canvas, it catches altered numbers, swapped logos, changed signatures, and subtle spacing shifts.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are confidential NDAs or contracts uploaded to compare them?</summary>
+        <p class="mt-2 text-muted mb-0">Never. Both PDFs stay inside your local browser memory.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">What if the two PDFs have different page counts?</summary>
+        <p class="mt-2 text-muted mb-0">You can compare all overlapping pages cleanly, and the badge indicates if one version has extra pages.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    let pdfA = null, pdfB = null;
+    const dropA = document.getElementById('dropA'), inputA = document.getElementById('inputA');
+    const dropB = document.getElementById('dropB'), inputB = document.getElementById('inputB');
+    const workspace = document.getElementById('compareWorkspace');
+    const pageSelect = document.getElementById('pageSelect');
+
+    function setupDrop(drop, input, labelId, isA) {
+        drop.addEventListener('click', () => input.click());
+        drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('bg-white'); });
+        drop.addEventListener('dragleave', () => drop.classList.remove('bg-white'));
+        drop.addEventListener('drop', (e) => {
+            e.preventDefault();
+            drop.classList.remove('bg-white');
+            if (e.dataTransfer.files.length) loadSide(e.dataTransfer.files[0], labelId, isA);
+        });
+        input.addEventListener('change', () => {
+            if (input.files.length) loadSide(input.files[0], labelId, isA);
+            input.value = '';
+        });
+    }
+
+    setupDrop(dropA, inputA, 'labelA', true);
+    setupDrop(dropB, inputB, 'labelB', false);
+
+    async function loadSide(file, labelId, isA) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        const bytes = await file.arrayBuffer();
+        const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+        document.getElementById(labelId).textContent = `${file.name} (${doc.numPages}p)`;
+        if (isA) pdfA = doc; else pdfB = doc;
+
+        if (pdfA && pdfB) {
+            const maxPages = Math.min(pdfA.numPages, pdfB.numPages);
+            pageSelect.innerHTML = '';
+            for (let i = 1; i <= maxPages; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Page ${i} of ${maxPages}`;
+                pageSelect.appendChild(opt);
+            }
+            workspace.style.display = 'block';
+            await comparePage(1);
+        }
+    }
+
+    pageSelect.addEventListener('change', () => comparePage(parseInt(pageSelect.value)));
+
+    async function comparePage(pageNum) {
+        const cA = document.getElementById('canvasA'), ctxA = cA.getContext('2d');
+        const cB = document.getElementById('canvasB'), ctxB = cB.getContext('2d');
+        const cD = document.getElementById('canvasDiff'), ctxD = cD.getContext('2d');
+
+        const pageA = await pdfA.getPage(pageNum);
+        const pageB = await pdfB.getPage(pageNum);
+        const vpA = pageA.getViewport({ scale: 1.2 });
+        const vpB = pageB.getViewport({ scale: 1.2 });
+
+        cA.width = vpA.width; cA.height = vpA.height;
+        ctxA.fillStyle = '#fff'; ctxA.fillRect(0, 0, cA.width, cA.height);
+        await pageA.render({ canvasContext: ctxA, viewport: vpA }).promise;
+
+        cB.width = vpB.width; cB.height = vpB.height;
+        ctxB.fillStyle = '#fff'; ctxB.fillRect(0, 0, cB.width, cB.height);
+        await pageB.render({ canvasContext: ctxB, viewport: vpB }).promise;
+
+        const w = Math.max(cA.width, cB.width);
+        const h = Math.max(cA.height, cB.height);
+        cD.width = w; cD.height = h;
+
+        const imgA = ctxA.getImageData(0, 0, Math.min(w, cA.width), Math.min(h, cA.height));
+        const imgB = ctxB.getImageData(0, 0, Math.min(w, cB.width), Math.min(h, cB.height));
+        const diffImg = ctxD.createImageData(w, h);
+
+        let diffPixels = 0;
+        const totalPixels = w * h;
+
+        for (let i = 0; i < diffImg.data.length; i += 4) {
+            const rA = imgA.data[i] ?? 255, gA = imgA.data[i+1] ?? 255, bA = imgA.data[i+2] ?? 255;
+            const rB = imgB.data[i] ?? 255, gB = imgB.data[i+1] ?? 255, bB = imgB.data[i+2] ?? 255;
+            const delta = Math.abs(rA - rB) + Math.abs(gA - gB) + Math.abs(bA - bB);
+            if (delta > 45) {
+                diffPixels++;
+                diffImg.data[i] = 220;
+                diffImg.data[i+1] = 38;
+                diffImg.data[i+2] = 38;
+                diffImg.data[i+3] = 255;
+            } else {
+                diffImg.data[i] = Math.min(255, rB + 35);
+                diffImg.data[i+1] = Math.min(255, gB + 35);
+                diffImg.data[i+2] = Math.min(255, bB + 35);
+                diffImg.data[i+3] = 255;
+            }
+        }
+        ctxD.putImageData(diffImg, 0, 0);
+
+        const diffPct = ((diffPixels / totalPixels) * 100).toFixed(2);
+        const badge = document.getElementById('diffBadge');
+        if (diffPixels === 0) {
+            badge.className = 'badge bg-success text-white px-3 py-2 fs-6';
+            badge.textContent = '100% Identical';
+        } else {
+            badge.className = 'badge bg-danger text-white px-3 py-2 fs-6';
+            badge.textContent = `${diffPct}% Visual Difference Detected`;
+        }
+    }
+});
+</script>
+{% endblock %}

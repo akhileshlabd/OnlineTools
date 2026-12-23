@@ -60,6 +60,52 @@
     </a>
 {% endif %}
 
+    <a href="{{ url_for('pdf.compress_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-compress-alt"></i></div>
+        <h3>Compress PDF</h3>
+        <p>Shrink PDF file size under 100KB–200KB locally in your browser.</p>
+    </a>
+    <a href="{{ url_for('pdf.pdf_to_jpg') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-images"></i></div>
+        <h3>PDF to JPG / PNG</h3>
+        <p>Export PDF pages as high-resolution images or a ZIP archive.</p>
+    </a>
+    <a href="{{ url_for('pdf.organize_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Organize PDF</h3>
+        <p>Drag-and-drop reorder, rotate, duplicate, or delete pages visually.</p>
+    </a>
+    <a href="{{ url_for('pdf.sign_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-signature"></i></div>
+        <h3>Sign PDF</h3>
+        <p>Draw or type your electronic signature and place it anywhere.</p>
+    </a>
+    <a href="{{ url_for('pdf.page_numbers') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-list-ol"></i></div>
+        <h3>Page Numbers</h3>
+        <p>Stamp customizable vector page numbers across your PDF.</p>
+    </a>
+    <a href="{{ url_for('pdf.crop_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-crop-alt"></i></div>
+        <h3>Crop PDF</h3>
+        <p>Trim excess white margins and borders losslessly.</p>
+    </a>
+    <a href="{{ url_for('pdf.redact_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-user-secret"></i></div>
+        <h3>Redact PDF</h3>
+        <p>Permanently black out sensitive data and flatten pages locally.</p>
+    </a>
+    <a href="{{ url_for('pdf.metadata_scrubber') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-user-shield"></i></div>
+        <h3>Metadata Scrubber</h3>
+        <p>Inspect &amp; wipe hidden Author, software, and timestamp leaks.</p>
+    </a>
+    <a href="{{ url_for('pdf.compare_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-columns"></i></div>
+        <h3>Visual PDF Compare</h3>
+        <p>Side-by-side contract diff highlighting every pixel change in red.</p>
+    </a>
+
 
     {% for key, tool in pdf_tools.items() %}
 {% if features['feature_pdf_' ~ tool.id] %}

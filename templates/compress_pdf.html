@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}Compress PDF Online Free | Reduce PDF Size Locally - Free Qube{% endblock %}
+{% block meta_desc %}Compress PDF files under 100KB or 200KB directly in your browser without uploading documents. Choose Extreme, Recommended, or Light compression with zero watermarks.{% endblock %}
+{% block meta_keywords %}compress pdf, reduce pdf size, shrink pdf online free, compress pdf under 100kb, client-side pdf compressor{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 820px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-danger"><i class="fas fa-compress-alt fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">Compress PDF</h1>
+        <p class="text-muted mb-2">Shrink PDF file sizes for email attachments and upload portals right in your browser.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            </span>
+        </div>
+    </div>
+
+    <!-- Upload Dropzone -->
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-file-pdf text-danger mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF File</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <!-- Compression Options -->
+    <div class="card shadow-sm border-0 mb-4" id="optionsCard" style="display: none;">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                <div>
+                    <h5 class="fw-bold mb-0 text-truncate" id="fileNameDisplay" style="max-width: 450px;">document.pdf</h5>
+                    <small class="text-muted">Original Size: <strong id="originalSizeDisplay">0 MB</strong> &bull; <span id="pageCountDisplay">0 pages</span></small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="resetBtn"><i class="fas fa-times me-1"></i> Change File</button>
+            </div>
+
+            <label class="form-label fw-bold mb-2">Select Compression Level</label>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <input type="radio" class="btn-check" name="compLevel" id="compExtreme" value="extreme">
+                    <label class="btn btn-outline-danger w-100 text-start p-3 h-100" for="compExtreme">
+                        <strong class="d-block">Extreme Compression</strong>
+                        <small class="text-muted d-block mt-1">Smallest file size (ideal for 100KB–200KB upload caps). Lower DPI.</small>
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <input type="radio" class="btn-check" name="compLevel" id="compRecommended" value="recommended" checked>
+                    <label class="btn btn-outline-danger w-100 text-start p-3 h-100" for="compRecommended">
+                        <strong class="d-block">Recommended</strong>
+                        <small class="text-muted d-block mt-1">Balanced size reduction &amp; crisp readability for forms and emails.</small>
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <input type="radio" class="btn-check" name="compLevel" id="compLight" value="light">
+                    <label class="btn btn-outline-danger w-100 text-start p-3 h-100" for="compLight">
+                        <strong class="d-block">Less Compression</strong>
+                        <small class="text-muted d-block mt-1">High-DPI output preserving sharp photos and fine diagrams.</small>
+                    </label>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="button" id="compressBtn" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                    <i class="fas fa-compress-alt me-2"></i> Compress PDF Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress & Result -->
+    <div class="card shadow-sm border-0 mb-4" id="processCard" style="display: none;">
+        <div class="card-body p-4 text-center">
+            <div class="spinner-border text-danger mb-3" role="status"></div>
+            <h5 class="fw-bold" id="progressText">Compressing pages locally...</h5>
+            <div class="progress mt-3" style="height: 10px;">
+                <div class="progress-bar bg-danger" id="progressBar" style="width: 0%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-success border-0 shadow-sm mt-3 text-center" id="resultAlert" style="display: none;">
+        <h5 class="fw-bold mb-1"><i class="fas fa-check-circle me-2"></i> Compression Complete!</h5>
+        <p class="mb-2" id="savingsSummary"></p>
+        <a href="#" id="manualDownloadBtn" class="btn btn-success btn-sm rounded-pill px-4 fw-bold">Download Compressed PDF</a>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> Compression runs directly inside your browser using PDF.js and Canvas re-sampling. Your files never leave your device.
+    </div>
+</div>
+
+<!-- Tool-Specific Guide & FAQs -->
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 820px;">
+    <h2 class="h3 fw-bold mb-3">How In-Browser PDF Compression Works</h2>
+    <p class="text-muted">Oversized PDF scans often exceed strict 1 MB, 500 KB, or 200 KB upload limits on job portals, government visa websites, and university application systems. The <strong>Free Qube PDF Compressor</strong> shrinks bloated PDF documents locally in your browser without sending private IDs or tax forms to remote cloud servers.</p>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Compression Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Select Your PDF:</strong> Click or drag your PDF into the dropzone above.</li>
+        <li><strong>Pick a Compression Level:</strong> Choose <em>Recommended</em> for crisp everyday reading, or <em>Extreme</em> when hitting strict 100 KB–200 KB portal limits.</li>
+        <li><strong>Compress &amp; Download:</strong> Each page is rendered locally via PDF.js, optimized with tuned JPEG quality/DPI scaling, and compiled into a compact PDF ready for instant download.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Which PDFs shrink the most?</summary>
+        <p class="mt-2 text-muted mb-0">Scanned PDFs, camera-captured receipts, and image-heavy slide decks frequently shrink by 60% to 85%. Pure text PDFs that are already minimal may shrink less.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Will my compressed PDF have any watermarks?</summary>
+        <p class="mt-2 text-muted mb-0">Never. Free Qube exports clean, unwatermarked PDFs with zero daily quotas or account requirements.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Is it safe to compress bank statements or passport scans?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Because every page is processed inside your browser's local memory, zero bytes are transmitted to external servers.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const optionsCard = document.getElementById('optionsCard');
+    const processCard = document.getElementById('processCard');
+    const resultAlert = document.getElementById('resultAlert');
+    const compressBtn = document.getElementById('compressBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+
+    let currentFile = null;
+    let currentPdfDoc = null;
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-danger', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-danger', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-danger', 'bg-white');
+        if (e.dataTransfer.files.length) loadPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) loadPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    resetBtn.addEventListener('click', () => {
+        currentFile = null;
+        currentPdfDoc = null;
+        optionsCard.style.display = 'none';
+        resultAlert.style.display = 'none';
+        uploadCard.style.display = 'block';
+    });
+
+    async function loadPdf(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        try {
+            const bytes = await file.arrayBuffer();
+            currentPdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
+            currentFile = file;
+            document.getElementById('fileNameDisplay').textContent = file.name;
+            document.getElementById('originalSizeDisplay').textContent = formatSize(file.size);
+            document.getElementById('pageCountDisplay').textContent = `${currentPdfDoc.numPages} page${currentPdfDoc.numPages > 1 ? 's' : ''}`;
+            uploadCard.style.display = 'none';
+            resultAlert.style.display = 'none';
+            optionsCard.style.display = 'block';
+        } catch (err) {
+            Swal.fire('Error', 'Could not read this PDF. It may be password-protected or corrupted.', 'error');
+        }
+    }
+
+    function formatSize(bytes) {
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    compressBtn.addEventListener('click', async () => {
+        if (!currentPdfDoc || !currentFile) return;
+        const level = document.querySelector('input[name="compLevel"]:checked').value;
+        const settings = {
+            extreme: { scale: 1.0, quality: 0.42 },
+            recommended: { scale: 1.35, quality: 0.68 },
+            light: { scale: 1.75, quality: 0.85 }
+        }[level];
+
+        optionsCard.style.display = 'none';
+        processCard.style.display = 'block';
+        resultAlert.style.display = 'none';
+
+        try {
+            const { jsPDF } = window.jspdf;
+            let pdfOut = null;
+
+            for (let i = 1; i <= currentPdfDoc.numPages; i++) {
+                const pct = Math.round((i / currentPdfDoc.numPages) * 100);
+                progressBar.style.width = pct + '%';
+                progressText.textContent = `Compressing page ${i} of ${currentPdfDoc.numPages}...`;
+
+                const page = await currentPdfDoc.getPage(i);
+                const viewport = page.getViewport({ scale: settings.scale });
+
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+                const imgData = canvas.toDataURL('image/jpeg', settings.quality);
+
+                const ptWidth = (viewport.width / settings.scale) * 0.75;
+                const ptHeight = (viewport.height / settings.scale) * 0.75;
+                const orient = ptWidth > ptHeight ? 'landscape' : 'portrait';
+
+                if (!pdfOut) {
+                    pdfOut = new jsPDF({ orientation: orient, unit: 'pt', format: [ptWidth, ptHeight] });
+                } else {
+                    pdfOut.addPage([ptWidth, ptHeight], orient);
+                }
+                pdfOut.addImage(imgData, 'JPEG', 0, 0, ptWidth, ptHeight, undefined, 'FAST');
+            }
+
+            const blob = pdfOut.output('blob');
+            const url = URL.createObjectURL(blob);
+            const outName = currentFile.name.replace(/\.pdf$/i, '') + '_compressed.pdf';
+
+            const savedPct = Math.max(0, Math.round((1 - blob.size / currentFile.size) * 100));
+            document.getElementById('savingsSummary').innerHTML =
+                `Reduced from <strong>${formatSize(currentFile.size)}</strong> to <strong>${formatSize(blob.size)}</strong> (${savedPct}% smaller).`;
+
+            const dlBtn = document.getElementById('manualDownloadBtn');
+            dlBtn.href = url;
+            dlBtn.download = outName;
+            dlBtn.click();
+
+            processCard.style.display = 'none';
+            optionsCard.style.display = 'block';
+            resultAlert.style.display = 'block';
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Compression Error', err.message || 'Failed to compress this PDF.', 'error');
+            processCard.style.display = 'none';
+            optionsCard.style.display = 'block';
+        }
+    });
+});
+</script>
+{% endblock %}

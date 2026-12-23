@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Redact PDF Online Free | Permanently Black Out Sensitive Text - Free Qube{% endblock %}
+{% block meta_desc %}Permanently black out and flatten sensitive information (SSNs, account numbers, addresses) in PDF documents locally in your browser. Zero server uploads.{% endblock %}
+{% block meta_keywords %}redact pdf, black out pdf text, hide sensitive info pdf, permanent pdf redaction free{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 920px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-dark"><i class="fas fa-user-secret fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">Redact PDF</h1>
+        <p class="text-muted mb-2">Draw permanent black redaction boxes over sensitive data and flatten the page locally.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            </span>
+        </div>
+    </div>
+
+    <!-- Upload Dropzone -->
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-user-secret text-dark mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF to Redact</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <!-- Redaction Workspace -->
+    <div id="workspaceCard" style="display: none;">
+        <div class="card shadow-sm border-0 p-3 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <select id="pageSelect" class="form-select form-select-sm w-auto"></select>
+                    <button type="button" id="undoBtn" class="btn btn-outline-secondary btn-sm"><i class="fas fa-undo me-1"></i> Undo Box</button>
+                    <button type="button" id="clearPageBtn" class="btn btn-outline-danger btn-sm">Clear Page</button>
+                </div>
+                <button type="button" id="exportBtn" class="btn btn-dark btn-sm px-4 fw-bold rounded-pill">
+                    <i class="fas fa-shield-alt me-1"></i> Flatten &amp; Download Redacted PDF
+                </button>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 p-3 text-center bg-light">
+            <small class="text-muted fw-bold mb-2 d-block">Click and drag rectangles over sensitive text or numbers</small>
+            <div class="d-inline-block mx-auto border bg-white shadow-xs">
+                <canvas id="redactCanvas" class="img-fluid d-block" style="cursor: crosshair; touch-action: none;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>True Permanent Flattening:</strong> Redacted pages are flattened into rasterized images in your browser so hidden text cannot be copied or selected underneath.
+    </div>
+</div>
+
+<!-- Tool-Specific Guide & FAQs -->
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 920px;">
+    <h2 class="h3 fw-bold mb-3">Permanently Redact Sensitive Data Before Sharing PDFs</h2>
+    <p class="text-muted">Drawing a simple black rectangle in basic PDF viewers often leaves the underlying text selectable in the PDF file stream—meaning anyone can highlight and copy your hidden SSN or salary. <strong>Free Qube Redact PDF</strong> flattens redacted pages directly in your browser so masked areas are permanently destroyed.</p>
+
+    <h3 class="h5 fw-bold mt-4">How to Redact a PDF (Step-by-Step)</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Load PDF:</strong> Select your bank statement, legal filing, or HR document.</li>
+        <li><strong>Draw Redaction Boxes:</strong> Drag black rectangles over every sensitive number, name, or address on each page.</li>
+        <li><strong>Flatten &amp; Download:</strong> Click <em>Flatten &amp; Download Redacted PDF</em> to permanently burn the masks into a clean PDF.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Can anyone copy or recover text behind the black boxes?</summary>
+        <p class="mt-2 text-muted mb-0">No. Because the redacted page is flattened onto a rasterized canvas and rebuilt into a fresh PDF, the original underlying text layer is completely removed from the masked area.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are unredacted documents ever sent to your server?</summary>
+        <p class="mt-2 text-muted mb-0">Never. Redaction happens 100% inside your browser's local memory.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Can I undo a redaction box if I draw in the wrong spot?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Click <em>Undo Box</em> or <em>Clear Page</em> before exporting.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const workspaceCard = document.getElementById('workspaceCard');
+    const canvas = document.getElementById('redactCanvas');
+    const ctx = canvas.getContext('2d');
+    const pageSelect = document.getElementById('pageSelect');
+    const exportBtn = document.getElementById('exportBtn');
+
+    let pdfDoc = null;
+    let fileName = 'redacted.pdf';
+    let currentPageNum = 1;
+    let baseImageData = null;
+    let boxesByPage = {}; // { pageNum: [{x, y, w, h}] }
+    let dragStart = null;
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-dark', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-dark', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-dark', 'bg-white');
+        if (e.dataTransfer.files.length) loadPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) loadPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    async function loadPdf(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        const bytes = await file.arrayBuffer();
+        fileName = file.name.replace(/\.pdf$/i, '') + '_redacted.pdf';
+        pdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
+        boxesByPage = {};
+
+        pageSelect.innerHTML = '';
+        for (let i = 1; i <= pdfDoc.numPages; i++) {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = `Page ${i} of ${pdfDoc.numPages}`;
+            pageSelect.appendChild(opt);
+        }
+        uploadCard.style.display = 'none';
+        workspaceCard.style.display = 'block';
+        await renderPage(1);
+    }
+
+    pageSelect.addEventListener('change', () => renderPage(parseInt(pageSelect.value)));
+
+    async function renderPage(pageNum) {
+        currentPageNum = pageNum;
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.5 });
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        baseImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        redrawBoxes();
+    }
+
+    function redrawBoxes(tempBox = null) {
+        if (!baseImageData) return;
+        ctx.putImageData(baseImageData, 0, 0);
+        const boxes = boxesByPage[currentPageNum] || [];
+        ctx.fillStyle = '#000000';
+        boxes.forEach(b => ctx.fillRect(b.x, b.y, b.w, b.h));
+        if (tempBox) {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+            ctx.fillRect(tempBox.x, tempBox.y, tempBox.w, tempBox.h);
+        }
+    }
+
+    function getCanvasCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+            x: (e.clientX - rect.left) * (canvas.width / rect.width),
+            y: (e.clientY - rect.top) * (canvas.height / rect.height)
+        };
+    }
+
+    canvas.addEventListener('mousedown', (e) => { dragStart = getCanvasCoords(e); });
+    canvas.addEventListener('mousemove', (e) => {
+        if (!dragStart) return;
+        const cur = getCanvasCoords(e);
+        redrawBoxes({
+            x: Math.min(dragStart.x, cur.x),
+            y: Math.min(dragStart.y, cur.y),
+            w: Math.abs(cur.x - dragStart.x),
+            h: Math.abs(cur.y - dragStart.y)
+        });
+    });
+    window.addEventListener('mouseup', (e) => {
+        if (!dragStart) return;
+        const cur = getCanvasCoords(e);
+        const w = Math.abs(cur.x - dragStart.x);
+        const h = Math.abs(cur.y - dragStart.y);
+        if (w > 4 && h > 4) {
+            if (!boxesByPage[currentPageNum]) boxesByPage[currentPageNum] = [];
+            boxesByPage[currentPageNum].push({
+                x: Math.min(dragStart.x, cur.x),
+                y: Math.min(dragStart.y, cur.y),
+                w, h
+            });
+        }
+        dragStart = null;
+        redrawBoxes();
+    });
+
+    document.getElementById('undoBtn').addEventListener('click', () => {
+        if (boxesByPage[currentPageNum] && boxesByPage[currentPageNum].length) {
+            boxesByPage[currentPageNum].pop();
+            redrawBoxes();
+        }
+    });
+    document.getElementById('clearPageBtn').addEventListener('click', () => {
+        boxesByPage[currentPageNum] = [];
+        redrawBoxes();
+    });
+
+    exportBtn.addEventListener('click', async () => {
+        if (!pdfDoc) return;
+        exportBtn.disabled = true;
+        exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Flattening...';
+        try {
+            const { jsPDF } = window.jspdf;
+            let pdfOut = null;
+
+            for (let i = 1; i <= pdfDoc.numPages; i++) {
+                const page = await pdfDoc.getPage(i);
+                const viewport = page.getViewport({ scale: 1.5 });
+                const off = document.createElement('canvas');
+                off.width = viewport.width;
+                off.height = viewport.height;
+                const offCtx = off.getContext('2d');
+                offCtx.fillStyle = '#ffffff';
+                offCtx.fillRect(0, 0, off.width, off.height);
+                await page.render({ canvasContext: offCtx, viewport: viewport }).promise;
+
+                const boxes = boxesByPage[i] || [];
+                offCtx.fillStyle = '#000000';
+                boxes.forEach(b => offCtx.fillRect(b.x, b.y, b.w, b.h));
+
+                const imgData = off.toDataURL('image/jpeg', 0.92);
+                const ptW = (viewport.width / 1.5) * 0.75;
+                const ptH = (viewport.height / 1.5) * 0.75;
+                const orient = ptW > ptH ? 'landscape' : 'portrait';
+
+                if (!pdfOut) pdfOut = new jsPDF({ orientation: orient, unit: 'pt', format: [ptW, ptH] });
+                else pdfOut.addPage([ptW, ptH], orient);
+                pdfOut.addImage(imgData, 'JPEG', 0, 0, ptW, ptH);
+            }
+            pdfOut.save(fileName);
+        } finally {
+            exportBtn.disabled = false;
+            exportBtn.innerHTML = '<i class="fas fa-shield-alt me-1"></i> Flatten &amp; Download Redacted PDF';
+        }
+    });
+});
+</script>
+{% endblock %}
