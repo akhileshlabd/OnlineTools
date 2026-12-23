@@ -25,8 +25,6 @@ SUPPORTED_LANGUAGES = {'en': 'English'}
 
 @app.before_request
 def handle_language_and_redirects():
-    if request.path == '/health':
-        return None
     # If any query parameter lang= is requested, redirect 301 to the clean canonical path
     if request.args.get('lang'):
         return redirect(request.path, code=301)
@@ -102,10 +100,6 @@ def redirect_math(subpath=None):
     return redirect('/', code=301)
 
 @app.route('/health')
-def health_check():
-    from flask import jsonify
-    return jsonify({"status": "ok"}), 200
-
 @app.route('/health/')
 @app.route('/health/<path:subpath>')
 def redirect_health(subpath=None):
