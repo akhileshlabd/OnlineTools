@@ -8,9 +8,17 @@
 <div class="tool-interface" style="max-width: 800px; margin: 0 auto;">
     
     <div class="text-center mb-4">
-        <div class="icon-wrapper mx-auto mb-3 text-primary"><i class="fas {{ tool.icon }} fa-2x"></i></div>
+        <div class="icon-wrapper mx-auto mb-3 text-danger"><i class="fas {{ tool.icon }} fa-2x"></i></div>
         <h1 class="fw-bold h2">{{ tool.name }}</h1>
-        <p class="text-muted">{{ tool.desc }}</p>
+        <p class="text-muted mb-2">{{ tool.desc }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            </span>
+        </div>
     </div>
 
     <form id="dynamicForm">
@@ -106,179 +114,141 @@
 
 <!-- Tool-Specific Guide & Technical Documentation -->
 <article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 900px; margin: 0 auto;">
-    {% if tool.id == 'grayscale' %}
-    <h2 class="fw-bold mb-3">Convert Images to Black &amp; White Online</h2>
-    <p class="text-muted">Convert color photographs and scans into crisp black-and-white images instantly in your browser without uploading your files to remote servers.</p>
+    {% if tool.id == 'rotate_pdf' %}
+    <h2 class="fw-bold mb-3">Rotate PDF Pages Permanently in Your Browser</h2>
+    <p class="text-muted">Fix sideways or upside-down PDF scans in seconds. Using client-side <code>pdf-lib</code> page-dictionary rotation, Free Qube updates page orientation metadata losslessly without re-encoding text or embedded images.</p>
 
-    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
-    <ul class="text-muted">
-        <li><strong>Preparing Documents for Printing:</strong> Save color ink and toner by converting receipts, invoices, and study sheets to monochrome before printing.</li>
-        <li><strong>Artistic Photography:</strong> Give family portraits, architectural shots, and street photography a classic, timeless black-and-white look.</li>
-        <li><strong>Improving Text Readability:</strong> Strip color distractions and paper tints from scanned book pages and handwritten notes.</li>
-    </ul>
+    <div class="row g-3 my-3">
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Execution Mode</strong><span class="small text-muted">100% Local Browser / WASM (Zero uploads)</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Recommended File Size</strong><span class="small text-muted">Up to 100 MB depending on device RAM</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Output Quality</strong><span class="small text-muted">Lossless vector &amp; searchable text preserved</span></div></div>
+    </div>
 
-    <h3 class="h5 fw-bold mt-4">How to Use (3 Easy Steps)</h3>
+    <h3 class="h5 fw-bold mt-4">How to Rotate a PDF (Step-by-Step)</h3>
     <ol class="text-muted mb-4">
-        <li><strong>Select or Drop Image:</strong> Click the upload box or drag any JPG, PNG, WebP, or BMP file into your browser.</li>
-        <li><strong>Instant Preview:</strong> Your browser immediately converts the image to clean grayscale in real time.</li>
-        <li><strong>Download:</strong> Click "Download Result" to save your high-resolution black-and-white image with zero watermarks.</li>
+        <li><strong>Select Your PDF:</strong> Click the upload box or drag your document directly into the dropzone.</li>
+        <li><strong>Choose Rotation Angle:</strong> Click <em>Clockwise (+90°)</em> or <em>Anti-Clockwise (-90°)</em> until your preview orientation is right-side up.</li>
+        <li><strong>Download Rotated PDF:</strong> Click <em>Download PDF</em> to save the permanently rotated file directly to your device.</li>
     </ol>
 
-    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions (FAQ)</h3>
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
     <div class="accordion my-3">
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Does converting to black and white reduce image file size?</summary>
-            <p class="mt-2 text-muted mb-0">Yes. Because monochrome images contain less color complexity, saving the result as PNG or compressed JPEG often reduces file sizes by 20% to 40%.</p>
+            <summary class="fw-bold cursor-pointer">Does rotating a PDF reduce text sharpness or scan quality?</summary>
+            <p class="mt-2 text-muted mb-0">No. Page rotation updates the native PDF <code>/Rotate</code> attribute on each page rather than rasterizing pages into images, so text stays 100% crisp and searchable.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Will my image lose sharpness or resolution?</summary>
-            <p class="mt-2 text-muted mb-0">No. The original pixel dimensions, resolution, and geometric sharpness remain exactly the same as your source file.</p>
+            <summary class="fw-bold cursor-pointer">Will the rotation stay saved when opened in Adobe Acrobat or Chrome?</summary>
+            <p class="mt-2 text-muted mb-0">Yes. Unlike temporary viewer rotation buttons, our tool writes the new orientation into the exported PDF file structure permanently.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Is my uploaded photograph saved on your servers?</summary>
-            <p class="mt-2 text-muted mb-0">Never. All pixel conversion happens inside your browser's local memory. Your photos never leave your device.</p>
+            <summary class="fw-bold cursor-pointer">Are confidential scans uploaded to any server?</summary>
+            <p class="mt-2 text-muted mb-0">Never. All rotation happens inside your local browser memory using JavaScript and WebAssembly.</p>
         </details>
     </div>
 
-    {% elif tool.id == 'blur' %}
-    <h2 class="fw-bold mb-3">Blur Images &amp; Hide Sensitive Information Online</h2>
-    <p class="text-muted">Quickly blur private details, hide personal information, or soften photo backgrounds directly in your web browser.</p>
+    {% elif tool.id == 'remove_page' %}
+    <h2 class="fw-bold mb-3">Remove Unwanted Pages from Any PDF</h2>
+    <p class="text-muted">Clean up bloated PDFs by deleting blank separator sheets, outdated cover pages, or confidential appendices locally in your browser before sharing.</p>
 
-    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
-    <ul class="text-muted">
-        <li><strong>Hiding Sensitive Personal Info:</strong> Conceal credit card numbers, home addresses, phone numbers, and license plates on screenshots before sharing them online.</li>
-        <li><strong>Face Anonymization:</strong> Blur faces in public photos or street photography to protect personal privacy on social media.</li>
-        <li><strong>Softer Backgrounds:</strong> Soften busy backgrounds behind product mockups, profile avatars, and banner graphics.</li>
-    </ul>
+    <div class="row g-3 my-3">
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Execution Mode</strong><span class="small text-muted">100% Local Browser / WASM (Zero uploads)</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Recommended File Size</strong><span class="small text-muted">Up to 100 MB in modern desktop browsers</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Privacy Behavior</strong><span class="small text-muted">Zero server storage; instant RAM cleanup on close</span></div></div>
+    </div>
 
-    <h3 class="h5 fw-bold mt-4">How to Use (3 Easy Steps)</h3>
+    <h3 class="h5 fw-bold mt-4">How to Delete a PDF Page (Step-by-Step)</h3>
     <ol class="text-muted mb-4">
-        <li><strong>Load Image:</strong> Drag and drop your image into the workspace or click to select from your phone or PC.</li>
-        <li><strong>Adjust Blur Slider:</strong> Move the radius slider from subtle softening to strong anonymizing blur.</li>
-        <li><strong>Download:</strong> Click "Download Result" to export your redacted or softened image.</li>
+        <li><strong>Load Your PDF:</strong> Drop your PDF file into the dropzone above to preview the document.</li>
+        <li><strong>Enter Page Number:</strong> Specify the 1-based page number you want removed (e.g., <code>1</code> for the cover page).</li>
+        <li><strong>Process &amp; Save:</strong> Click <em>Process PDF</em> to generate and download your trimmed document immediately.</li>
     </ol>
 
-    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions (FAQ)</h3>
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
     <div class="accordion my-3">
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Can someone unblur or reverse the blurred areas?</summary>
-            <p class="mt-2 text-muted mb-0">When blurred with a medium or high radius, the original pixel information is permanently blended and replaced in the saved image. It cannot be recovered from the downloaded file.</p>
+            <summary class="fw-bold cursor-pointer">Does deleting a page affect the formatting of remaining pages?</summary>
+            <p class="mt-2 text-muted mb-0">No. Remaining pages keep their exact original dimensions, fonts, hyperlinks, and vector graphics untouched.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Does this tool work on mobile phones?</summary>
-            <p class="mt-2 text-muted mb-0">Yes. The tool is fully mobile-friendly and works smoothly on iPhone Safari, Android Chrome, and all major mobile browsers.</p>
+            <summary class="fw-bold cursor-pointer">What if I need to extract several specific pages instead?</summary>
+            <p class="mt-2 text-muted mb-0">For extracting custom ranges (such as pages 3–8), use our <a href="/pdf/pdf-splitter" class="text-primary fw-semibold">Split PDF</a> tool.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Are transparent PNG backgrounds preserved?</summary>
-            <p class="mt-2 text-muted mb-0">Yes. Transparent backgrounds in PNG files are preserved seamlessly without adding black borders.</p>
+            <summary class="fw-bold cursor-pointer">Can I remove pages from a password-protected PDF?</summary>
+            <p class="mt-2 text-muted mb-0">Encrypted PDFs prevent structural edits unless unlocked in your authorized PDF reader first.</p>
         </details>
     </div>
 
-    {% elif tool.id in ['flip_h', 'flip_v', 'rotate_tool'] %}
-    <h2 class="fw-bold mb-3">Rotate &amp; Flip Images Online</h2>
-    <p class="text-muted">Easily fix sideways photos, un-mirror selfie pictures, and correct image orientation with zero quality loss.</p>
+    {% elif tool.id == 'add_blank' %}
+    <h2 class="fw-bold mb-3">Add a Blank Page to Your PDF Document</h2>
+    <p class="text-muted">Append a clean, properly sized blank page to the end of your PDF—ideal for double-sided duplex printing, signature sign-off sheets, or handwritten review notes.</p>
 
-    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
-    <ul class="text-muted">
-        <li><strong>Un-mirroring Selfies:</strong> Flip front-facing camera selfies horizontally so printed shirts, text signs, and hats read correctly from left to right.</li>
-        <li><strong>Fixing Sideways Scans:</strong> Quickly rotate scanned documents, receipts, and homework assignments that were fed sideways into a scanner.</li>
-        <li><strong>Vertical Reflections:</strong> Create upside-down reflections for creative design, water effects, or artistic layouts.</li>
-    </ul>
+    <div class="row g-3 my-3">
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Execution Mode</strong><span class="small text-muted">100% Local Browser / WASM (Zero uploads)</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Recommended File Size</strong><span class="small text-muted">Up to 100 MB with instant processing</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Page Geometry</strong><span class="small text-muted">Matches standard PDF page dimensions cleanly</span></div></div>
+    </div>
 
-    <h3 class="h5 fw-bold mt-4">How to Use (3 Easy Steps)</h3>
+    <h3 class="h5 fw-bold mt-4">How to Append a Blank PDF Page (Step-by-Step)</h3>
     <ol class="text-muted mb-4">
-        <li><strong>Choose Photo:</strong> Upload your photo or screenshot via the file picker or drag-and-drop.</li>
-        <li><strong>Rotate or Flip:</strong> Click Rotate 90°, Flip Horizontal, or Flip Vertical to orient your image properly.</li>
-        <li><strong>Download:</strong> Click "Download Result" to export your perfectly oriented image file immediately.</li>
+        <li><strong>Upload Your PDF:</strong> Select or drag the PDF file you want to extend into the upload area.</li>
+        <li><strong>Process Document:</strong> Click <em>Process PDF</em> to append a clean blank page to the document tree.</li>
+        <li><strong>Download Result:</strong> Save the updated PDF directly to your computer or mobile device.</li>
     </ol>
 
-    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions (FAQ)</h3>
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
     <div class="accordion my-3">
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Why do my phone selfies appear flipped?</summary>
-            <p class="mt-2 text-muted mb-0">Most front-facing phone cameras display a mirror preview to make framing natural, but save the un-mirrored raw capture. Our horizontal flip tool mirrors the file back to how you saw it in the preview.</p>
+            <summary class="fw-bold cursor-pointer">Why add a blank page before duplex printing?</summary>
+            <p class="mt-2 text-muted mb-0">When combining chapters or printing booklets double-sided, an odd page count can cause the next section to print on the back of the previous sheet. Adding a spacer page keeps layouts aligned.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Will rotating cut off or crop the corners of my image?</summary>
-            <p class="mt-2 text-muted mb-0">No. When rotating by 90°, 180°, or 270°, the canvas automatically recalculates its width and height to fit the full rotated dimensions without clipping any content.</p>
+            <summary class="fw-bold cursor-pointer">Will adding a blank page increase file size noticeably?</summary>
+            <p class="mt-2 text-muted mb-0">No. An empty vector PDF page adds less than 1 KB to the total file size.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Does this process degrade image quality?</summary>
-            <p class="mt-2 text-muted mb-0">No. 90-degree rotations and horizontal or vertical flips are mathematically exact transpositions that preserve full image resolution without compression blur.</p>
+            <summary class="fw-bold cursor-pointer">Are my files sent to a remote server?</summary>
+            <p class="mt-2 text-muted mb-0">No. All PDF structural updates execute locally in your browser's memory.</p>
         </details>
     </div>
 
-    {% elif tool.id in ['brightness', 'contrast'] %}
-    <h2 class="fw-bold mb-3">Adjust Photo Brightness &amp; Contrast Online</h2>
-    <p class="text-muted">Easily brighten dark photos, rescue underexposed shots, and improve contrast for clearer text and richer colors.</p>
+    {% else %}
+    <h2 class="fw-bold mb-3">Stamp Custom Text Watermarks on PDF Pages</h2>
+    <p class="text-muted">Protect draft proposals, mark internal invoices as <strong>PAID</strong>, or label confidential contracts directly in your browser using client-side vector text stamping.</p>
 
-    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
-    <ul class="text-muted">
-        <li><strong>Fixing Dark or Underexposed Photos:</strong> Brighten photos taken indoors, in shadows, or at night so faces and background details pop.</li>
-        <li><strong>Improving Scanned Document Legibility:</strong> Boost contrast on faint pencil notes, old invoices, and paper receipts to make text dark and background paper clean.</li>
-        <li><strong>Balancing Washed-Out Images:</strong> Deepen contrast on flat, hazy daylight shots to add depth and vibrant color tones.</li>
-    </ul>
-
-    <h3 class="h5 fw-bold mt-4">How to Use (3 Easy Steps)</h3>
-    <ol class="text-muted mb-4">
-        <li><strong>Upload Photo:</strong> Select any image that needs exposure or lighting adjustments.</li>
-        <li><strong>Slide to Adjust:</strong> Move the brightness or contrast slider while watching the live preview on your screen.</li>
-        <li><strong>Download:</strong> Click "Download Result" to save your enhanced photo instantly.</li>
-    </ol>
-
-    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions (FAQ)</h3>
-    <div class="accordion my-3">
-        <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Can increasing contrast help read faint scanned documents?</summary>
-            <p class="mt-2 text-muted mb-0">Yes. Increasing contrast pushes gray background paper toward pure white and faint pencil or ink marks toward dark black, making text much easier to read.</p>
-        </details>
-        <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">What is the difference between brightness and contrast?</summary>
-            <p class="mt-2 text-muted mb-0">Brightness shifts all pixels lighter or darker uniformly, whereas contrast increases the difference between dark shadows and bright highlights.</p>
-        </details>
-        <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Is my file kept private?</summary>
-            <p class="mt-2 text-muted mb-0">Yes. All adjustments run in your device's memory. Free Qube never uploads your personal photos to cloud servers.</p>
-        </details>
+    <div class="row g-3 my-3">
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Execution Mode</strong><span class="small text-muted">100% Local Browser / WASM (Zero uploads)</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Recommended File Size</strong><span class="small text-muted">Up to 100 MB in modern browsers</span></div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded border h-100"><strong class="d-block text-dark mb-1">Watermark Type</strong><span class="small text-muted">Crisp vector text overlay on every page</span></div></div>
     </div>
 
-    {% elif tool.type == 'pdf' %}
-    <h2 class="fw-bold mb-3">Private In-Browser PDF Tools</h2>
-    <p class="text-muted">Rotate pages, remove unneeded sheets, or add watermarks to your PDF documents entirely within your browser without paying for expensive software subscriptions.</p>
-
-    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
-    <ul class="text-muted">
-        <li><strong>Straightening Scanned Pages:</strong> Fix upside-down or sideways pages in scanned contracts, receipts, and homework assignments.</li>
-        <li><strong>Removing Unwanted Pages:</strong> Delete blank sheets, duplicate forms, or cover pages before emailing a PDF to clients or government agencies.</li>
-        <li><strong>Adding Document Watermarks:</strong> Stamp "CONFIDENTIAL", "DRAFT", or custom review notes onto PDF pages clearly before sharing.</li>
-    </ul>
-
-    <h3 class="h5 fw-bold mt-4">How to Use (3 Easy Steps)</h3>
+    <h3 class="h5 fw-bold mt-4">How to Add a PDF Watermark (Step-by-Step)</h3>
     <ol class="text-muted mb-4">
-        <li><strong>Select Document:</strong> Drag and drop your PDF into the upload area or click to select from your files.</li>
-        <li><strong>Configure Options:</strong> Choose your rotation angle, specify the page number to remove, or enter your custom watermark text.</li>
-        <li><strong>Process &amp; Save:</strong> Click the process button and your modified PDF downloads automatically in seconds.</li>
+        <li><strong>Select PDF File:</strong> Drag and drop your PDF document into the browser dropzone.</li>
+        <li><strong>Enter Watermark Text:</strong> Type your label (for example, <code>CONFIDENTIAL</code>, <code>DRAFT</code>, or <code>INTERNAL USE ONLY</code>).</li>
+        <li><strong>Process &amp; Download:</strong> Click <em>Process PDF</em> to stamp all pages and download your watermarked file.</li>
     </ol>
 
-    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions (FAQ)</h3>
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
     <div class="accordion my-3">
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Can I still select and copy text after rotating or watermarking?</summary>
-            <p class="mt-2 text-muted mb-0">Yes. Because our tool modifies the native PDF document structure without converting pages into raster images, your text remains crisp, selectable, and searchable.</p>
+            <summary class="fw-bold cursor-pointer">Does the watermark obscure underlying document text?</summary>
+            <p class="mt-2 text-muted mb-0">No. Our tool renders a semi-transparent diagonal text overlay so your underlying tables, headings, and signatures remain clearly readable.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Can I remove multiple pages from a PDF?</summary>
-            <p class="mt-2 text-muted mb-0">Yes. You can remove individual pages one at a time or use our dedicated PDF Splitter tool to extract exact page ranges into separate files.</p>
+            <summary class="fw-bold cursor-pointer">Can I also password-protect the watermarked PDF?</summary>
+            <p class="mt-2 text-muted mb-0">Yes. After downloading your watermarked PDF, you can open our <a href="/pdf/lock-pdf" class="text-primary fw-semibold">Lock PDF</a> tool to encrypt it with a password.</p>
         </details>
         <details class="p-3 bg-light rounded border mb-2">
-            <summary class="fw-bold cursor-pointer">Are my confidential documents secure?</summary>
-            <p class="mt-2 text-muted mb-0">Absolutely. Your files never touch our servers. All parsing and page modifications happen directly inside your browser's private memory.</p>
+            <summary class="fw-bold cursor-pointer">Are Free Qube branding watermarks added?</summary>
+            <p class="mt-2 text-muted mb-0">Never. Only the exact watermark text you type is applied to your PDF.</p>
         </details>
     </div>
     {% endif %}
 
     <div class="border-top pt-3 mt-4 text-muted small">
-        <p class="mb-0"><i class="fas fa-lock text-success me-1"></i> <strong>Client-Side First Privacy:</strong> Most tools run 100% locally in your browser using WebAssembly—your files stay on your device. For the few specialized features requiring server processing, files are encrypted via HTTPS and deleted immediately after conversion.</p>
+        <p class="mb-0"><i class="fas fa-lock text-success me-1"></i> <strong>100% Client-Side Privacy:</strong> This PDF tool executes locally in your browser using WebAssembly and <code>pdf-lib</code>. Your files never leave your device.</p>
     </div>
 </article>
 {% endblock %}

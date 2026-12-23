@@ -45,12 +45,34 @@ def index():
     
     return render_template('blog_hub.html', blogs=blogs, page=page, total_pages=total_pages)
 
+RETIRED_BLOG_SLUGS = {
+    'how-to-remove-pdf-owner-passwords-safely-for-editing-printing',
+    'rise-of-local-ai-2026-offline-web-apps-smartphones',
+    'master-your-digital-workflow-free-qube-tools',
+    'the-iphone-18-price-hike-is-the-new-tech-actually-worth-the-cost',
+    'the-great-ai-pivot-why-tech-giants-are-abandoning-the-cloud-for-on-device-processing',
+    'breaking-u-s-judge-blocks-trump-limits-on-visas-for-foreign-students-journalists',
+    'how-to-resize-images-free-online-in-2026-fast-secure',
+    'how-to-convert-images-free-online-in-2026-fast-secure',
+    'how-to-remove-image-background-free-online-in-2026-fast-secure',
+    'how-to-create-passport-photos-free-online-in-2026-fast-secure',
+    'how-to-blur-images-free-online-in-2026-fast-secure',
+    'how-to-generate-qr-codes-free-online-in-2026-fast-secure',
+    'how-to-calculate-emi-free-online-in-2026-fast-secure',
+    'how-to-format-json-free-online-in-2026-fast-secure',
+    'mastering-javascript-2026-in-browser-playground-guide',
+    'how-sip-returns-are-calculated-formula-real-examples',
+    'how-to-format-validate-debug-json-safely-online',
+}
+
 @blogs_bp.route('/how-to-remove-pdf-owner-passwords-safely-for-editing-printing')
 def redirect_removed_pdf_pw_blog():
     return redirect('/blog/', code=301)
 
 @blogs_bp.route('/<slug>', methods=['GET', 'POST'])
 def view_blog(slug):
+    if slug in RETIRED_BLOG_SLUGS:
+        return redirect('/blog/', code=301)
     if slug == 'how-to-remove-pdf-owner-passwords-safely-for-editing-printing':
         return redirect('/blog/', code=301)
     conn = get_db_connection()

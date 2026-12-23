@@ -28,73 +28,7 @@ FEATURE_GROUPS = [
             {"key": "feature_pdf_add_blank", "label": "Add Blank Page"},
             {"key": "feature_pdf_watermark", "label": "Add Watermark"},
         ]
-    },
-    {
-        "key": "feature_nav_image",
-        "label": "Image Tools",
-        "icon": "fa-image",
-        "children": [
-            {"key": "feature_image_resizer", "label": "Image Resizer"},
-            {"key": "feature_image_converter", "label": "Image Converter"},
-            {"key": "feature_image_qr", "label": "QR Generator"},
-            {"key": "feature_image_passport_maker", "label": "Passport Maker"},
-            {"key": "feature_image_bg_remover", "label": "Background Remover"},
-            {"key": "feature_image_grayscale", "label": "Grayscale Image"},
-            {"key": "feature_image_blur", "label": "Blur Image"},
-            {"key": "feature_image_flip_h", "label": "Flip Horizontal"},
-            {"key": "feature_image_flip_v", "label": "Flip Vertical"},
-            {"key": "feature_image_rotate_tool", "label": "Rotate Image"},
-            {"key": "feature_image_brightness", "label": "Adjust Brightness"},
-            {"key": "feature_image_contrast", "label": "Adjust Contrast"},
-        ]
-    },
-    {
-        "key": "feature_nav_finance",
-        "label": "Finance Tools",
-        "icon": "fa-calculator",
-        "children": [
-            {"key": "feature_fin_emi", "label": "EMI Calculator"},
-            {"key": "feature_fin_sip", "label": "SIP Calculator"},
-            {"key": "feature_fin_fd", "label": "FD Calculator"},
-        ]
-    },
-    {
-        "key": "feature_nav_health",
-        "label": "Health Tools",
-        "icon": "fa-heartbeat",
-        "children": [
-            {"key": "feature_health_bmi", "label": "BMI Calculator"},
-            {"key": "feature_health_macro", "label": "Macro Calculator"},
-        ]
-    },
-    {
-        "key": "feature_nav_text",
-        "label": "Text Tools",
-        "icon": "fa-font",
-        "children": [
-            {"key": "feature_text_counter", "label": "Word Counter"},
-            {"key": "feature_text_case", "label": "Case Converter"},
-            {"key": "feature_text_tts", "label": "Text to Speech"},
-        ]
-    },
-    {
-        "key": "feature_nav_network",
-        "label": "Network Tools",
-        "icon": "fa-network-wired",
-        "children": [
-            {"key": "feature_net_ip", "label": "My IP Address"},
-            {"key": "feature_net_ping", "label": "Ping Tester"},
-        ]
-    },
-    {
-        "key": "feature_nav_dev",
-        "label": "Code & Dev Tools",
-        "icon": "fa-code",
-        "children": [
-            {"key": "feature_dev_json", "label": "JSON Formatter"},
-            {"key": "feature_dev_b64", "label": "Base64 Encode/Decode"},
-        ]
-    },
+    }
 ]
 
 

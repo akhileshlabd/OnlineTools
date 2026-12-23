@@ -1,106 +1,206 @@
 {% extends "base.html" %}
 
-{% block title %}Free Qube | Free Online PDF, Image & Video Utility Tools{% endblock %}
-{% block meta_desc %}Free Qube offers powerful, secure, and completely free online utility tools. Convert, merge, split PDFs, edit images, and process video completely offline-in-browser.{% endblock %}
-{% block meta_keywords %}free online tools, pdf tools, image converter, video to mp3, background remover, free qube, secure online utilities{% endblock %}
+{% block title %}Free Qube | Free Online PDF Tools — Merge, Split, Convert &amp; Protect PDFs{% endblock %}
+{% block meta_desc %}Every tool you need to work with PDFs in one place. 100% free, no watermarks, no sign-up — merge, split, rotate, watermark, lock, and convert PDFs locally in your browser.{% endblock %}
+{% block meta_keywords %}free pdf tools, merge pdf, split pdf, word to pdf, excel to pdf, image to pdf, lock pdf, rotate pdf, watermark pdf, client-side pdf editor{% endblock %}
 
+{% block head %}
+<style>
+    .pdf-filter-btn {
+        border-radius: 50px;
+        font-weight: 600;
+        padding: 0.45rem 1.15rem;
+        transition: all 0.2s ease;
+    }
+    .pdf-tool-card {
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        border: 1px solid #e9ecef;
+        border-radius: 14px;
+        background: #ffffff;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .pdf-tool-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -8px rgba(220, 53, 69, 0.18);
+        border-color: rgba(220, 53, 69, 0.35);
+    }
+    .pdf-tool-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<div class="text-center mb-5">
-    <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-pill px-3 py-1 mb-3 shadow-sm">
-        <i class="fas fa-shield-alt me-2"></i> <span class="fw-bold text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Privacy First Platform</span>
+<!-- Concise Above-the-Fold Hero -->
+<div class="text-center mb-4 pt-2">
+    <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-1 mb-2">
+        <i class="fas fa-shield-alt me-2"></i>
+        <span class="fw-bold text-uppercase" style="letter-spacing: 0.8px; font-size: 0.78rem;">Client-Side WebAssembly PDF Suite</span>
     </div>
-    <h1 class="fw-bolder text-dark mb-3 display-4" style="letter-spacing: -1px;">{{ t('hero_title') }}</h1>
-    <p class="text-secondary fs-5 mx-auto" style="max-width: 800px; line-height: 1.6;">{{ t('hero_subtitle') }}</p>
+    <h1 class="fw-bolder text-dark mb-2 display-5" style="letter-spacing: -0.8px;">Every tool you need to work with PDFs in one place</h1>
+    <p class="text-secondary fs-6 mx-auto mb-3" style="max-width: 720px; line-height: 1.55;">
+        100% free, no watermarks, no sign-up — processed locally in your browser whenever possible so your documents never leave your device.
+    </p>
+
+    <!-- Category Filter Pills -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="pdfCategoryTabs" role="tablist">
+        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="organize">Organize</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="convert">Convert</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="edit">Edit</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="security">Security</button>
+    </div>
 </div>
 
-<!-- Main Categories Grid -->
-<div class="row g-4 justify-content-center mb-5">
-    
-    <!-- PDF Tools -->
-    <div class="col-md-6 col-lg-3 d-flex">
-        <a href="{{ url_for('pdf.pdf_hub') }}" class="tool-card w-100 p-4 shadow-sm text-center">
-            <div class="icon-wrapper mx-auto mb-3 text-danger" style="width: 70px; height: 70px; font-size: 2rem;"><i class="fas fa-file-pdf"></i></div>
-            <h3 class="fw-bold text-dark fs-4">PDF Tools</h3>
-            <p class="text-muted mb-0">Merge, split, rotate, watermark, and convert PDF documents in your browser.</p>
-        </a>
-    </div>
+<!-- Immediate Categorized PDF Tool Grid (Above the Fold) -->
+<div class="row g-3 g-md-4 mb-5" id="pdfToolsGrid">
 
-    <!-- Image Tools -->
-    <div class="col-md-6 col-lg-3 d-flex">
-        <a href="{{ url_for('image.image_hub') }}" class="tool-card w-100 p-4 shadow-sm text-center">
-            <div class="icon-wrapper mx-auto mb-3 text-success" style="width: 70px; height: 70px; font-size: 2rem;"><i class="fas fa-image"></i></div>
-            <h3 class="fw-bold text-dark fs-4">Image Tools</h3>
-            <p class="text-muted mb-0">Remove backgrounds with AI, resize, convert to WebP, and generate QR codes.</p>
-        </a>
-    </div>
-
-    <!-- Video & Audio Tools -->
-    <div class="col-md-6 col-lg-3 d-flex">
-        <a href="{{ url_for('video.video_hub') }}" class="tool-card w-100 p-4 shadow-sm text-center">
-            <div class="icon-wrapper mx-auto mb-3" style="width: 70px; height: 70px; font-size: 2rem; color: #6f42c1;"><i class="fas fa-video"></i></div>
-            <h3 class="fw-bold text-dark fs-4">Video &amp; Audio</h3>
-            <p class="text-muted mb-0">Mute video clips and extract high-bitrate MP3 audio with client-side FFmpeg.wasm.</p>
-        </a>
-    </div>
-
-    <!-- Developer Tools -->
-    <div class="col-md-6 col-lg-3 d-flex">
-        <a href="{{ url_for('code.code_hub') }}" class="tool-card w-100 p-4 shadow-sm text-center">
-            <div class="icon-wrapper mx-auto mb-3 text-dark" style="width: 70px; height: 70px; font-size: 2rem;"><i class="fas fa-code"></i></div>
-            <h3 class="fw-bold text-dark fs-4">Developer Tools</h3>
-            <p class="text-muted mb-0">Interactive JS Runner sandbox, JSON formatters, code diffs, Base64, and hashes.</p>
-        </a>
-    </div>
-
-</div>
-
-<!-- Featured: Free Qube Learning Academy -->
-<div class="card border-0 rounded-4 shadow-sm p-4 p-md-5 my-5 text-white overflow-hidden" style="background: linear-gradient(135deg, #0d3b66 0%, #0070d2 100%);">
-    <div class="row align-items-center">
-        <div class="col-lg-8">
-            <span class="badge bg-white text-primary px-3 py-1 rounded-pill fw-bold mb-2">
-                <i class="fas fa-graduation-cap me-1"></i> New: Free Qube Learn
-            </span>
-            <h2 class="display-6 fw-bold mb-2">Master High-Demand Tech Skills from Scratch</h2>
-            <p class="text-white-50 mb-4">
-                Comprehensive, modular learning paths with child-friendly analogies, interactive coding playgrounds, downloadable offline study guides, and actionable 2026/2027 career roadmaps.
-            </p>
-            <div class="d-flex flex-wrap gap-3">
-                <a href="{{ url_for('learn.learn_salesforce') }}" class="btn btn-light text-primary fw-bold px-3 py-2 rounded-pill shadow-xs">
-                    <i class="fas fa-cloud me-1"></i> Salesforce Masterclass
-                </a>
-                <a href="{{ url_for('learn.learn_html') }}" class="btn btn-outline-light fw-bold px-3 py-2 rounded-pill">
-                    <i class="fab fa-html5 me-1"></i> HTML5 Fundamentals
-                </a>
-                <a href="{{ url_for('learn.learn_javascript') }}" class="btn btn-warning text-dark fw-bold px-3 py-2 rounded-pill shadow-xs">
-                    <i class="fab fa-js me-1"></i> Modern JavaScript
-                </a>
+    <!-- Merge PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.pdf_merger') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-object-group"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
             </div>
-        </div>
-        <div class="col-lg-4 text-center text-lg-end mt-4 mt-lg-0">
-            <a href="{{ url_for('learn.learn_hub') }}" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-bold">
-                Browse All Modules <i class="fas fa-arrow-right ms-2"></i>
-            </a>
-        </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Merge PDF</h2>
+            <p class="text-muted small mb-0">Combine multiple PDF files in the exact order you want in seconds.</p>
+        </a>
     </div>
+
+    <!-- Split PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.pdf_splitter') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-file-export"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Split PDF</h2>
+            <p class="text-muted small mb-0">Extract individual pages or custom page ranges into a new PDF.</p>
+        </a>
+    </div>
+
+    <!-- Word to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.word_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-file-word"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Word to PDF</h2>
+            <p class="text-muted small mb-0">Convert DOCX documents into clean, vector-accurate PDF files.</p>
+        </a>
+    </div>
+
+    <!-- Excel to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.excel_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-file-excel"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Excel to PDF</h2>
+            <p class="text-muted small mb-0">Turn XLSX &amp; XLS spreadsheets into formatted, printable PDF tables.</p>
+        </a>
+    </div>
+
+    <!-- Image to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.image_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-file-image"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Image to PDF</h2>
+            <p class="text-muted small mb-0">Pack JPG, PNG, and WebP photos into a tidy PDF document.</p>
+        </a>
+    </div>
+
+    <!-- Lock PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.lock_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-lock"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Lock PDF</h2>
+            <p class="text-muted small mb-0">Encrypt sensitive PDF files with password protection locally.</p>
+        </a>
+    </div>
+
+    <!-- Rotate PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='rotate_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-sync"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Rotate PDF</h2>
+            <p class="text-muted small mb-0">Fix sideways scanned pages by rotating 90, 180, or 270 degrees.</p>
+        </a>
+    </div>
+
+    <!-- Remove Page -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='remove_page') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-trash-alt"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Remove Page</h2>
+            <p class="text-muted small mb-0">Delete unwanted cover sheets or blank pages from any PDF file.</p>
+        </a>
+    </div>
+
+    <!-- Add Blank Page -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="organize">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='add_blank') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-secondary bg-opacity-10 text-secondary"><i class="fas fa-plus-square"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Add Blank Page</h2>
+            <p class="text-muted small mb-0">Append a clean spacer page for double-sided printing or notes.</p>
+        </a>
+    </div>
+
+    <!-- Add Watermark -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='watermark') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-info bg-opacity-10 text-info"><i class="fas fa-water"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Add Watermark</h2>
+            <p class="text-muted small mb-0">Stamp custom text watermarks across PDF pages before sharing.</p>
+        </a>
+    </div>
+
 </div>
 
-<!-- Latest Technical Guides & Curation Layer -->
+<!-- Latest PDF Engineering Guides -->
 {% if latest_blogs %}
 <div class="my-5">
     <div class="d-flex align-items-center justify-content-between mb-4">
         <div>
-            <h2 class="fw-bold text-dark mb-1">Latest Engineering Guides &amp; Insights</h2>
-            <p class="text-muted mb-0">Deep dives into browser sandboxing, PDF cryptography, and client-side processing.</p>
+            <h2 class="fw-bold text-dark mb-1">Latest PDF Guides &amp; Best Practices</h2>
+            <p class="text-muted mb-0">Practical tutorials on PDF security, browser-based compression, and document formatting.</p>
         </div>
-        <a href="/blog/" class="btn btn-outline-primary fw-semibold d-none d-md-inline-block">View All Articles <i class="fas fa-arrow-right ms-1"></i></a>
+        <a href="/blog/" class="btn btn-outline-danger fw-semibold d-none d-md-inline-block">View All Articles <i class="fas fa-arrow-right ms-1"></i></a>
     </div>
 
     <div class="row g-4">
         {% for blog in latest_blogs %}
         <div class="col-md-4 d-flex">
-            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden w-100 d-flex flex-column" style="transition: transform 0.2s, box-shadow 0.2s;">
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden w-100 d-flex flex-column">
                 {% if blog.image_path %}
                 <img src="{{ blog.image_path }}" class="card-img-top" alt="{{ blog.title }}" style="height: 180px; object-fit: cover;">
                 {% endif %}
@@ -110,28 +210,66 @@
                     </div>
                     <h3 class="card-title h5 fw-bold text-dark mb-3" style="line-height: 1.4;">{{ blog.title }}</h3>
                     <p class="card-text text-muted small flex-grow-1" style="line-height: 1.6;">{{ blog.excerpt | striptags | truncate(110) }}</p>
-                    <a href="/blog/{{ blog.slug }}" class="text-primary fw-bold text-decoration-none mt-3">Read Full Guide <i class="fas fa-arrow-right ms-1"></i></a>
+                    <a href="/blog/{{ blog.slug }}" class="text-danger fw-bold text-decoration-none mt-3">Read Full Guide <i class="fas fa-arrow-right ms-1"></i></a>
                 </div>
             </div>
         </div>
         {% endfor %}
     </div>
     <div class="text-center mt-3 d-md-none">
-        <a href="/blog/" class="btn btn-outline-primary fw-semibold w-100">View All Articles <i class="fas fa-arrow-right ms-1"></i></a>
+        <a href="/blog/" class="btn btn-outline-danger fw-semibold w-100">View All Articles <i class="fas fa-arrow-right ms-1"></i></a>
     </div>
 </div>
 {% endif %}
 
-<!-- Comprehensive Technical Specifications & Guide -->
+<!-- Concise Editorial Overview (Below the Tool Grid) -->
 <div class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start">
-    <h2 class="fw-bold mb-3 h2 text-center">Your Secure Hub for Free Online Utilities</h2>
-    <p>Welcome to <strong>Free Qube</strong>, the ultimate collection of free, high-performance online tools designed to make your digital life easier. Whether you need to convert a Word document to a PDF, remove the background from a photograph, or extract an MP3 audio track from a video, we have built a streamlined tool to help you get the job done instantly.</p>
+    <h2 class="fw-bold mb-3 h3 text-center">Why Professionals Trust Free Qube for PDF Workflows</h2>
+    <p class="text-muted"><strong>Free Qube</strong> is a focused, browser-native PDF utility suite built to replace slow, ad-cluttered cloud converters. Whether you are combining signed contracts, extracting specific pages from a report, locking confidential financial statements, or converting Word and Excel files into print-ready PDFs, every tool opens cleanly and processes your document in seconds.</p>
     
-    <h2 class="fw-bold mt-4 h3">Client-Side First Privacy Architecture</h2>
-    <p>In an era of data breaches and intrusive tracking, we believe your files belong to you. Most tools on Free Qube run 100% locally in your browser using modern WebAssembly, FFmpeg.wasm, and local Machine Learning models—meaning your files stay on your device for immediate, private processing.</p>
-    <p>For the few specialized features requiring server processing (such as text-to-speech audio rendering or complex document conversions), files are encrypted via HTTPS and deleted immediately after conversion. We never store, log, or inspect your documents.</p>
-    
-    <h2 class="fw-bold mt-4 h3">No Subscriptions. No Watermarks.</h2>
-    <p>We believe essential digital utilities should be accessible to everyone. Our entire suite of tools is provided completely free of charge. You will never be hit with unexpected paywalls, artificial daily limits, or annoying watermarks stamped onto your downloaded files. Just select your tool, process your file, and go.</p>
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <h3 class="h6 fw-bold text-dark"><i class="fas fa-microchip text-danger me-2"></i>100% Client-Side WebAssembly</h3>
+            <p class="small text-muted mb-0">Our PDF tools run inside your browser's local sandbox using <code>pdf-lib</code> and WebAssembly. Your tax returns, IDs, and legal contracts stay in your device's RAM and are never uploaded to external storage servers.</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="h6 fw-bold text-dark"><i class="fas fa-ban text-success me-2"></i>Zero Watermarks or Paywalls</h3>
+            <p class="small text-muted mb-0">Unlike freemium PDF suites that lock downloads behind subscriptions or stamp branding onto your pages, Free Qube exports clean, unwatermarked PDFs with no account sign-up required.</p>
+        </div>
+        <div class="col-md-4">
+            <h3 class="h6 fw-bold text-dark"><i class="fas fa-bolt text-primary me-2"></i>Instant Offline-Ready Speed</h3>
+            <p class="small text-muted mb-0">Because there are no upload or server queue delays, multi-megabyte documents merge, split, and rotate at your CPU's native speed—even on slow connections.</p>
+        </div>
+    </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('#pdfCategoryTabs .pdf-filter-btn');
+    const items = document.querySelectorAll('#pdfToolsGrid .pdf-tool-item');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+
+            buttons.forEach(b => {
+                b.classList.remove('btn-danger', 'active');
+                b.classList.add('btn-outline-secondary');
+            });
+            this.classList.remove('btn-outline-secondary');
+            this.classList.add('btn-danger', 'active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+</script>
 {% endblock %}

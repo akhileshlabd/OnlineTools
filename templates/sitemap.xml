@@ -32,17 +32,8 @@
         <priority>0.7</priority>
     </url>
 
-    <!-- Core Surviving Category Hubs -->
+    <!-- PDF Hub -->
     <url><loc>{{ url_for('pdf.pdf_hub', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>{{ url_for('image.image_hub', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>{{ url_for('video.video_hub', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>{{ url_for('code.code_hub', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-
-    <!-- Learning Academy Hub & Masterclasses -->
-    <url><loc>{{ url_for('learn.learn_hub', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>{{ url_for('learn.learn_salesforce', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>{{ url_for('learn.learn_html', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>{{ url_for('learn.learn_javascript', _external=True) }}</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 
     <!-- Flagship PDF Tools -->
     <url><loc>{{ url_for('pdf.pdf_merger', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -57,38 +48,19 @@
     <url><loc>{{ url_for('pdf.dynamic_pdf_tool', tool_id=id, _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
     {% endfor %}
 
-    <!-- Flagship Image Tools -->
-    <url><loc>{{ url_for('image.resizer', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    <url><loc>{{ url_for('image.image_converter_page', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    <url><loc>{{ url_for('image.qr_generator', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-
-    <!-- Dynamic Client-Side Image Tools -->
-    {% for id, tool in image_tools.items() %}
-    <url><loc>{{ url_for('image.dynamic_image_tool', tool_id=id, _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    {% endfor %}
-
-    <!-- Video & Audio WebAssembly Tools -->
-    <url><loc>{{ url_for('video.tool_mute', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    <url><loc>{{ url_for('video.tool_extract_audio', _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-
-    <!-- Core Developer Tools -->
-    {% for id, tool in code_tools.items() %}
-    <url><loc>{{ url_for('code.code_tool_page', tool_id=id, _external=True) }}</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    {% endfor %}
-
-    <!-- Blog & Engineering Guides Hub -->
+    <!-- Blog Hub -->
     <url>
         <loc>{{ url_for('blogs.index', _external=True) }}</loc>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
     </url>
 
-    <!-- Active High-Value Engineering Guides -->
+    <!-- Active PDF Engineering Guides -->
     {% if blogs %}
     {% for blog in blogs %}
     <url>
         <loc>{{ url_for('blogs.view_blog', slug=blog['slug'], _external=True) }}</loc>
-        <lastmod>{{ blog['created_at'][:10] }}</lastmod>
+        <lastmod>{{ blog['created_at'].split(' ')[0] if blog['created_at'] else '2026-11-15' }}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

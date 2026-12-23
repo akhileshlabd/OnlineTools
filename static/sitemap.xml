@@ -32,17 +32,8 @@
         <priority>0.7</priority>
     </url>
 
-    <!-- Core Surviving Category Hubs -->
+    <!-- PDF Hub -->
     <url><loc>http://localhost/pdf/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>http://localhost/image/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>http://localhost/video/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>http://localhost/dev/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-
-    <!-- Learning Academy Hub & Masterclasses -->
-    <url><loc>http://localhost/learn/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>http://localhost/learn/salesforce</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>http://localhost/learn/html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-    <url><loc>http://localhost/learn/javascript</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 
     <!-- Flagship PDF Tools -->
     <url><loc>http://localhost/pdf/pdf-merger</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -63,93 +54,15 @@
     <url><loc>http://localhost/pdf/pdf-tool/watermark</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
     
 
-    <!-- Flagship Image Tools -->
-    <url><loc>http://localhost/resizer</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    <url><loc>http://localhost/converter</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    <url><loc>http://localhost/qr-generator</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-
-    <!-- Dynamic Client-Side Image Tools -->
-    
-    <url><loc>http://localhost/image-tool/passport_maker</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/bg_remover</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/grayscale</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/blur</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/flip_h</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/flip_v</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/rotate_tool</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/brightness</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/image-tool/contrast</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-
-    <!-- Video & Audio WebAssembly Tools -->
-    <url><loc>http://localhost/video/mute-video</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    <url><loc>http://localhost/video/extract-audio</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-
-    <!-- Core Developer Tools -->
-    
-    <url><loc>http://localhost/dev/tool/js-runner</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/json-formatter</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/code-diff</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/base64</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/hash-generator</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/jwt-decoder</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/url-encode-decode</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/uuid-generator</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/color-converter</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/box-shadow-generator</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/markdown-editor</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-    <url><loc>http://localhost/dev/tool/html-entities</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-    
-
-    <!-- Blog & Engineering Guides Hub -->
+    <!-- Blog Hub -->
     <url>
         <loc>http://localhost/blog/</loc>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
     </url>
 
-    <!-- Active High-Value Engineering Guides -->
+    <!-- Active PDF Engineering Guides -->
     
-    
-    <url>
-        <loc>http://localhost/blog/mastering-javascript-2026-in-browser-playground-guide</loc>
-        <lastmod>2026-11-15</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>http://localhost/blog/how-to-format-validate-debug-json-safely-online</loc>
-        <lastmod>2026-11-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>http://localhost/blog/how-sip-returns-are-calculated-formula-real-examples</loc>
-        <lastmod>2026-11-11</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
     
     <url>
         <loc>http://localhost/blog/client-side-vs-cloud-pdf-converters-webassembly-privacy</loc>
@@ -196,27 +109,6 @@
     <url>
         <loc>http://localhost/blog/the-complete-guide-to-merging-large-pdfs-locally-in-your-browser</loc>
         <lastmod>2026-10-06</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>http://localhost/blog/the-great-ai-pivot-why-tech-giants-are-abandoning-the-cloud-for-on-device-processing</loc>
-        <lastmod>2026-09-30</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>http://localhost/blog/master-your-digital-workflow-free-qube-tools</loc>
-        <lastmod>2026-09-24</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>http://localhost/blog/rise-of-local-ai-2026-offline-web-apps-smartphones</loc>
-        <lastmod>2026-09-18</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

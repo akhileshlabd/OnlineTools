@@ -1,46 +1,44 @@
 {% extends "base.html" %}
 
 {% block title %}About Us - Free Qube{% endblock %}
-{% block meta_desc %}Learn about Free Qube, our mission to build client-side, privacy-first web utilities using WebAssembly, and our dedicated engineering team led by Dhwani Akhilesh.{% endblock %}
+{% block meta_desc %}Learn about Free Qube, our mission to build client-side, privacy-first PDF utilities using WebAssembly, and our engineering team led by Dhwani Akhilesh.{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-9 col-lg-8 bg-white p-4 p-md-5 rounded shadow-sm text-start">
         <h1 class="fw-bold mb-4">About Free Qube</h1>
         
-        <p class="lead text-muted">Free Qube is an independent, engineer-driven digital platform dedicated to building high-performance, privacy-first web utilities, interactive coding playgrounds, and in-depth technical guides for modern professionals, developers, and students.</p>
+        <p class="lead text-muted">Free Qube is an independent, engineer-driven digital platform dedicated to building fast, privacy-first online PDF utilities and in-depth document workflow guides for professionals, teams, and students.</p>
         
-        <h2 class="h4 fw-bold mt-4">Our Engineering Mission: Client-Side First Architecture</h2>
-        <p>In modern digital workflows, everyday computing tasks—such as combining PDF contracts, redacting confidential documents, resizing high-resolution photos, formatting nested JSON payloads, or trimming video audio tracks—should never require handing over sensitive personal files to remote third-party cloud servers.</p>
-        <p>Historically, web users were faced with an unfortunate compromise: either install expensive, heavyweight desktop software suites or upload private files to cloud-based converter websites where documents linger in temporary storage buckets, vulnerable to data leaks and third-party scraping. Free Qube was founded to solve this dilemma through modern browser-native computing.</p>
-        <p>By leveraging <strong>WebAssembly (Wasm), HTML5 Canvas 2D contexts, Web Workers, and the native Web Cryptography API</strong>, our core tools execute computational workloads directly inside your browser's private sandbox memory. Your files, photos, code snippets, and media remain on your device's RAM. They never cross an external network, providing immediate processing speeds, zero bandwidth delays, and complete data confidentiality.</p>
+        <h2 class="h4 fw-bold mt-4">Our Engineering Mission: Client-Side First PDF Architecture</h2>
+        <p>In everyday workflows, routine PDF tasks—such as combining signed contracts, extracting pages from a report, rotating scanned forms, watermarking proposals, or converting Word and Excel files into PDFs—should never require handing over sensitive documents to remote third-party cloud servers.</p>
+        <p>Historically, users were forced into an unfortunate compromise: either install expensive desktop software suites or upload private files to cloud converter websites where documents linger on remote storage buckets. Free Qube was built to solve this problem using modern browser-native computing.</p>
+        <p>By leveraging <strong>WebAssembly (Wasm), <code>pdf-lib</code>, HTML5 Canvas, and the native Web Cryptography API</strong>, our PDF tools execute directly inside your browser's private sandbox memory. Your files remain on your device's RAM—delivering immediate processing speeds, zero upload delays, and complete document confidentiality.</p>
         
-        <h2 class="h4 fw-bold mt-4">Our Core Pillars</h2>
-        <p>Free Qube organizes its software architecture into six distinct, high-value pillars designed to serve daily digital needs:</p>
+        <h2 class="h4 fw-bold mt-4">Our Core PDF Suite</h2>
+        <p>Free Qube organizes its PDF toolkit into four focused categories:</p>
         <ul>
-            <li><strong>Flagship PDF Engineering Suite:</strong> High-speed document compilation, vector parsing, page-level extraction, rotation, blank page insertion, text watermarking, and AES encryption powered by client-side <code>pdf-lib</code> and WebAssembly runtimes.</li>
-            <li><strong>Client-Side Image Manipulation Engine:</strong> Browser-accelerated raster processing using HTML5 2D Canvas contexts and Google MediaPipe on-device machine learning for AI background removal, pixel-perfect passport photo generation, lossless format transcoding (WebP, PNG, JPG), and vector QR code synthesis.</li>
-            <li><strong>Browser-Compiled Multimedia (FFmpeg.wasm):</strong> Desktop-grade media manipulation brought to the web browser. Users can mute videos without re-encoding and extract high-bitrate MP3/WAV audio tracks from video files locally using compiled FFmpeg WebAssembly binaries.</li>
-            <li><strong>Developer Utilities &amp; Live JavaScript Sandbox:</strong> A full-featured in-browser code editor and JavaScript runner with a live split-screen terminal, alongside privacy-safe JSON syntax formatters, text/code diff analyzers, Base64 converters, and cryptographic digest generators (MD5, SHA-1, SHA-256).</li>
-            <li><strong>Free Qube Learning Academy:</strong> End-to-end, modular educational masterclasses covering Salesforce CRM &amp; Agentforce autonomous AI, modern semantic HTML5 architecture, and modern JavaScript (ES6+), complete with interactive playgrounds and downloadable study guides.</li>
-            <li><strong>Engineering Guides &amp; Research Blog:</strong> Authoritative, long-form technical articles covering browser sandboxing, PDF cryptography, cost averaging economics, and client-side data privacy best practices.</li>
+            <li><strong>Organize PDF:</strong> Merge multiple PDF files in custom order, split or extract specific page ranges, delete unwanted pages, and append blank spacer pages using client-side <code>pdf-lib</code> compilation.</li>
+            <li><strong>Convert to PDF:</strong> Transform Microsoft Word (<code>.docx</code>), Excel spreadsheets (<code>.xlsx</code> / <code>.xls</code>), and JPG/PNG/WebP photos into clean, print-ready PDF documents directly in your browser.</li>
+            <li><strong>Edit PDF:</strong> Fix sideways scans with lossless 90/180/270-degree page rotation and stamp custom text watermarks across pages prior to distribution.</li>
+            <li><strong>PDF Security:</strong> Protect confidential statements and contracts with client-side password encryption before sharing.</li>
         </ul>
         
         <h2 class="h4 fw-bold mt-4">Our Commitment to User Privacy</h2>
-        <p>Privacy is not an afterthought at Free Qube; it is the fundamental architectural constraint that guides every line of code we ship:</p>
+        <p>Privacy is not an afterthought at Free Qube; it is the fundamental architectural constraint behind every tool we ship:</p>
         <ul>
-            <li><strong>100% Client-Side Privacy:</strong> All tools process documents, media, and code strictly within your local browser runtime. Zero bytes of your uploaded files are sent to our servers.</li>
-            <li><strong>Zero Persistent Storage:</strong> Our client-side WebAssembly tools execute entirely in your device's memory pool with zero server transmission, ensuring complete confidentiality.</li>
-            <li><strong>Zero Registration Barriers:</strong> We do not require accounts, logins, email submissions, or phone verification to use any of our tools or educational modules.</li>
-            <li><strong>Clean, Unwatermarked Deliverables:</strong> We believe essential digital utilities should remain clean and professional. We never inject watermarks, branding stamps, or promotional overlays into your exported files.</li>
+            <li><strong>100% Client-Side Processing:</strong> Our PDF tools process documents strictly within your local browser runtime. Zero bytes of your uploaded files are sent to our servers.</li>
+            <li><strong>Zero Persistent Storage:</strong> All allocated memory buffers are reclaimed by your operating system as soon as you close or reload the tab.</li>
+            <li><strong>Zero Registration Barriers:</strong> We never require accounts, logins, email submissions, or phone verification to use any PDF tool.</li>
+            <li><strong>Clean, Unwatermarked Deliverables:</strong> We never inject watermarks, branding stamps, or promotional overlays into your exported PDF files.</li>
         </ul>
         
         <h2 class="h4 fw-bold mt-4">Editorial Ownership &amp; Leadership</h2>
-        <p>Free Qube was founded and is led by <strong>Dhwani Akhilesh</strong>, a software engineer and digital privacy advocate with over a decade of enterprise software and web development experience. Dhwani oversees technical direction, code curation, and educational curriculum design across the platform.</p>
-        <p>Our editorial content, technical tutorials, and educational curriculum are authored and peer-reviewed by Dhwani and a collaborative team of full-stack engineers and security researchers committed to publishing accurate, transparent, and actionable technical guides.</p>
+        <p>Free Qube was founded and is led by <strong>Dhwani Akhilesh</strong>, a software engineer and digital privacy advocate with over a decade of enterprise software and web development experience. Dhwani oversees technical direction, code curation, and editorial quality across the platform.</p>
+        <p>Our PDF guides and technical articles are authored and peer-reviewed by Dhwani and a collaborative engineering team committed to publishing accurate, practical documentation on PDF standards, cryptography, and browser sandboxing.</p>
 
         <h2 class="h4 fw-bold mt-4">Operations &amp; Contact Information</h2>
-        <p>Free Qube operates globally with a remote engineering team. We welcome feature requests, technical feedback, bug reports, and academic inquiries. Reach out to our team directly via email at <a href="mailto:support@freeqube.com" class="text-primary fw-semibold">support@freeqube.com</a> or submit an inquiry through our dedicated <a href="/contact" class="text-primary fw-semibold">Contact Page</a>.</p>
+        <p>Free Qube operates globally with a remote engineering team. We welcome feature requests, technical feedback, and bug reports. Reach out directly via email at <a href="mailto:support@freeqube.com" class="text-primary fw-semibold">support@freeqube.com</a> or submit an inquiry through our <a href="/contact" class="text-primary fw-semibold">Contact Page</a>.</p>
     </div>
 </div>
 {% endblock %}

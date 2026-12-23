@@ -16,11 +16,11 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{% block title %}Free Qube - Free Online PDF & Image Utility Tools{% endblock %}</title>
+    <title>{% block title %}Free Qube - Free Online PDF Tools | Merge, Split &amp; Convert PDFs{% endblock %}</title>
 
     <!-- Meta for SEO -->
-    <meta name="description" content="{% block meta_desc %}Free Qube offers powerful, secure, and completely free online utility tools. Convert, merge, split, and compress PDF files and images instantly in your browser without watermarks.{% endblock %}" />
-    <meta name="keywords" content="{% block meta_keywords %}PDF tools, online PDF editor, image converter, merge PDF, split PDF, compress PDF, compress image, resize image, free pdf tools, no watermark{% endblock %}" />
+    <meta name="description" content="{% block meta_desc %}Free Qube offers fast, free, and privacy-first online PDF tools. Merge, split, rotate, watermark, lock, and convert Word, Excel, and images to PDF directly in your browser.{% endblock %}" />
+    <meta name="keywords" content="{% block meta_keywords %}PDF tools, online PDF editor, merge PDF, split PDF, word to PDF, excel to PDF, image to PDF, lock PDF, rotate PDF, free pdf tools, no watermark{% endblock %}" />
     <meta name="author" content="Free Qube" />
     <meta name="robots" content="index, follow" />
 
@@ -102,13 +102,59 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto fs-6">
-                    <li class="nav-item"><a class="nav-link fw-semibold px-2" href="{{ url_for('pdf.pdf_hub') }}"><i class="fas fa-file-pdf text-danger me-1"></i> PDF Tools</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold px-2" href="{{ url_for('image.image_hub') }}"><i class="fas fa-image text-success me-1"></i> Image Tools</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold px-2" style="color: #6f42c1;" href="{{ url_for('video.video_hub') }}"><i class="fas fa-video me-1"></i> Video &amp; Audio</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold px-2" href="{{ url_for('code.code_hub') }}"><i class="fas fa-code text-dark me-1"></i> Developer Tools</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold px-2 text-primary" href="{{ url_for('learn.learn_hub') }}"><i class="fas fa-graduation-cap me-1"></i> Learn</a></li>
-                    <li class="nav-item"><a class="nav-link fw-semibold px-2" href="/blog/"><i class="fas fa-book-open text-secondary me-1"></i> Blog</a></li>
+                <ul class="navbar-nav ms-auto fs-6 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-2" href="{{ url_for('pdf.pdf_merger') }}"><i class="fas fa-object-group text-danger me-1"></i> Merge PDF</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-2" href="{{ url_for('pdf.pdf_splitter') }}"><i class="fas fa-file-export text-danger me-1"></i> Split PDF</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold px-2" href="#" id="convertPdfDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-exchange-alt text-primary me-1"></i> Convert PDF
+                        </a>
+                        <ul class="dropdown-menu shadow-sm border-0" aria-labelledby="convertPdfDropdown">
+                            <li><a class="dropdown-item py-2" href="{{ url_for('pdf.word_to_pdf') }}"><i class="fas fa-file-word text-primary me-2"></i> Word to PDF</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('pdf.excel_to_pdf') }}"><i class="fas fa-file-excel text-success me-2"></i> Excel to PDF</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ url_for('pdf.image_to_pdf') }}"><i class="fas fa-file-image text-warning me-2"></i> Image to PDF</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold px-2" href="#" id="allPdfToolsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-th-large text-danger me-1"></i> All PDF Tools
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end shadow border-0 p-3" aria-labelledby="allPdfToolsDropdown" style="min-width: 480px;">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <h6 class="dropdown-header text-uppercase fw-bold text-muted px-2">Organize PDF</h6>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.pdf_merger') }}"><i class="fas fa-object-group text-danger me-2"></i> Merge PDF</a>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.pdf_splitter') }}"><i class="fas fa-file-export text-danger me-2"></i> Split PDF</a>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='remove_page') }}"><i class="fas fa-trash-alt text-danger me-2"></i> Remove Page</a>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='add_blank') }}"><i class="fas fa-plus-square text-danger me-2"></i> Add Blank Page</a>
+                                    <h6 class="dropdown-header text-uppercase fw-bold text-muted px-2 mt-2">Convert to PDF</h6>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.word_to_pdf') }}"><i class="fas fa-file-word text-primary me-2"></i> Word to PDF</a>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.excel_to_pdf') }}"><i class="fas fa-file-excel text-success me-2"></i> Excel to PDF</a>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.image_to_pdf') }}"><i class="fas fa-file-image text-warning me-2"></i> Image to PDF</a>
+                                </div>
+                                <div class="col-sm-6">
+                                    <h6 class="dropdown-header text-uppercase fw-bold text-muted px-2">Edit PDF</h6>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='rotate_pdf') }}"><i class="fas fa-sync text-primary me-2"></i> Rotate PDF</a>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.dynamic_pdf_tool', tool_id='watermark') }}"><i class="fas fa-water text-info me-2"></i> Add Watermark</a>
+                                    <h6 class="dropdown-header text-uppercase fw-bold text-muted px-2 mt-2">PDF Security</h6>
+                                    <a class="dropdown-item rounded py-1" href="{{ url_for('pdf.lock_pdf') }}"><i class="fas fa-lock text-success me-2"></i> Lock PDF</a>
+                                    <div class="dropdown-divider my-2"></div>
+                                    <a class="dropdown-item rounded py-1 fw-bold text-danger" href="{{ url_for('pdf.pdf_hub') }}"><i class="fas fa-arrow-right me-2"></i> View PDF Hub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- Future Expansion Slot: Image / Video / Dev categories can be added here post-approval -->
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-2" href="/blog/"><i class="fas fa-book-open text-secondary me-1"></i> Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold px-2" href="/about"><i class="fas fa-info-circle text-secondary me-1"></i> About Us</a>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center ms-lg-3 mt-3 mt-lg-0">
                     <button id="darkModeToggle" class="btn btn-outline-secondary rounded-circle" style="width:40px; height:40px;" aria-label="Toggle Dark Mode">
