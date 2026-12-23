@@ -53,7 +53,7 @@
 
     <!-- Category Filter Pills -->
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="pdfCategoryTabs" role="tablist">
-        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools (19)</button>
+        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools (20)</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="organize">Organize</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="optimize">Optimize</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="convert">Convert</button>
@@ -218,6 +218,18 @@
             </div>
             <h2 class="h5 fw-bold text-dark mb-2">PDF to JPG / PNG</h2>
             <p class="text-muted small mb-0">Export PDF pages as 300 DPI images or a single ZIP archive.</p>
+        </a>
+    </div>
+
+    <!-- PDF Editor & Templates -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="edit">
+        <a href="{{ url_for('pdf.edit_pdf') }}" class="pdf-tool-card p-4 shadow-xs border-danger border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-edit"></i></div>
+                <span class="badge bg-danger text-white rounded-pill" style="font-size: 0.7rem;">Studio</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF Editor &amp; Templates</h2>
+            <p class="text-muted small mb-0">Edit PDFs or create from templates—add text, whiteout, images &amp; shapes.</p>
         </a>
     </div>
 

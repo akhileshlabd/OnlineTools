@@ -1,0 +1,573 @@
+{% extends "base.html" %}
+
+{% block title %}Free Online PDF Editor &amp; Template Studio | Edit PDFs Locally - Free Qube{% endblock %}
+{% block meta_desc %}Edit PDF files or create a new PDF from scratch in your browser. Add text, whiteout typos, insert images, draw, highlight, add checkmarks, and fill forms with zero uploads.{% endblock %}
+{% block meta_keywords %}pdf editor, edit pdf online free, sejda alternative, whiteout pdf, add text to pdf, fill pdf form, pdf template editor{% endblock %}
+
+{% block head %}
+<style>
+    .editor-toolbar {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        padding: 10px 14px;
+        position: sticky;
+        top: 10px;
+        z-index: 100;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .editor-tool-btn {
+        font-weight: 600;
+        font-size: 0.85rem;
+        border-radius: 8px;
+        padding: 6px 11px;
+    }
+    .editor-tool-btn.active {
+        background-color: #dc3545;
+        color: #ffffff;
+        border-color: #dc3545;
+    }
+    .canvas-stage {
+        background: #eef1f5;
+        border-radius: 12px;
+        padding: 24px 12px;
+        overflow: auto;
+        min-height: 520px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    .canvas-container {
+        box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+        background: #ffffff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 1140px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-danger"><i class="fas fa-edit fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">Online PDF Editor &amp; Template Studio</h1>
+        <p class="text-muted mb-2">Edit any PDF or start from a built-in template—add text, whiteout, images, shapes, highlights, and form marks locally.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> 100% Client-Side WASM
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            </span>
+        </div>
+    </div>
+
+    <!-- Start / Upload Screen -->
+    <div id="startCard" class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5 mb-4" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-file-pdf text-danger mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Upload a PDF File to Edit</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF document here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+
+            <div class="border-top pt-4">
+                <p class="fw-bold text-dark mb-3"><i class="fas fa-magic text-primary me-2"></i>Or Create a New PDF from a Ready-Made Template</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <button type="button" class="btn btn-outline-dark rounded-pill px-4 fw-semibold template-btn" data-tpl="blank">
+                        <i class="far fa-file me-1"></i> Blank A4 Document
+                    </button>
+                    <button type="button" class="btn btn-outline-primary rounded-pill px-4 fw-semibold template-btn" data-tpl="invoice">
+                        <i class="fas fa-file-invoice-dollar me-1"></i> Clean Business Invoice
+                    </button>
+                    <button type="button" class="btn btn-outline-success rounded-pill px-4 fw-semibold template-btn" data-tpl="letter">
+                        <i class="fas fa-envelope-open-text me-1"></i> Formal Letterhead
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Editor Workspace -->
+    <div id="editorWorkspace" style="display: none;">
+        <!-- Sticky Sejda-Style Toolbar -->
+        <div class="editor-toolbar mb-3">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <!-- Editing Modes -->
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                    <button type="button" class="btn btn-outline-secondary editor-tool-btn active" id="btnSelect" title="Select & Move">
+                        <i class="fas fa-mouse-pointer"></i> Select
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary editor-tool-btn" id="btnText" title="Click anywhere to add text">
+                        <i class="fas fa-font"></i> Text
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary editor-tool-btn" id="btnWhiteout" title="Cover existing text with whiteout box">
+                        <i class="fas fa-eraser"></i> Whiteout
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary editor-tool-btn" id="btnDraw" title="Freehand pen">
+                        <i class="fas fa-pen"></i> Draw
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary editor-tool-btn" id="btnHighlight" title="Yellow Highlighter">
+                        <i class="fas fa-highlighter"></i> Highlight
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary editor-tool-btn" id="btnImage" title="Insert PNG/JPG image or signature">
+                        <i class="fas fa-image"></i> Image
+                    </button>
+                    <input type="file" id="imgInsertInput" accept="image/*" class="d-none">
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline-secondary editor-tool-btn dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-shapes"></i> Stamps
+                        </button>
+                        <ul class="dropdown-menu shadow-sm">
+                            <li><a class="dropdown-item stamp-opt" href="#" data-stamp="check"><i class="fas fa-check text-success me-2"></i> Checkmark (✓)</a></li>
+                            <li><a class="dropdown-item stamp-opt" href="#" data-stamp="cross"><i class="fas fa-times text-danger me-2"></i> Cross (✗)</a></li>
+                            <li><a class="dropdown-item stamp-opt" href="#" data-stamp="rect"><i class="far fa-square text-primary me-2"></i> Rectangle Box</a></li>
+                            <li><a class="dropdown-item stamp-opt" href="#" data-stamp="circle"><i class="far fa-circle text-primary me-2"></i> Circle</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Styling & Actions -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-1" title="Text / Stroke Color">
+                        <input type="color" id="colorPicker" value="#111827" class="form-control form-control-color form-control-sm" style="width: 34px; height: 32px;">
+                    </div>
+                    <select id="fontSizeSelect" class="form-select form-select-sm w-auto" title="Font Size">
+                        <option value="12">12px</option>
+                        <option value="16" selected>16px</option>
+                        <option value="20">20px</option>
+                        <option value="26">26px</option>
+                        <option value="34">34px</option>
+                    </select>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="btnUndo" title="Undo"><i class="fas fa-undo"></i></button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="btnDeleteObj" title="Delete Selected Object"><i class="fas fa-trash"></i></button>
+                    <button type="button" class="btn btn-danger btn-sm px-3 fw-bold rounded-pill shadow-xs" id="btnExport">
+                        <i class="fas fa-download me-1"></i> Apply &amp; Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page Bar -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 pt-2 border-top small">
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-light btn-sm border" id="btnPrevPage"><i class="fas fa-chevron-left"></i></button>
+                    <span class="fw-bold" id="pageIndicator">Page 1 of 1</span>
+                    <button type="button" class="btn btn-light btn-sm border" id="btnNextPage"><i class="fas fa-chevron-right"></i></button>
+                    <button type="button" class="btn btn-outline-primary btn-sm ms-2" id="btnAddBlankPage"><i class="fas fa-plus me-1"></i> Add Blank Page</button>
+                </div>
+                <div class="text-muted">
+                    <span class="me-3"><i class="fas fa-info-circle text-primary me-1"></i> Double-click any text box to edit</span>
+                    <button type="button" class="btn btn-link btn-sm text-danger p-0 text-decoration-none" id="btnResetDoc">Close Document</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Fabric.js Canvas Stage -->
+        <div class="canvas-stage mb-4">
+            <canvas id="editorCanvas"></canvas>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> All editing, whiteouts, text overlays, and PDF exports run directly in your browser using <code>PDF.js</code>, <code>Fabric.js</code>, and <code>pdf-lib</code>. Zero files leave your device.
+    </div>
+</div>
+
+<!-- Tool-Specific Guide & FAQs -->
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 1140px;">
+    <h2 class="h3 fw-bold mb-3">Edit PDFs &amp; Build Custom Documents Directly in Your Browser</h2>
+    <p class="text-muted">The <strong>Free Qube Online PDF Editor</strong> gives you a clean, Sejda-inspired workspace right inside your browser—with zero account walls, zero file size traps, and zero watermarks. Whether you are filling out a non-interactive PDF form, covering a typo with Whiteout and typing over it, inserting a company logo, or generating a fresh invoice from a template, every edit happens locally on your device.</p>
+
+    <h3 class="h5 fw-bold mt-4">How to Edit or Create a PDF (Step-by-Step)</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Upload or Pick a Template:</strong> Drag an existing PDF into the dropzone, or click <em>Blank A4 Document</em>, <em>Clean Business Invoice</em>, or <em>Formal Letterhead</em> to start from scratch.</li>
+        <li><strong>Add Text, Whiteout &amp; Annotations:</strong> Select <em>Text</em> to click and type anywhere, use <em>Whiteout</em> to cleanly mask outdated lines before typing replacements, or insert images, checkmarks (✓), highlights, and freehand drawings.</li>
+        <li><strong>Apply &amp; Download:</strong> Click <em>Apply &amp; Download PDF</em> to compile your edits into a crisp, standards-compliant PDF using <code>pdf-lib</code>.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">How do I edit or replace existing text in a PDF?</summary>
+        <p class="mt-2 text-muted mb-0">Because PDFs store text as fixed-position glyphs rather than flowing paragraphs, the cleanest browser-native method is <strong>Whiteout + Text</strong>: draw a Whiteout rectangle over the outdated word or number, then click <em>Text</em> to type the replacement cleanly on top.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Can I fill out PDF forms that don't have clickable fields?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Use the <em>Text</em> tool to type into blank form lines and the <em>Stamps</em> menu to place crisp checkmarks (✓) or crosses (✗) inside checkboxes.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are my edited PDFs uploaded to any server?</summary>
+        <p class="mt-2 text-muted mb-0">Never. Rendering, canvas editing, and final PDF generation happen 100% inside your browser's memory.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Does Free Qube add watermarks to edited PDFs?</summary>
+        <p class="mt-2 text-muted mb-0">No. Your exported PDF is completely clean and unbranded.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const startCard = document.getElementById('startCard');
+    const editorWorkspace = document.getElementById('editorWorkspace');
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const imgInsertInput = document.getElementById('imgInsertInput');
+    const colorPicker = document.getElementById('colorPicker');
+    const fontSizeSelect = document.getElementById('fontSizeSelect');
+
+    let fabricCanvas = new fabric.Canvas('editorCanvas', { preserveObjectStacking: true });
+    let rawPdfBytes = null;
+    let pdfJsDoc = null;
+    let fileName = 'edited_document.pdf';
+    let currentPage = 1;
+    let totalPages = 1;
+    let activeTool = 'select';
+    let pageStates = {}; // { pageNum: fabricJSON }
+    let undoStack = [];
+    const RENDER_SCALE = 1.4;
+
+    // File upload handlers
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-danger', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-danger', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-danger', 'bg-white');
+        if (e.dataTransfer.files.length) loadPdfFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) loadPdfFile(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    // Built-in Templates
+    document.querySelectorAll('.template-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const tpl = btn.getAttribute('data-tpl');
+            await createTemplatePdf(tpl);
+        });
+    });
+
+    async function createTemplatePdf(tpl) {
+        const { PDFDocument, StandardFonts, rgb } = PDFLib;
+        const doc = await PDFDocument.create();
+        const page = doc.addPage([595.28, 841.89]); // A4
+        const font = await doc.embedFont(StandardFonts.Helvetica);
+        const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+
+        if (tpl === 'invoice') {
+            page.drawRectangle({ x: 0, y: 760, width: 595.28, height: 82, color: rgb(0.08, 0.24, 0.45) });
+            page.drawText('INVOICE', { x: 45, y: 790, size: 26, font: bold, color: rgb(1, 1, 1) });
+            page.drawText('Invoice #: INV-2026-001', { x: 390, y: 796, size: 11, font: font, color: rgb(0.9, 0.9, 0.9) });
+            page.drawText('Date: 2026-12-24', { x: 390, y: 780, size: 11, font: font, color: rgb(0.9, 0.9, 0.9) });
+            page.drawText('From: Your Company Name', { x: 45, y: 715, size: 12, font: bold, color: rgb(0.1, 0.1, 0.1) });
+            page.drawText('123 Business Street, City, Country', { x: 45, y: 698, size: 10, font: font, color: rgb(0.4, 0.4, 0.4) });
+            page.drawText('Bill To: Client Name', { x: 340, y: 715, size: 12, font: bold, color: rgb(0.1, 0.1, 0.1) });
+            page.drawText('Client Address Line', { x: 340, y: 698, size: 10, font: font, color: rgb(0.4, 0.4, 0.4) });
+            page.drawRectangle({ x: 45, y: 635, width: 505, height: 24, color: rgb(0.93, 0.95, 0.98) });
+            page.drawText('Description', { x: 55, y: 643, size: 10, font: bold, color: rgb(0.1, 0.1, 0.1) });
+            page.drawText('Qty', { x: 340, y: 643, size: 10, font: bold, color: rgb(0.1, 0.1, 0.1) });
+            page.drawText('Amount', { x: 470, y: 643, size: 10, font: bold, color: rgb(0.1, 0.1, 0.1) });
+            page.drawLine({ start: { x: 45, y: 580 }, end: { x: 550, y: 580 }, thickness: 0.5, color: rgb(0.8, 0.8, 0.8) });
+            page.drawText('Total Due: $0.00', { x: 430, y: 530, size: 13, font: bold, color: rgb(0.08, 0.24, 0.45) });
+            fileName = 'invoice_edited.pdf';
+        } else if (tpl === 'letter') {
+            page.drawLine({ start: { x: 50, y: 770 }, end: { x: 545, y: 770 }, thickness: 2, color: rgb(0.1, 0.5, 0.35) });
+            page.drawText('YOUR ORGANIZATION NAME', { x: 50, y: 785, size: 16, font: bold, color: rgb(0.1, 0.5, 0.35) });
+            page.drawText('Date: ____________', { x: 50, y: 730, size: 11, font: font, color: rgb(0.2, 0.2, 0.2) });
+            page.drawText('Dear Recipient,', { x: 50, y: 690, size: 11, font: bold, color: rgb(0.1, 0.1, 0.1) });
+            page.drawText('Click Text in the toolbar above to write your letter content here.', { x: 50, y: 660, size: 11, font: font, color: rgb(0.45, 0.45, 0.45) });
+            fileName = 'letter_edited.pdf';
+        } else {
+            fileName = 'new_document.pdf';
+        }
+
+        const bytes = await doc.save();
+        await initDocument(bytes.buffer, fileName);
+    }
+
+    async function loadPdfFile(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        const bytes = await file.arrayBuffer();
+        await initDocument(bytes, file.name.replace(/\.pdf$/i, '') + '_edited.pdf');
+    }
+
+    async function initDocument(bytes, outName) {
+        rawPdfBytes = bytes;
+        fileName = outName;
+        pageStates = {};
+        undoStack = [];
+        pdfJsDoc = await pdfjsLib.getDocument({ data: rawPdfBytes.slice(0) }).promise;
+        totalPages = pdfJsDoc.numPages;
+        currentPage = 1;
+        startCard.style.display = 'none';
+        editorWorkspace.style.display = 'block';
+        await renderCurrentPage();
+    }
+
+    async function renderCurrentPage() {
+        document.getElementById('pageIndicator').textContent = `Page ${currentPage} of ${totalPages}`;
+        const page = await pdfJsDoc.getPage(currentPage);
+        const viewport = page.getViewport({ scale: RENDER_SCALE });
+
+        const bgCanvas = document.createElement('canvas');
+        bgCanvas.width = viewport.width;
+        bgCanvas.height = viewport.height;
+        const bgCtx = bgCanvas.getContext('2d');
+        bgCtx.fillStyle = '#ffffff';
+        bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+        await page.render({ canvasContext: bgCtx, viewport: viewport }).promise;
+
+        const bgDataUrl = bgCanvas.toDataURL('image/png');
+        fabricCanvas.clear();
+        fabricCanvas.setWidth(viewport.width);
+        fabricCanvas.setHeight(viewport.height);
+
+        await new Promise(resolve => {
+            fabric.Image.fromURL(bgDataUrl, function(img) {
+                fabricCanvas.setBackgroundImage(img, () => {
+                    if (pageStates[currentPage]) {
+                        fabricCanvas.loadFromJSON(pageStates[currentPage], () => {
+                            fabricCanvas.setBackgroundImage(img, fabricCanvas.renderAll.bind(fabricCanvas));
+                            resolve();
+                        });
+                    } else {
+                        fabricCanvas.renderAll();
+                        resolve();
+                    }
+                });
+            });
+        });
+    }
+
+    function saveCurrentPageState() {
+        const json = fabricCanvas.toJSON();
+        delete json.backgroundImage;
+        pageStates[currentPage] = json;
+    }
+
+    function pushUndo() {
+        const json = fabricCanvas.toJSON();
+        delete json.backgroundImage;
+        undoStack.push(JSON.stringify(json));
+        if (undoStack.length > 20) undoStack.shift();
+    }
+
+    // Tool switching
+    const toolBtns = ['btnSelect', 'btnText', 'btnWhiteout', 'btnDraw', 'btnHighlight'];
+    function setTool(tool, btnId) {
+        activeTool = tool;
+        toolBtns.forEach(id => document.getElementById(id).classList.remove('active'));
+        if (btnId) document.getElementById(btnId).classList.add('active');
+
+        if (tool === 'draw') {
+            fabricCanvas.isDrawingMode = true;
+            fabricCanvas.freeDrawingBrush.color = colorPicker.value;
+            fabricCanvas.freeDrawingBrush.width = 2.5;
+        } else if (tool === 'highlight') {
+            fabricCanvas.isDrawingMode = true;
+            fabricCanvas.freeDrawingBrush.color = 'rgba(255, 235, 59, 0.45)';
+            fabricCanvas.freeDrawingBrush.width = 18;
+        } else {
+            fabricCanvas.isDrawingMode = false;
+        }
+    }
+
+    document.getElementById('btnSelect').addEventListener('click', () => setTool('select', 'btnSelect'));
+    document.getElementById('btnText').addEventListener('click', () => setTool('text', 'btnText'));
+    document.getElementById('btnWhiteout').addEventListener('click', () => setTool('whiteout', 'btnWhiteout'));
+    document.getElementById('btnDraw').addEventListener('click', () => setTool('draw', 'btnDraw'));
+    document.getElementById('btnHighlight').addEventListener('click', () => setTool('highlight', 'btnHighlight'));
+
+    colorPicker.addEventListener('input', () => {
+        if (activeTool === 'draw') fabricCanvas.freeDrawingBrush.color = colorPicker.value;
+        const activeObj = fabricCanvas.getActiveObject();
+        if (activeObj && activeObj.type === 'i-text') {
+            activeObj.set('fill', colorPicker.value);
+            fabricCanvas.renderAll();
+        }
+    });
+
+    fabricCanvas.on('mouse:down', function(opt) {
+        if (opt.target) return;
+        const pointer = fabricCanvas.getPointer(opt.e);
+        if (activeTool === 'text') {
+            pushUndo();
+            const txt = new fabric.IText('Type text here', {
+                left: pointer.x,
+                top: pointer.y,
+                fontFamily: 'Helvetica',
+                fontSize: parseInt(fontSizeSelect.value) || 16,
+                fill: colorPicker.value
+            });
+            fabricCanvas.add(txt);
+            fabricCanvas.setActiveObject(txt);
+            txt.enterEditing();
+            setTool('select', 'btnSelect');
+        } else if (activeTool === 'whiteout') {
+            pushUndo();
+            const rect = new fabric.Rect({
+                left: pointer.x,
+                top: pointer.y,
+                width: 140,
+                height: 26,
+                fill: '#ffffff',
+                stroke: '#e5e7eb',
+                strokeWidth: 0.5
+            });
+            fabricCanvas.add(rect);
+            fabricCanvas.setActiveObject(rect);
+            setTool('select', 'btnSelect');
+        }
+    });
+
+    // Stamps
+    document.querySelectorAll('.stamp-opt').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            pushUndo();
+            const st = el.getAttribute('data-stamp');
+            if (st === 'check' || st === 'cross') {
+                const sym = st === 'check' ? '✓' : '✗';
+                const col = st === 'check' ? '#198754' : '#dc3545';
+                const obj = new fabric.IText(sym, { left: 120, top: 120, fontSize: 28, fontFamily: 'Helvetica', fill: col });
+                fabricCanvas.add(obj);
+                fabricCanvas.setActiveObject(obj);
+            } else if (st === 'rect') {
+                const obj = new fabric.Rect({ left: 120, top: 120, width: 140, height: 80, fill: 'transparent', stroke: colorPicker.value, strokeWidth: 2 });
+                fabricCanvas.add(obj);
+                fabricCanvas.setActiveObject(obj);
+            } else if (st === 'circle') {
+                const obj = new fabric.Circle({ left: 120, top: 120, radius: 40, fill: 'transparent', stroke: colorPicker.value, strokeWidth: 2 });
+                fabricCanvas.add(obj);
+                fabricCanvas.setActiveObject(obj);
+            }
+            setTool('select', 'btnSelect');
+        });
+    });
+
+    // Insert Image
+    document.getElementById('btnImage').addEventListener('click', () => imgInsertInput.click());
+    imgInsertInput.addEventListener('change', () => {
+        if (!imgInsertInput.files.length) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            pushUndo();
+            fabric.Image.fromURL(e.target.result, function(img) {
+                img.scaleToWidth(180);
+                img.set({ left: 100, top: 100 });
+                fabricCanvas.add(img);
+                fabricCanvas.setActiveObject(img);
+            });
+        };
+        reader.readAsDataURL(imgInsertInput.files[0]);
+        imgInsertInput.value = '';
+    });
+
+    // Delete & Undo
+    document.getElementById('btnDeleteObj').addEventListener('click', () => {
+        const obj = fabricCanvas.getActiveObject();
+        if (obj) {
+            pushUndo();
+            fabricCanvas.remove(obj);
+        }
+    });
+    document.getElementById('btnUndo').addEventListener('click', () => {
+        if (!undoStack.length) return;
+        const prev = JSON.parse(undoStack.pop());
+        const bg = fabricCanvas.backgroundImage;
+        fabricCanvas.loadFromJSON(prev, () => {
+            fabricCanvas.setBackgroundImage(bg, fabricCanvas.renderAll.bind(fabricCanvas));
+        });
+    });
+
+    // Page Navigation & Add Blank Page
+    document.getElementById('btnPrevPage').addEventListener('click', async () => {
+        if (currentPage <= 1) return;
+        saveCurrentPageState();
+        currentPage--;
+        await renderCurrentPage();
+    });
+    document.getElementById('btnNextPage').addEventListener('click', async () => {
+        if (currentPage >= totalPages) return;
+        saveCurrentPageState();
+        currentPage++;
+        await renderCurrentPage();
+    });
+    document.getElementById('btnAddBlankPage').addEventListener('click', async () => {
+        saveCurrentPageState();
+        const doc = await PDFLib.PDFDocument.load(rawPdfBytes);
+        doc.addPage([595.28, 841.89]);
+        const saved = await doc.save();
+        rawPdfBytes = saved.buffer;
+        pdfJsDoc = await pdfjsLib.getDocument({ data: rawPdfBytes.slice(0) }).promise;
+        totalPages = pdfJsDoc.numPages;
+        currentPage = totalPages;
+        await renderCurrentPage();
+    });
+
+    document.getElementById('btnResetDoc').addEventListener('click', () => {
+        editorWorkspace.style.display = 'none';
+        startCard.style.display = 'block';
+    });
+
+    // Export via pdf-lib (flattens annotations onto exact PDF page dimensions cleanly)
+    document.getElementById('btnExport').addEventListener('click', async () => {
+        saveCurrentPageState();
+        const btn = document.getElementById('btnExport');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Saving PDF...';
+
+        try {
+            const doc = await PDFLib.PDFDocument.load(rawPdfBytes);
+            const pages = doc.getPages();
+
+            for (let p = 1; p <= pages.length; p++) {
+                const state = pageStates[p];
+                if (!state || !state.objects || state.objects.length === 0) continue;
+
+                const pdfPage = pages[p - 1];
+                const { width, height } = pdfPage.getSize();
+                const vp = await (await pdfJsDoc.getPage(p)).getViewport({ scale: RENDER_SCALE });
+
+                // Render transparent overlay of Fabric objects onto temporary canvas
+                const tempEl = document.createElement('canvas');
+                const tempFabric = new fabric.StaticCanvas(tempEl, { width: vp.width, height: vp.height });
+                await new Promise(res => tempFabric.loadFromJSON(state, () => { tempFabric.renderAll(); res(); }));
+
+                const overlayDataUrl = tempFabric.toDataURL({ format: 'png', multiplier: 2 });
+                const pngImg = await doc.embedPng(overlayDataUrl);
+                pdfPage.drawImage(pngImg, { x: 0, y: 0, width: width, height: height });
+                tempFabric.dispose();
+            }
+
+            const outBytes = await doc.save();
+            const blob = new Blob([outBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        } catch (err) {
+            console.error(err);
+            Swal.fire('Export Error', err.message || 'Could not export edited PDF.', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-download me-1"></i> Apply &amp; Download PDF';
+        }
+    });
+});
+</script>
+{% endblock %}

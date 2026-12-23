@@ -68,6 +68,10 @@ def metadata_scrubber():
 def compare_pdf():
     return render_template('compare_pdf.html')
 
+@pdf_bp.route('/edit-pdf', methods=['GET'])
+def edit_pdf():
+    return render_template('edit_pdf.html')
+
 @pdf_bp.route('/merge', methods=['GET'])
 def alias_merge():
     return redirect(url_for('pdf.pdf_merger'), code=301)

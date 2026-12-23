@@ -32,6 +32,7 @@ FEATURE_GROUPS = [
             {"key": "feature_pdf_crop", "label": "Crop PDF"},
             {"key": "feature_pdf_metadata", "label": "Metadata Scrubber"},
             {"key": "feature_pdf_compare", "label": "Compare PDF"},
+            {"key": "feature_pdf_edit", "label": "PDF Editor"},
             {"key": "feature_pdf_rotate_pdf", "label": "Rotate PDF"},
             {"key": "feature_pdf_remove_page", "label": "Remove Page"},
             {"key": "feature_pdf_add_blank", "label": "Add Blank Page"},
