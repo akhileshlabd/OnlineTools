@@ -39,6 +39,7 @@ FEATURE_GROUPS = [
             {"key": "feature_pdf_a11y", "label": "Accessibility Checker"},
             {"key": "feature_pdf_ai_json", "label": "PDF to AI JSON"},
             {"key": "feature_pdf_toc", "label": "TOC Builder"},
+            {"key": "feature_pdf_resume", "label": "Smart Resume PDF Builder"},
             {"key": "feature_pdf_rotate_pdf", "label": "Rotate PDF"},
             {"key": "feature_pdf_remove_page", "label": "Remove Page"},
             {"key": "feature_pdf_add_blank", "label": "Add Blank Page"},

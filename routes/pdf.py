@@ -96,6 +96,10 @@ def pdf_to_ai_json():
 def bookmark_toc():
     return render_template('bookmark_toc.html')
 
+@pdf_bp.route('/resume-builder', methods=['GET'])
+def resume_builder():
+    return render_template('resume_builder.html')
+
 @pdf_bp.route('/merge', methods=['GET'])
 def alias_merge():
     return redirect(url_for('pdf.pdf_merger'), code=301)

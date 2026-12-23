@@ -140,6 +140,11 @@
         <h3>Smart TOC Builder</h3>
         <p>Auto-detect headings and prepend a Table of Contents page.</p>
     </a>
+    <a href="{{ url_for('pdf.resume_builder') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-id-card"></i></div>
+        <h3>Smart Resume Builder</h3>
+        <p>Upload resume to auto-prefill, switch templates &amp; export PDF free.</p>
+    </a>
 
 
     {% for key, tool in pdf_tools.items() %}
