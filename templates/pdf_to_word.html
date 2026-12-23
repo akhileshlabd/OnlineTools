@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 
-{% block title %}PDF to Word Converter Free Online (.DOCX) | Client-Side - Free Qube{% endblock %}
-{% block meta_desc %}Convert PDF files to editable Microsoft Word (.docx) documents directly in your browser without uploading sensitive files to cloud servers. 100% free &amp; private.{% endblock %}
-{% block meta_keywords %}pdf to word, convert pdf to docx free, pdf to word converter no upload, editable word from pdf{% endblock %}
+{% block title %}PDF to Word Converter Free Online (.DOCX) | High-Fidelity - Free Qube{% endblock %}
+{% block meta_desc %}Convert PDF files to editable Microsoft Word (.docx) preserving fonts, sizes, colors, alignment, and embedded images—100% locally in your browser with zero uploads.{% endblock %}
+{% block meta_keywords %}pdf to word, convert pdf to docx free, high quality pdf to word, preserve formatting images pdf to word{% endblock %}
 
 {% block content %}
 <div class="tool-interface" style="max-width: 820px; margin: 0 auto;">
     <div class="text-center mb-4">
         <div class="icon-wrapper mx-auto mb-3 text-primary"><i class="fas fa-file-word fa-2x"></i></div>
         <h1 class="fw-bold text-dark h2">PDF to Word (.DOCX)</h1>
-        <p class="text-muted mb-2">Convert PDF text &amp; paragraphs into an editable Word document locally in your browser.</p>
+        <p class="text-muted mb-2">Convert PDFs into editable Word documents preserving fonts, sizes, colors, alignment &amp; images locally.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
             <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
                 <i class="fas fa-shield-alt me-1"></i> Zero Server Uploads
             </span>
-            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
-                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-magic me-1"></i> Fonts + Colors + Images Preserved
             </span>
         </div>
     </div>
@@ -34,44 +34,47 @@
     <div class="card shadow-sm border-0 mb-4" id="processCard" style="display: none;">
         <div class="card-body p-4 text-center">
             <div class="spinner-border text-primary mb-3" role="status"></div>
-            <h5 class="fw-bold" id="statusText">Extracting PDF paragraphs &amp; building .DOCX...</h5>
+            <h5 class="fw-bold" id="statusText">Analyzing PDF fonts, colors &amp; embedded images...</h5>
+            <div class="progress mt-3" style="height: 10px;">
+                <div class="progress-bar bg-primary" id="progressBar" style="width: 0%;"></div>
+            </div>
         </div>
     </div>
 
     <div class="alert alert-info border-0 shadow-sm mt-3">
-        <i class="fas fa-lock me-2"></i> <strong>Why Free Qube is Safer:</strong> Cloud PDF converters upload your contracts and resumes to remote servers. Free Qube compiles your <code>.docx</code> file 100% locally inside your browser.
+        <i class="fas fa-lock me-2"></i> <strong>Why Free Qube is Safer:</strong> Cloud PDF converters upload your contracts and resumes to remote servers. Free Qube extracts fonts, styles, and images 100% locally inside your browser.
     </div>
 </div>
 
 <article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 820px;">
-    <h2 class="h3 fw-bold mb-3">Convert PDF to Editable Word (.DOCX) Without Cloud Uploads</h2>
-    <p class="text-muted">Need to revise a contract, update an old report, or reuse copy locked inside a PDF? <strong>Free Qube PDF to Word</strong> extracts structured paragraphs and page breaks via <code>PDF.js</code> and generates a standards-compliant Microsoft Word <code>.docx</code> file directly in your browser's memory.</p>
+    <h2 class="h3 fw-bold mb-3">High-Fidelity PDF to Word (.DOCX) Conversion in Your Browser</h2>
+    <p class="text-muted">Basic PDF-to-Word tools strip out styling and drop logos or photos. <strong>Free Qube PDF to Word</strong> inspects every text run's font family, size, bold/italic weight, sampled ink color, and alignment via <code>PDF.js</code>, while isolating non-text images and charts at 2x resolution and placing them in exact page order inside a clean <code>.docx</code> document.</p>
 
     <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
     <ul class="text-muted mb-4">
-        <li><strong>Editing Legal &amp; HR Drafts:</strong> Turn finalized PDFs back into editable Word documents without retyping.</li>
-        <li><strong>Academic &amp; Business Reports:</strong> Pull multi-page text cleanly into Microsoft Word or Google Docs.</li>
+        <li><strong>Editing Branded Proposals &amp; Reports:</strong> Keep headings, colored callouts, and embedded logos intact when moving back to Word.</li>
+        <li><strong>Updating Resumes &amp; Forms:</strong> Convert existing PDF documents into editable Word files with preserved typography and spacing.</li>
     </ul>
 
     <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
     <ol class="text-muted mb-4">
         <li><strong>Select PDF:</strong> Click or drag any text-based PDF into the upload box.</li>
-        <li><strong>Local Conversion:</strong> Your browser extracts each page's text lines and compiles a clean <code>.docx</code> OpenXML package.</li>
-        <li><strong>Download .DOCX:</strong> Open the downloaded file immediately in Microsoft Word, LibreOffice, or Google Docs.</li>
+        <li><strong>Local Style &amp; Image Extraction:</strong> Your browser extracts fonts, sizes, colors, alignment, and high-DPI images page by page.</li>
+        <li><strong>Download .DOCX:</strong> Open the generated Word document in Microsoft Word, LibreOffice, or Google Docs.</li>
     </ol>
 
     <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
     <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are images, logos, and headings preserved in the Word file?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Embedded photos, logos, and visual graphics are isolated at high resolution and placed in order alongside styled headings and colored text runs.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
         <summary class="fw-bold" style="cursor:pointer;">What if my PDF is a scanned image with no selectable text?</summary>
-        <p class="mt-2 text-muted mb-0">For scanned image-only PDFs, run our local <a href="/pdf/ocr-pdf" class="text-primary fw-semibold">OCR PDF</a> tool first to extract text with WebAssembly OCR.</p>
+        <p class="mt-2 text-muted mb-0">For scanned image-only PDFs, use our local <a href="/pdf/ocr-pdf" class="text-primary fw-semibold">OCR PDF</a> tool to extract text with WebAssembly OCR.</p>
     </details>
     <details class="p-3 bg-light rounded border mb-2">
         <summary class="fw-bold" style="cursor:pointer;">Are my confidential documents uploaded to any server?</summary>
         <p class="mt-2 text-muted mb-0">Never. Everything runs 100% locally in your browser.</p>
-    </details>
-    <details class="p-3 bg-light rounded border mb-2">
-        <summary class="fw-bold" style="cursor:pointer;">Is there any daily limit or watermark?</summary>
-        <p class="mt-2 text-muted mb-0">No. Free Qube is completely free with zero limits or watermarks.</p>
     </details>
 </article>
 {% endblock %}
@@ -87,6 +90,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const fileInput = document.getElementById('fileInput');
     const uploadCard = document.getElementById('uploadCard');
     const processCard = document.getElementById('processCard');
+    const progressBar = document.getElementById('progressBar');
 
     dropZone.addEventListener('click', () => fileInput.click());
     dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-primary', 'bg-white'); });
@@ -101,6 +105,17 @@ document.addEventListener('DOMContentLoaded', function() {
         fileInput.value = '';
     });
 
+    function toHex(r, g, b) {
+        return [r, g, b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function mapFontFamily(styleObj, fontName) {
+        const fam = ((styleObj && styleObj.fontFamily) || fontName || '').toLowerCase();
+        if (fam.includes('serif') && !fam.includes('sans')) return 'Times New Roman';
+        if (fam.includes('mono') || fam.includes('courier')) return 'Courier New';
+        return 'Calibri';
+    }
+
     async function convertPdfToWord(file) {
         if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
             Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
@@ -108,44 +123,242 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         uploadCard.style.display = 'none';
         processCard.style.display = 'block';
+        progressBar.style.width = '0%';
 
         try {
             const bytes = await file.arrayBuffer();
             const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
-            const { Document, Packer, Paragraph, TextRun, PageBreak } = window.docx;
+            const { Document, Packer, Paragraph, TextRun, ImageRun, AlignmentType, PageBreak } = window.docx;
 
             const children = [];
-            for (let i = 1; i <= pdf.numPages; i++) {
-                document.getElementById('statusText').textContent = `Extracting page ${i} of ${pdf.numPages}...`;
-                const page = await pdf.getPage(i);
+            const SCALE = 2.0;
+
+            for (let pNum = 1; pNum <= pdf.numPages; pNum++) {
+                document.getElementById('statusText').textContent = `Extracting fonts, colors & images (page ${pNum} of ${pdf.numPages})...`;
+                progressBar.style.width = Math.round(((pNum - 1) / pdf.numPages) * 100) + '%';
+
+                const page = await pdf.getPage(pNum);
+                const origVp = page.getViewport({ scale: 1.0 });
+                const vp = page.getViewport({ scale: SCALE });
+
+                // Render full page at 2x scale for accurate color sampling & image isolation
+                const canvas = document.createElement('canvas');
+                canvas.width = vp.width;
+                canvas.height = vp.height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
                 const tc = await page.getTextContent();
+                const runs = [];
 
-                let lastY = null;
-                let currentLine = '';
-                const pageLines = [];
                 for (const item of tc.items) {
-                    if (lastY !== null && Math.abs(item.transform[5] - lastY) > 4) {
-                        if (currentLine.trim()) pageLines.push(currentLine.trim());
-                        currentLine = item.str;
-                    } else {
-                        currentLine += (currentLine && item.str ? ' ' : '') + item.str;
-                    }
-                    lastY = item.transform[5];
-                }
-                if (currentLine.trim()) pageLines.push(currentLine.trim());
+                    if (!item.str || !item.str.trim()) continue;
+                    const tx = pdfjsLib.Util.transform(vp.transform, item.transform);
+                    const fontSizePx = Math.max(8, Math.hypot(tx[0], tx[1]));
+                    const fontSizePt = fontSizePx / SCALE;
+                    const x = tx[4];
+                    const baselineY = tx[5];
+                    const w = Math.max(4, item.width * SCALE);
+                    const h = fontSizePx * 1.18;
+                    const top = baselineY - fontSizePx * 0.88;
 
-                for (const ln of pageLines) {
-                    children.push(new Paragraph({ children: [new TextRun(ln)], spacing: { after: 120 } }));
+                    // Sample background & text ink color
+                    const sx = Math.max(0, Math.min(canvas.width - 1, Math.round(x - 2)));
+                    const sy = Math.max(0, Math.min(canvas.height - 1, Math.round(top - 1)));
+                    const bgPx = ctx.getImageData(sx, sy, 1, 1).data;
+                    const bgHex = '#' + toHex(bgPx[0], bgPx[1], bgPx[2]);
+
+                    let inkHex = '111827';
+                    let maxDiff = -1;
+                    const bx = Math.max(0, Math.round(x));
+                    const by = Math.max(0, Math.round(top));
+                    const bw = Math.min(canvas.width - bx, Math.round(w));
+                    const bh = Math.min(canvas.height - by, Math.round(h));
+                    if (bw > 2 && bh > 2) {
+                        const sample = ctx.getImageData(bx, by, bw, bh).data;
+                        for (let i = 0; i < sample.length; i += 16) {
+                            const diff = Math.abs(sample[i] - bgPx[0]) + Math.abs(sample[i+1] - bgPx[1]) + Math.abs(sample[i+2] - bgPx[2]);
+                            if (diff > maxDiff) {
+                                maxDiff = diff;
+                                inkHex = toHex(sample[i], sample[i+1], sample[i+2]);
+                            }
+                        }
+                    }
+
+                    const st = tc.styles ? tc.styles[item.fontName] : null;
+                    const fnLower = (item.fontName || '').toLowerCase();
+                    const isBold = fnLower.includes('bold') || fnLower.includes('black') || (Math.abs(tx[0]) > 14 * SCALE);
+                    const isItalic = fnLower.includes('italic') || fnLower.includes('oblique');
+
+                    runs.push({
+                        str: item.str,
+                        x, top, baselineY, width: w, height: h,
+                        fontSizePt,
+                        fontFamily: mapFontFamily(st, item.fontName),
+                        bold: isBold,
+                        italic: isItalic,
+                        color: maxDiff > 25 ? inkHex : '111827',
+                        bgHex
+                    });
                 }
-                if (i < pdf.numPages) {
+
+                // Erase text from canvas so only images, logos, charts & graphics remain
+                for (const r of runs) {
+                    ctx.fillStyle = r.bgHex;
+                    ctx.fillRect(r.x - 2, r.top - 1.5, r.width + 4, r.height + 3);
+                }
+
+                // Group text runs into lines
+                runs.sort((a, b) => (Math.abs(a.baselineY - b.baselineY) < 6 ? a.x - b.x : a.baselineY - b.baselineY));
+                const textLines = [];
+                for (const r of runs) {
+                    const last = textLines[textLines.length - 1];
+                    if (last && Math.abs(last.baselineY - r.baselineY) < 6) {
+                        const gap = r.x - last.endX;
+                        if (gap > r.fontSizePt * SCALE * 0.25 && last.runs.length) {
+                            last.runs.push({ ...r, str: ' ' + r.str });
+                        } else {
+                            last.runs.push(r);
+                        }
+                        last.endX = Math.max(last.endX, r.x + r.width);
+                    } else {
+                        textLines.push({
+                            type: 'text',
+                            y: r.top,
+                            baselineY: r.baselineY,
+                            startX: r.x,
+                            endX: r.x + r.width,
+                            runs: [r]
+                        });
+                    }
+                }
+
+                // Scan canvas for non-white image/graphic bands
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                const rowHasInk = new Uint8Array(canvas.height);
+                for (let py = 0; py < canvas.height; py += 2) {
+                    let rowInk = 0;
+                    for (let px = 0; px < canvas.width; px += 4) {
+                        const idx = (py * canvas.width + px) * 4;
+                        if (imgData[idx] < 244 || imgData[idx+1] < 244 || imgData[idx+2] < 244) {
+                            rowInk++;
+                            if (rowInk > 3) { rowHasInk[py] = 1; rowHasInk[Math.min(canvas.height - 1, py + 1)] = 1; break; }
+                        }
+                    }
+                }
+
+                const graphicBlocks = [];
+                let bandStart = -1;
+                for (let py = 0; py < canvas.height; py++) {
+                    if (rowHasInk[py]) {
+                        if (bandStart === -1) bandStart = py;
+                    } else if (bandStart !== -1) {
+                        if (py - bandStart >= 18) {
+                            graphicBlocks.push({ top: bandStart, bottom: py });
+                        }
+                        bandStart = -1;
+                    }
+                }
+                if (bandStart !== -1 && (canvas.height - bandStart >= 18)) {
+                    graphicBlocks.push({ top: bandStart, bottom: canvas.height });
+                }
+
+                // Merge nearby vertical bands separated by < 10px
+                const mergedGraphics = [];
+                for (const gb of graphicBlocks) {
+                    const prev = mergedGraphics[mergedGraphics.length - 1];
+                    if (prev && gb.top - prev.bottom < 12) {
+                        prev.bottom = gb.bottom;
+                    } else {
+                        mergedGraphics.push({ ...gb });
+                    }
+                }
+
+                // Crop each graphic block tightly in X and prepare ImageRun items
+                const pageElements = [...textLines];
+                for (const gb of mergedGraphics) {
+                    let minX = canvas.width, maxX = 0;
+                    for (let py = gb.top; py < gb.bottom; py += 2) {
+                        for (let px = 0; px < canvas.width; px += 2) {
+                            const idx = (py * canvas.width + px) * 4;
+                            if (imgData[idx] < 244 || imgData[idx+1] < 244 || imgData[idx+2] < 244) {
+                                if (px < minX) minX = px;
+                                if (px > maxX) maxX = px;
+                            }
+                        }
+                    }
+                    if (maxX - minX < 16) continue;
+                    const cropW = Math.min(canvas.width - minX, (maxX - minX) + 4);
+                    const cropH = gb.bottom - gb.top;
+
+                    const cropCanvas = document.createElement('canvas');
+                    cropCanvas.width = cropW;
+                    cropCanvas.height = cropH;
+                    cropCanvas.getContext('2d').drawImage(canvas, minX, gb.top, cropW, cropH, 0, 0, cropW, cropH);
+                    const pngBlob = await new Promise(res => cropCanvas.toBlob(res, 'image/png'));
+                    const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+
+                    // Fit cleanly within Word page width (~580px)
+                    const dispW = Math.min(560, Math.round(cropW / SCALE));
+                    const dispH = Math.round(dispW * (cropH / cropW));
+
+                    pageElements.push({
+                        type: 'image',
+                        y: gb.top,
+                        data: pngBytes,
+                        width: dispW,
+                        height: dispH
+                    });
+                }
+
+                // Sort all paragraphs and images top-to-bottom by Y position
+                pageElements.sort((a, b) => a.y - b.y);
+
+                for (const el of pageElements) {
+                    if (el.type === 'image') {
+                        children.push(new Paragraph({
+                            children: [new ImageRun({ data: el.data, transformation: { width: el.width, height: el.height } })],
+                            spacing: { before: 80, after: 120 }
+                        }));
+                    } else {
+                        const lineCenter = (el.startX + el.endX) / 2;
+                        const pageCenter = vp.width / 2;
+                        let align = AlignmentType.LEFT;
+                        if (Math.abs(lineCenter - pageCenter) < 28 && el.startX > vp.width * 0.18) {
+                            align = AlignmentType.CENTER;
+                        } else if (el.endX > vp.width * 0.85 && el.startX > vp.width * 0.55) {
+                            align = AlignmentType.RIGHT;
+                        }
+
+                        const textRuns = el.runs.map(r => new TextRun({
+                            text: r.str,
+                            font: r.fontFamily,
+                            size: Math.round(r.fontSizePt * 2),
+                            bold: r.bold,
+                            italic: r.italic,
+                            color: r.color
+                        }));
+
+                        children.push(new Paragraph({
+                            alignment: align,
+                            children: textRuns,
+                            spacing: { after: 100 }
+                        }));
+                    }
+                }
+
+                if (pNum < pdf.numPages) {
                     children.push(new Paragraph({ children: [new PageBreak()] }));
                 }
             }
 
             if (children.length === 0) {
-                children.push(new Paragraph({ children: [new TextRun('(No selectable text found. Try our OCR PDF tool for scanned documents.)')] }));
+                children.push(new Paragraph({ children: [new TextRun('(Empty PDF)')] }));
             }
 
+            progressBar.style.width = '100%';
             const doc = new Document({ sections: [{ children }] });
             const blob = await Packer.toBlob(doc);
             const outName = file.name.replace(/\.pdf$/i, '') + '.docx';
@@ -158,7 +371,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            Swal.fire({ icon: 'success', title: 'Converted!', text: `${outName} downloaded.`, timer: 2200, showConfirmButton: false });
+            Swal.fire({ icon: 'success', title: 'Converted!', text: `${outName} downloaded with fonts & images!`, timer: 2400, showConfirmButton: false });
         } catch (err) {
             console.error(err);
             Swal.fire('Conversion Error', err.message || 'Could not convert PDF to Word.', 'error');
