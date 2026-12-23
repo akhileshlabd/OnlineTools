@@ -72,6 +72,30 @@ def compare_pdf():
 def edit_pdf():
     return render_template('edit_pdf.html')
 
+@pdf_bp.route('/pdf-to-text', methods=['GET'])
+def pdf_to_text():
+    return render_template('pdf_to_text.html')
+
+@pdf_bp.route('/html-to-pdf', methods=['GET'])
+def html_to_pdf():
+    return render_template('html_to_pdf.html')
+
+@pdf_bp.route('/flatten-pdf', methods=['GET'])
+def flatten_pdf():
+    return render_template('flatten_pdf.html')
+
+@pdf_bp.route('/accessibility-checker', methods=['GET'])
+def accessibility_checker():
+    return render_template('accessibility_checker.html')
+
+@pdf_bp.route('/pdf-to-ai-json', methods=['GET'])
+def pdf_to_ai_json():
+    return render_template('pdf_to_ai_json.html')
+
+@pdf_bp.route('/bookmark-toc', methods=['GET'])
+def bookmark_toc():
+    return render_template('bookmark_toc.html')
+
 @pdf_bp.route('/merge', methods=['GET'])
 def alias_merge():
     return redirect(url_for('pdf.pdf_merger'), code=301)

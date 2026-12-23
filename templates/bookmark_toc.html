@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Smart PDF Table of Contents (TOC) Builder Free - Free Qube{% endblock %}
+{% block meta_desc %}Automatically detect headings in any PDF and generate a clean Table of Contents page prepended to your document locally in your browser with zero uploads.{% endblock %}
+{% block meta_keywords %}pdf table of contents generator, add toc to pdf, pdf bookmark builder, auto generate pdf index free{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 860px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-danger"><i class="fas fa-sitemap fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">Smart PDF Table of Contents Builder</h1>
+        <p class="text-muted mb-2">Auto-detect headings by font size and prepend a clean Table of Contents page to your PDF locally.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1">
+                <i class="fas fa-rocket me-1"></i> 2027 Smart Document Tool
+            </span>
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-sitemap text-danger mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF File</h4>
+                <p class="text-muted mb-0">or drag and drop your multi-page PDF here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="tocCard" style="display: none;">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom">
+                <div>
+                    <h5 class="fw-bold mb-0" id="fileNameDisplay">document.pdf</h5>
+                    <small class="text-muted" id="tocStats"></small>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" id="resetBtn" class="btn btn-outline-secondary btn-sm">Change File</button>
+                    <button type="button" id="buildBtn" class="btn btn-danger btn-sm px-4 fw-bold rounded-pill">
+                        <i class="fas fa-magic me-1"></i> Prepend TOC &amp; Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <p class="small text-muted mb-2">Detected headings (uncheck or edit any entry before generating):</p>
+            <div class="list-group" id="headingsList" style="max-height: 360px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> Heading detection and TOC page compilation execute locally via <code>PDF.js</code> and <code>pdf-lib</code>.
+    </div>
+</div>
+
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 860px;">
+    <h2 class="h3 fw-bold mb-3">Automatically Build a Table of Contents for Long PDFs</h2>
+    <p class="text-muted">Merged reports, compiled ebooks, and legal binders often lack a unified Table of Contents page. <strong>Free Qube Smart TOC Builder</strong> scans font sizes across every page in your browser, identifies section headings, and prepends a formatted Table of Contents with accurate page numbers.</p>
+
+    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Merged Client Reports:</strong> Combine multiple PDFs and add a professional index page in seconds.</li>
+        <li><strong>Study Guides &amp; Manuals:</strong> Give long lecture packets an instant chapter-by-chapter roadmap.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Select PDF:</strong> Drop your multi-page PDF into the upload box.</li>
+        <li><strong>Review Detected Headings:</strong> Uncheck any unwanted lines or refine heading titles.</li>
+        <li><strong>Prepend &amp; Download:</strong> Click <em>Prepend TOC &amp; Download PDF</em> to insert the new index page at Page 1.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">How does it detect headings automatically?</summary>
+        <p class="mt-2 text-muted mb-0">It calculates the median body font size across your PDF and highlights larger lines as section headings.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are page numbers adjusted for the inserted TOC page?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Listed page numbers automatically shift by +1 to account for the newly prepended Table of Contents page.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are my documents uploaded to a server?</summary>
+        <p class="mt-2 text-muted mb-0">Never. All processing runs locally in your browser.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const tocCard = document.getElementById('tocCard');
+    const headingsList = document.getElementById('headingsList');
+
+    let rawBytes = null;
+    let fileName = 'with_toc.pdf';
+    let detected = [];
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-danger', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-danger', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-danger', 'bg-white');
+        if (e.dataTransfer.files.length) loadPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) loadPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        tocCard.style.display = 'none';
+        uploadCard.style.display = 'block';
+    });
+
+    async function loadPdf(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        rawBytes = await file.arrayBuffer();
+        fileName = file.name.replace(/\.pdf$/i, '') + '_with_toc.pdf';
+        const doc = await pdfjsLib.getDocument({ data: rawBytes.slice(0) }).promise;
+
+        let allSizes = [];
+        let candidates = [];
+
+        for (let i = 1; i <= doc.numPages; i++) {
+            const p = await doc.getPage(i);
+            const tc = await p.getTextContent();
+            for (const item of tc.items) {
+                const txt = item.str.trim();
+                if (!txt) continue;
+                const sz = Math.hypot(item.transform[0], item.transform[1]);
+                allSizes.push(sz);
+                if (txt.length >= 3 && txt.length <= 90) {
+                    candidates.push({ page: i, text: txt, size: sz });
+                }
+            }
+        }
+
+        allSizes.sort((a, b) => a - b);
+        const medianSize = allSizes[Math.floor(allSizes.length / 2)] || 11;
+        detected = candidates
+            .filter(c => c.size >= medianSize * 1.18)
+            .slice(0, 35)
+            .map((c, idx) => ({ ...c, checked: true, id: idx }));
+
+        if (detected.length === 0) {
+            for (let i = 1; i <= Math.min(doc.numPages, 25); i++) {
+                detected.push({ page: i, text: `Section — Page ${i}`, size: 14, checked: true, id: i });
+            }
+        }
+
+        document.getElementById('fileNameDisplay').textContent = file.name;
+        document.getElementById('tocStats').textContent = `${doc.numPages} pages • ${detected.length} headings detected`;
+
+        headingsList.innerHTML = '';
+        detected.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'list-group-item d-flex align-items-center gap-2';
+            row.innerHTML = `
+                <input type="checkbox" class="form-check-input mt-0" checked data-id="${item.id}">
+                <input type="text" class="form-control form-control-sm" value="${item.text.replace(/"/g, '&quot;')}" data-title-id="${item.id}">
+                <span class="badge bg-light text-dark border">Page ${item.page + 1}</span>
+            `;
+            headingsList.appendChild(row);
+        });
+
+        uploadCard.style.display = 'none';
+        tocCard.style.display = 'block';
+    }
+
+    document.getElementById('buildBtn').addEventListener('click', async () => {
+        if (!rawBytes) return;
+        const { PDFDocument, StandardFonts, rgb } = PDFLib;
+        const srcDoc = await PDFDocument.load(rawBytes);
+        const outDoc = await PDFDocument.create();
+        const font = await outDoc.embedFont(StandardFonts.Helvetica);
+        const bold = await outDoc.embedFont(StandardFonts.HelveticaBold);
+
+        const tocPage = outDoc.addPage([595.28, 841.89]);
+        tocPage.drawText('Table of Contents', { x: 50, y: 780, size: 22, font: bold, color: rgb(0.1, 0.1, 0.15) });
+        tocPage.drawLine({ start: { x: 50, y: 765 }, end: { x: 545, y: 765 }, thickness: 1.2, color: rgb(0.85, 0.2, 0.25) });
+
+        let y = 735;
+        const rows = headingsList.querySelectorAll('.list-group-item');
+        rows.forEach((row, idx) => {
+            const cb = row.querySelector('input[type="checkbox"]');
+            const inp = row.querySelector('input[type="text"]');
+            if (!cb.checked || y < 55) return;
+            const title = (inp.value || '').slice(0, 72);
+            const targetPage = detected[idx].page + 1;
+            try {
+                tocPage.drawText(title, { x: 55, y, size: 11, font, color: rgb(0.15, 0.15, 0.15) });
+                tocPage.drawText(String(targetPage), { x: 520, y, size: 11, font: bold, color: rgb(0.3, 0.3, 0.3) });
+                y -= 22;
+            } catch (e) {}
+        });
+
+        const copied = await outDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+        copied.forEach(p => outDoc.addPage(p));
+
+        const outBytes = await outDoc.save();
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
+});
+</script>
+{% endblock %}

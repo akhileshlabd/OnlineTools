@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}PDF Accessibility Checker (WCAG &amp; Screen-Reader Audit) Free - Free Qube{% endblock %}
+{% block meta_desc %}Audit any PDF for WCAG 2.2, ADA, and EU Accessibility Act readiness directly in your browser. Check text layers, document title, language metadata, bookmarks, and scan issues.{% endblock %}
+{% block meta_keywords %}pdf accessibility checker, wcag pdf audit, pdf ua checker free, screen reader pdf test{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 880px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-success"><i class="fas fa-universal-access fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">PDF Accessibility &amp; Screen-Reader Auditor</h1>
+        <p class="text-muted mb-2">Instant WCAG / ADA / EU Accessibility Act readiness audit running 100% locally in your browser.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1">
+                <i class="fas fa-rocket me-1"></i> 2027 Compliance Standard
+            </span>
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-universal-access text-success mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF to Audit</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF document here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="reportCard" style="display: none;">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+                <div>
+                    <h5 class="fw-bold mb-0" id="fileNameDisplay">document.pdf</h5>
+                    <small class="text-muted" id="metaSubDisplay"></small>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="text-center px-3 py-2 rounded bg-light border">
+                        <small class="d-block text-muted fw-bold">Readiness Score</small>
+                        <span class="fs-4 fw-bolder" id="scoreDisplay">0/100</span>
+                    </div>
+                    <button type="button" id="resetBtn" class="btn btn-outline-secondary btn-sm">Audit Another</button>
+                </div>
+            </div>
+
+            <div class="list-group list-group-flush" id="auditChecklist"></div>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> Accessibility diagnostics execute locally via <code>PDF.js</code> and <code>pdf-lib</code>. Zero documents leave your device.
+    </div>
+</div>
+
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 880px;">
+    <h2 class="h3 fw-bold mb-3">Prepare PDFs for 2027 WCAG &amp; Screen-Reader Compliance</h2>
+    <p class="text-muted">Under the EU Accessibility Act, ADA Title II updates, and global WCAG 2.2 standards, public-facing PDFs must be readable by assistive technologies like NVDA, JAWS, and VoiceOver. <strong>Free Qube PDF Accessibility Auditor</strong> inspects your PDF's structural health in seconds.</p>
+
+    <h3 class="h5 fw-bold mt-4">What Our Local Auditor Checks</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Searchable Text Layer (vs. Image-Only Scans):</strong> Flags pages that contain zero selectable text so screen readers aren't left reading blank pages.</li>
+        <li><strong>Document Title &amp; Language Tags:</strong> Verifies whether a human-readable Title and PDF Language metadata are present.</li>
+        <li><strong>Bookmark / Outline Navigation:</strong> Checks if multi-page documents include navigable bookmarks for assistive jump-links.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Upload PDF:</strong> Select any report, syllabus, or government form.</li>
+        <li><strong>Review Your Score:</strong> Inspect the 0–100 Accessibility Readiness Score and pass/fail checks.</li>
+        <li><strong>Fix Issues Fast:</strong> Use our <a href="/pdf/metadata-scrubber" class="text-primary fw-semibold">Metadata Editor</a> to add a Title or our <a href="/pdf/bookmark-toc" class="text-primary fw-semibold">TOC Builder</a> to add navigation.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Why do scanned PDFs fail screen-reader accessibility?</summary>
+        <p class="mt-2 text-muted mb-0">A scanned PDF without OCR is just a flat photograph of text. Screen readers cannot read pixels unless an embedded text layer is present.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are internal HR or compliance PDFs uploaded?</summary>
+        <p class="mt-2 text-muted mb-0">Never. All inspection runs inside your browser's memory.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Is this audit completely free?</summary>
+        <p class="mt-2 text-muted mb-0">Yes, with unlimited audits and zero sign-up required.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const reportCard = document.getElementById('reportCard');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-success', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-success', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-success', 'bg-white');
+        if (e.dataTransfer.files.length) auditPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) auditPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        reportCard.style.display = 'none';
+        uploadCard.style.display = 'block';
+    });
+
+    async function auditPdf(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        const bytes = await file.arrayBuffer();
+        const jsDoc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+        const libDoc = await PDFLib.PDFDocument.load(bytes);
+
+        const title = (libDoc.getTitle() || '').trim();
+        const meta = await jsDoc.getMetadata().catch(() => ({}));
+        const outline = await jsDoc.getOutline().catch(() => null);
+
+        let textPages = 0;
+        let emptyPages = [];
+        for (let i = 1; i <= jsDoc.numPages; i++) {
+            const p = await jsDoc.getPage(i);
+            const tc = await p.getTextContent();
+            const chars = tc.items.map(it => it.str.trim()).join('').length;
+            if (chars > 10) textPages++;
+            else emptyPages.push(i);
+        }
+
+        const hasLang = Boolean(meta?.info?.Language || libDoc.catalog.get(PDFLib.PDFName.of('Lang')));
+        const hasTags = Boolean(libDoc.catalog.get(PDFLib.PDFName.of('MarkInfo')) || libDoc.catalog.get(PDFLib.PDFName.of('StructTreeRoot')));
+        const hasOutline = Boolean(outline && outline.length > 0);
+        const allText = emptyPages.length === 0;
+
+        let score = 0;
+        if (allText) score += 35; else if (textPages > 0) score += 15;
+        if (title) score += 20;
+        if (hasLang) score += 15;
+        if (hasTags) score += 20;
+        if (hasOutline || jsDoc.numPages <= 2) score += 10;
+
+        const scoreEl = document.getElementById('scoreDisplay');
+        scoreEl.textContent = `${score}/100`;
+        scoreEl.className = `fs-4 fw-bolder ${score >= 80 ? 'text-success' : score >= 50 ? 'text-warning' : 'text-danger'}`;
+
+        document.getElementById('fileNameDisplay').textContent = file.name;
+        document.getElementById('metaSubDisplay').textContent = `${jsDoc.numPages} pages audited locally`;
+
+        const checks = [
+            {
+                ok: allText,
+                label: 'Searchable Text Layer (Screen-Reader Readable)',
+                detail: allText ? `All ${jsDoc.numPages} pages contain selectable text.` : `Pages missing text (likely scanned images): ${emptyPages.join(', ')}.`
+            },
+            {
+                ok: Boolean(title),
+                label: 'Document Title Metadata',
+                detail: title ? `Title set: "${title}"` : 'Missing PDF Title metadata. Add one using our Metadata Editor.'
+            },
+            {
+                ok: hasLang,
+                label: 'Primary Document Language Tag',
+                detail: hasLang ? 'Document language attribute detected.' : 'Missing /Lang catalog tag (recommended for screen-reader pronunciation).'
+            },
+            {
+                ok: hasTags,
+                label: 'PDF Structure Tree (Tagged PDF / PDF-UA)',
+                detail: hasTags ? 'Tagged structure tree detected.' : 'Untagged PDF. Export with "Tagged PDF" enabled in Word/InDesign for full WCAG.'
+            },
+            {
+                ok: hasOutline || jsDoc.numPages <= 2,
+                label: 'Document Bookmarks / Outline Navigation',
+                detail: hasOutline ? `${outline.length} top-level bookmarks found.` : (jsDoc.numPages <= 2 ? 'Short document (2 pages or fewer).' : 'No bookmarks found for multi-page navigation.')
+            }
+        ];
+
+        const list = document.getElementById('auditChecklist');
+        list.innerHTML = '';
+        checks.forEach(c => {
+            const item = document.createElement('div');
+            item.className = 'list-group-item py-3 d-flex align-items-start gap-3';
+            item.innerHTML = `
+                <i class="fas ${c.ok ? 'fa-check-circle text-success' : 'fa-exclamation-circle text-warning'} fa-lg mt-1"></i>
+                <div>
+                    <strong class="d-block text-dark">${c.label}</strong>
+                    <small class="text-muted">${c.detail}</small>
+                </div>
+            `;
+            list.appendChild(item);
+        });
+
+        uploadCard.style.display = 'none';
+        reportCard.style.display = 'block';
+    }
+});
+</script>
+{% endblock %}

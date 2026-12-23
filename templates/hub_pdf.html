@@ -110,6 +110,36 @@
         <h3>Visual PDF Compare</h3>
         <p>Side-by-side contract diff highlighting every pixel change in red.</p>
     </a>
+    <a href="{{ url_for('pdf.pdf_to_text') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-file-alt"></i></div>
+        <h3>PDF to Text / MD</h3>
+        <p>Extract clean Markdown or plain text from PDFs locally.</p>
+    </a>
+    <a href="{{ url_for('pdf.html_to_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-code"></i></div>
+        <h3>HTML to PDF</h3>
+        <p>Convert HTML/CSS snippets into crisp A4 or Letter PDFs.</p>
+    </a>
+    <a href="{{ url_for('pdf.flatten_pdf') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Flatten PDF</h3>
+        <p>Lock filled forms and annotations into static, uneditable pages.</p>
+    </a>
+    <a href="{{ url_for('pdf.accessibility_checker') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-universal-access"></i></div>
+        <h3>Accessibility Audit</h3>
+        <p>WCAG &amp; screen-reader readiness score with fix checklist.</p>
+    </a>
+    <a href="{{ url_for('pdf.pdf_to_ai_json') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-robot"></i></div>
+        <h3>PDF to AI JSON</h3>
+        <p>Token-aware RAG chunker for LLMs &amp; vector databases locally.</p>
+    </a>
+    <a href="{{ url_for('pdf.bookmark_toc') }}" class="tool-card">
+        <div class="icon-wrapper pdf-icon"><i class="fas fa-sitemap"></i></div>
+        <h3>Smart TOC Builder</h3>
+        <p>Auto-detect headings and prepend a Table of Contents page.</p>
+    </a>
 
 
     {% for key, tool in pdf_tools.items() %}

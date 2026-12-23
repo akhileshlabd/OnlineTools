@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}PDF to Text &amp; Markdown Converter Free Online - Free Qube{% endblock %}
+{% block meta_desc %}Extract clean plain text or formatted Markdown (.md) from any PDF file directly in your browser. Ideal for research notes, AI prompts, and content repurposing with zero uploads.{% endblock %}
+{% block meta_keywords %}pdf to text, pdf to markdown, extract text from pdf, convert pdf to txt, pdf text extractor free{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 900px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-primary"><i class="fas fa-file-alt fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">PDF to Text / Markdown</h1>
+        <p class="text-muted mb-2">Extract clean, structured text or Markdown from PDF documents locally in your browser.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill px-3 py-1">
+                <i class="fas fa-memory me-1"></i> Recommended Max: 100 MB
+            </span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-file-alt text-primary mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF File</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="resultCard" style="display: none;">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h5 class="fw-bold mb-0" id="fileNameDisplay">document.pdf</h5>
+                    <small class="text-muted" id="statsDisplay"></small>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <select id="modeSelect" class="form-select form-select-sm w-auto">
+                        <option value="md" selected>Markdown (.md)</option>
+                        <option value="txt">Plain Text (.txt)</option>
+                    </select>
+                    <button type="button" id="copyBtn" class="btn btn-outline-primary btn-sm"><i class="fas fa-copy me-1"></i> Copy</button>
+                    <button type="button" id="downloadBtn" class="btn btn-primary btn-sm px-3 fw-bold"><i class="fas fa-download me-1"></i> Download</button>
+                    <button type="button" id="resetBtn" class="btn btn-outline-secondary btn-sm">Change File</button>
+                </div>
+            </div>
+            <textarea id="outputText" class="form-control font-monospace bg-light" rows="15" readonly></textarea>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> Text extraction runs inside your browser via <code>PDF.js</code>. Zero files leave your device.
+    </div>
+</div>
+
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 900px;">
+    <h2 class="h3 fw-bold mb-3">Extract Clean Text &amp; Markdown from PDFs</h2>
+    <p class="text-muted">Copying paragraphs manually from multi-page PDFs often produces broken line wraps, missing spaces, and messy formatting. <strong>Free Qube PDF to Text / Markdown</strong> parses PDF text runs cleanly and formats them into ready-to-use Markdown or plain text.</p>
+
+    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Research &amp; Note-Taking:</strong> Import academic papers or whitepapers straight into Obsidian, Notion, or Logseq as clean Markdown.</li>
+        <li><strong>Content Repurposing:</strong> Extract copy from brochures, reports, and ebooks without retyping.</li>
+        <li><strong>Accessibility &amp; Quick Reading:</strong> Convert dense multi-column PDFs into clean, distraction-free plain text for fast skimming on mobile devices.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Select PDF:</strong> Drop your PDF document into the upload box above.</li>
+        <li><strong>Choose Output Format:</strong> Toggle between <em>Markdown (.md)</em> with page headings or <em>Plain Text (.txt)</em>.</li>
+        <li><strong>Copy or Download:</strong> Copy directly to your clipboard or download the `.md`/`.txt` file.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Does this work on searchable text PDFs?</summary>
+        <p class="mt-2 text-muted mb-0">Yes. Any PDF with embedded text from Word, Google Docs, LaTeX, or OCR extracts cleanly in milliseconds.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">What if my PDF is a scanned image with no text layer?</summary>
+        <p class="mt-2 text-muted mb-0">Scanned image-only PDFs do not contain embedded text glyphs; you can inspect whether a PDF has a text layer using our Accessibility Checker.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Are my PDFs uploaded to a server?</summary>
+        <p class="mt-2 text-muted mb-0">Never. Everything runs locally in your browser.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const resultCard = document.getElementById('resultCard');
+    const outputText = document.getElementById('outputText');
+    const modeSelect = document.getElementById('modeSelect');
+
+    let extractedPages = [];
+    let baseName = 'document';
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-primary', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-primary', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary', 'bg-white');
+        if (e.dataTransfer.files.length) loadPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) loadPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    async function loadPdf(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        const bytes = await file.arrayBuffer();
+        const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+        baseName = file.name.replace(/\.pdf$/i, '');
+        extractedPages = [];
+
+        for (let i = 1; i <= doc.numPages; i++) {
+            const page = await doc.getPage(i);
+            const tc = await page.getTextContent();
+            let lastY = null;
+            let lines = [];
+            let currentLine = '';
+            for (const item of tc.items) {
+                if (lastY !== null && Math.abs(item.transform[5] - lastY) > 4) {
+                    if (currentLine.trim()) lines.push(currentLine.trim());
+                    currentLine = item.str;
+                } else {
+                    currentLine += (currentLine && item.str ? ' ' : '') + item.str;
+                }
+                lastY = item.transform[5];
+            }
+            if (currentLine.trim()) lines.push(currentLine.trim());
+            extractedPages.push(lines.join('\n'));
+        }
+
+        document.getElementById('fileNameDisplay').textContent = file.name;
+        renderOutput();
+        uploadCard.style.display = 'none';
+        resultCard.style.display = 'block';
+    }
+
+    function renderOutput() {
+        const mode = modeSelect.value;
+        const text = extractedPages.map((txt, idx) => {
+            return mode === 'md' ? `## Page ${idx + 1}\n\n${txt}` : `--- Page ${idx + 1} ---\n${txt}`;
+        }).join('\n\n');
+        outputText.value = text;
+        const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+        document.getElementById('statsDisplay').textContent = `${extractedPages.length} pages • ${wordCount} words extracted`;
+    }
+
+    modeSelect.addEventListener('change', renderOutput);
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(outputText.value);
+        Swal.fire({ icon: 'success', title: 'Copied!', timer: 1200, showConfirmButton: false });
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+        const ext = modeSelect.value;
+        const blob = new Blob([outputText.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        resultCard.style.display = 'none';
+        uploadCard.style.display = 'block';
+    });
+});
+</script>
+{% endblock %}

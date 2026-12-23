@@ -53,12 +53,13 @@
 
     <!-- Category Filter Pills -->
     <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="pdfCategoryTabs" role="tablist">
-        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools (20)</button>
+        <button type="button" class="btn btn-danger pdf-filter-btn active" data-category="all">All Tools (26)</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="organize">Organize</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="optimize">Optimize</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="convert">Convert</button>
         <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="edit">Edit &amp; Sign</button>
-        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="security">Security &amp; Exclusives</button>
+        <button type="button" class="btn btn-outline-secondary pdf-filter-btn" data-category="security">Security</button>
+        <button type="button" class="btn btn-outline-primary pdf-filter-btn" data-category="future"><i class="fas fa-rocket me-1"></i> 2027 Exclusives</button>
     </div>
 </div>
 
@@ -294,7 +295,7 @@
     </div>
 
     <!-- Exclusive: Visual PDF Compare -->
-    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
         <a href="{{ url_for('pdf.compare_pdf') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
             <div class="d-flex justify-content-between align-items-start mb-3">
                 <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-columns"></i></div>
@@ -302,6 +303,78 @@
             </div>
             <h2 class="h5 fw-bold text-dark mb-2">Visual PDF Compare</h2>
             <p class="text-muted small mb-0">Side-by-side contract diff highlighting every pixel change in red.</p>
+        </a>
+    </div>
+
+    <!-- PDF to Text / Markdown -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.pdf_to_text') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-file-alt"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF to Text / MD</h2>
+            <p class="text-muted small mb-0">Extract clean Markdown or plain text from PDFs locally.</p>
+        </a>
+    </div>
+
+    <!-- HTML to PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="convert">
+        <a href="{{ url_for('pdf.html_to_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-code"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local Browser</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">HTML to PDF</h2>
+            <p class="text-muted small mb-0">Convert HTML/CSS code into crisp A4 or Letter PDFs with live preview.</p>
+        </a>
+    </div>
+
+    <!-- Flatten PDF -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="security">
+        <a href="{{ url_for('pdf.flatten_pdf') }}" class="pdf-tool-card p-4 shadow-xs">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-dark bg-opacity-10 text-dark"><i class="fas fa-layer-group"></i></div>
+                <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.7rem;">Local WASM</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Flatten PDF</h2>
+            <p class="text-muted small mb-0">Lock filled forms and annotations into static, uneditable pages.</p>
+        </a>
+    </div>
+
+    <!-- 2027 Future: Accessibility Checker -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
+        <a href="{{ url_for('pdf.accessibility_checker') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-success bg-opacity-10 text-success"><i class="fas fa-universal-access"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">2027 Future</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Accessibility Audit</h2>
+            <p class="text-muted small mb-0">WCAG &amp; screen-reader readiness score with instant fix checklist.</p>
+        </a>
+    </div>
+
+    <!-- 2027 Future: PDF to AI JSON -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
+        <a href="{{ url_for('pdf.pdf_to_ai_json') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-robot"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">2027 Future</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">PDF to AI JSON</h2>
+            <p class="text-muted small mb-0">Token-aware RAG chunker for LLMs &amp; vector databases locally.</p>
+        </a>
+    </div>
+
+    <!-- 2027 Future: Smart TOC Builder -->
+    <div class="col-6 col-md-4 col-lg-3 pdf-tool-item" data-category="future">
+        <a href="{{ url_for('pdf.bookmark_toc') }}" class="pdf-tool-card p-4 shadow-xs border-primary border-opacity-25">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="pdf-tool-icon bg-danger bg-opacity-10 text-danger"><i class="fas fa-sitemap"></i></div>
+                <span class="badge bg-primary text-white rounded-pill" style="font-size: 0.7rem;">2027 Future</span>
+            </div>
+            <h2 class="h5 fw-bold text-dark mb-2">Smart TOC Builder</h2>
+            <p class="text-muted small mb-0">Auto-detect headings and prepend a Table of Contents page.</p>
         </a>
     </div>
 

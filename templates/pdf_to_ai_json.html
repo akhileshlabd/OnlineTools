@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}PDF to AI-Ready JSON &amp; RAG Chunker Free Online - Free Qube{% endblock %}
+{% block meta_desc %}Convert PDF documents into clean, token-aware overlapping JSON or JSONL chunks for ChatGPT, Claude, Gemini, and RAG vector databases—100% locally in your browser.{% endblock %}
+{% block meta_keywords %}pdf to json, pdf rag chunker, pdf for ai agents, convert pdf to jsonl, llm pdf chunking free{% endblock %}
+
+{% block content %}
+<div class="tool-interface" style="max-width: 920px; margin: 0 auto;">
+    <div class="text-center mb-4">
+        <div class="icon-wrapper mx-auto mb-3 text-primary"><i class="fas fa-robot fa-2x"></i></div>
+        <h1 class="fw-bold text-dark h2">PDF to AI-Ready JSON (RAG Chunker)</h1>
+        <p class="text-muted mb-2">Turn private PDFs into structured, overlapping JSON/JSONL chunks for LLMs &amp; vector databases locally.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-1">
+                <i class="fas fa-rocket me-1"></i> 2027 AI Workflow Tool
+            </span>
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-1">
+                <i class="fas fa-microchip me-1"></i> Local WASM Processing
+            </span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="uploadCard">
+        <div class="card-body p-4 p-md-5 text-center">
+            <div id="dropZone" class="border border-2 border-dashed rounded bg-light p-5" style="cursor: pointer; border-color: #dee2e6 !important;">
+                <i class="fas fa-robot text-primary mb-3" style="font-size: 3rem;"></i>
+                <h4 class="fw-bold">Select PDF to Chunk for AI</h4>
+                <p class="text-muted mb-0">or drag and drop your PDF here</p>
+                <input type="file" id="fileInput" accept="application/pdf" class="d-none">
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4" id="resultCard" style="display: none;">
+        <div class="card-body p-4">
+            <div class="row g-3 align-items-end mb-3 pb-3 border-bottom">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold small">Chunk Size (chars)</label>
+                    <input type="number" id="chunkSize" class="form-control form-control-sm" value="1000" min="200" max="6000">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold small">Overlap (chars)</label>
+                    <input type="number" id="chunkOverlap" class="form-control form-control-sm" value="150" min="0" max="1000">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold small">Export Format</label>
+                    <select id="formatSelect" class="form-select form-select-sm">
+                        <option value="json" selected>JSON Array (.json)</option>
+                        <option value="jsonl">JSON Lines (.jsonl)</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="button" id="rechunkBtn" class="btn btn-outline-primary btn-sm w-100 fw-bold">Re-chunk</button>
+                    <button type="button" id="downloadBtn" class="btn btn-primary btn-sm w-100 fw-bold">Download</button>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <small class="text-muted fw-bold" id="chunkStats"></small>
+                <button type="button" id="copyBtn" class="btn btn-link btn-sm p-0 text-decoration-none"><i class="fas fa-copy me-1"></i> Copy JSON</button>
+            </div>
+            <textarea id="jsonOutput" class="form-control font-monospace bg-light" rows="14" readonly></textarea>
+        </div>
+    </div>
+
+    <div class="alert alert-info border-0 shadow-sm mt-3">
+        <i class="fas fa-shield-alt me-2"></i> <strong>100% Client-Side Privacy:</strong> Your internal PDFs are chunked locally in your browser—never sent to third-party LLM servers during preprocessing.
+    </div>
+</div>
+
+<article class="container bg-white p-4 p-md-5 rounded shadow-sm mt-5 mb-4 text-start" style="max-width: 920px;">
+    <h2 class="h3 fw-bold mb-3">Prepare Private PDFs for AI Agents &amp; Vector Databases</h2>
+    <p class="text-muted">Building Retrieval-Augmented Generation (RAG) pipelines or feeding long manuals into AI assistants requires splitting PDFs into clean, overlapping chunks with page citations. <strong>Free Qube PDF to AI JSON</strong> generates vector-DB-ready JSON and JSONL locally in your browser.</p>
+
+    <h3 class="h5 fw-bold mt-4">Practical Real-World Uses</h3>
+    <ul class="text-muted mb-4">
+        <li><strong>Vector Database Ingestion:</strong> Export structured chunks with <code>chunk_id</code>, <code>page</code>, <code>char_count</code>, and <code>text</code> for Pinecone, pgvector, Chroma, or Qdrant.</li>
+        <li><strong>AI Prompt Preparation:</strong> Slice 100-page PDFs into clean context blocks without paying for cloud parsing APIs.</li>
+    </ul>
+
+    <h3 class="h5 fw-bold mt-4">Step-by-Step Guide</h3>
+    <ol class="text-muted mb-4">
+        <li><strong>Upload PDF:</strong> Drop your technical manual, policy handbook, or paper into the dropzone.</li>
+        <li><strong>Tune Chunk Size &amp; Overlap:</strong> Set target character size (e.g., 1000 chars) and overlap (e.g., 150 chars) so context isn't cut mid-sentence.</li>
+        <li><strong>Copy or Download:</strong> Export as `.json` or `.jsonl` immediately.</li>
+    </ol>
+
+    <h3 class="h5 fw-bold mt-4">Frequently Asked Questions</h3>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Why use overlapping chunks for RAG?</summary>
+        <p class="mt-2 text-muted mb-0">Overlap preserves sentences that cross chunk boundaries so semantic search embeddings don't lose context.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">Does Free Qube send my PDFs to OpenAI or external servers?</summary>
+        <p class="mt-2 text-muted mb-0">Never. Text extraction and JSON chunking happen 100% locally in your browser.</p>
+    </details>
+    <details class="p-3 bg-light rounded border mb-2">
+        <summary class="fw-bold" style="cursor:pointer;">What metadata is included in each chunk?</summary>
+        <p class="mt-2 text-muted mb-0">Each chunk includes <code>chunk_id</code>, <code>source_file</code>, <code>page</code>, <code>char_count</code>, and <code>text</code>.</p>
+    </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadCard = document.getElementById('uploadCard');
+    const resultCard = document.getElementById('resultCard');
+    const jsonOutput = document.getElementById('jsonOutput');
+
+    let pagesText = [];
+    let sourceName = 'document.pdf';
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-primary', 'bg-white'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-primary', 'bg-white'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary', 'bg-white');
+        if (e.dataTransfer.files.length) loadPdf(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) loadPdf(fileInput.files[0]);
+        fileInput.value = '';
+    });
+
+    async function loadPdf(file) {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+            Swal.fire('Invalid File', 'Please select a valid PDF file.', 'warning');
+            return;
+        }
+        sourceName = file.name;
+        const bytes = await file.arrayBuffer();
+        const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+        pagesText = [];
+
+        for (let i = 1; i <= doc.numPages; i++) {
+            const p = await doc.getPage(i);
+            const tc = await p.getTextContent();
+            const txt = tc.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+            pagesText.push({ page: i, text: txt });
+        }
+
+        buildChunks();
+        uploadCard.style.display = 'none';
+        resultCard.style.display = 'block';
+    }
+
+    function buildChunks() {
+        const size = Math.max(200, parseInt(document.getElementById('chunkSize').value) || 1000);
+        const overlap = Math.min(size - 50, Math.max(0, parseInt(document.getElementById('chunkOverlap').value) || 150));
+        const fmt = document.getElementById('formatSelect').value;
+
+        const chunks = [];
+        let cid = 1;
+        for (const p of pagesText) {
+            if (!p.text) continue;
+            let start = 0;
+            while (start < p.text.length) {
+                const slice = p.text.slice(start, start + size).trim();
+                if (slice) {
+                    chunks.push({
+                        chunk_id: `chunk_${cid++}`,
+                        source_file: sourceName,
+                        page: p.page,
+                        char_count: slice.length,
+                        text: slice
+                    });
+                }
+                if (start + size >= p.text.length) break;
+                start += (size - overlap);
+            }
+        }
+
+        jsonOutput.value = fmt === 'jsonl'
+            ? chunks.map(c => JSON.stringify(c)).join('\n')
+            : JSON.stringify(chunks, null, 2);
+
+        document.getElementById('chunkStats').textContent = `Generated ${chunks.length} AI-ready chunks across ${pagesText.length} pages`;
+    }
+
+    document.getElementById('rechunkBtn').addEventListener('click', buildChunks);
+    document.getElementById('formatSelect').addEventListener('change', buildChunks);
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(jsonOutput.value);
+        Swal.fire({ icon: 'success', title: 'Copied!', timer: 1200, showConfirmButton: false });
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+        const ext = document.getElementById('formatSelect').value;
+        const blob = new Blob([jsonOutput.value], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = sourceName.replace(/\.pdf$/i, '') + `_chunks.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
+});
+</script>
+{% endblock %}
