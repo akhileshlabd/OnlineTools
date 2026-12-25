@@ -22,7 +22,7 @@ def index():
     else:
         page = 1
 
-    per_page = 6
+    per_page = 12
     
     conn = get_db_connection()
     c = conn.cursor()

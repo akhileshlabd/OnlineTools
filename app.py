@@ -25,6 +25,14 @@ SUPPORTED_LANGUAGES = {'en': 'English'}
 
 @app.before_request
 def handle_language_and_redirects():
+    # Consolidate apex domain (freeqube.com) to canonical www.freeqube.com
+    host = request.host.split(':')[0].lower()
+    if host == 'freeqube.com':
+        target = f"https://www.freeqube.com{request.path}"
+        if request.query_string:
+            target += f"?{request.query_string.decode('utf-8', errors='ignore')}"
+        return redirect(target, code=301)
+
     # If any query parameter lang= is requested, redirect 301 to the clean canonical path
     if request.args.get('lang'):
         return redirect(request.path, code=301)
