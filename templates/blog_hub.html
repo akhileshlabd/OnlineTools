@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}Free Qube Blog - Technology News & Privacy Guides{% endblock %}
+{% block title %}Free Qube Blog - PDF Guides &amp; Privacy Tutorials{% endblock %}
 
-{% block meta_desc %}Read the Free Qube blog for tech insights, data privacy guides, and tutorials on free online productivity tools.{% endblock %}
+{% block meta_desc %}Read the Free Qube blog for practical PDF tutorials, formatting best practices, compression guides, and client-side document privacy articles.{% endblock %}
 
 
 {% block head %}
@@ -25,7 +25,7 @@
 {% block content %}
 <div class="blog-hub">
     <h1 class="page-title">Free Qube Blog</h1>
-    <p class="page-subtitle">The latest news, updates, and tech insights.</p>
+    <p class="page-subtitle">Practical tutorials on PDF editing, compression, conversion, and local browser privacy.</p>
     
     {% for blog in blogs %}
     <a href="/blog/{{ blog.slug }}" class="blog-card">

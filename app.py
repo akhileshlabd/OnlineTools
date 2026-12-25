@@ -1,4 +1,5 @@
 from flask import Flask, render_template, send_from_directory, request, g, make_response, redirect, url_for
+from werkzeug.middleware.proxy_fix import ProxyFix
 import json
 import os
 
@@ -7,6 +8,7 @@ from routes.admin import admin_bp
 from routes.blogs import blogs_bp
 
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "default-secret-key-for-admin-otp")
 
 # Global configs & Best Practices
@@ -147,7 +149,7 @@ def home():
     from routes.blogs import get_db_connection
     conn = get_db_connection()
     c = conn.cursor()
-    c.execute("SELECT id, title, slug, created_at, image_path FROM blogs WHERE is_hidden = 0 ORDER BY created_at DESC LIMIT 3")
+    c.execute("SELECT id, title, slug, content, created_at, image_path FROM blogs WHERE is_hidden = 0 ORDER BY created_at DESC LIMIT 3")
     latest_blogs = c.fetchall()
     conn.close()
 

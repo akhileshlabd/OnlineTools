@@ -1,10 +1,10 @@
-const CACHE_NAME = 'freeqube-cache-v3';
+const CACHE_NAME = 'freeqube-cache-v4';
 const urlsToCache = [
   '/',
   '/static/style.css',
   '/static/logo2.png',
   '/static/favicon.jpg',
-  'https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css',
+  'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css'
 ];
 

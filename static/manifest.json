@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0d6efd",
-  "description": "A comprehensive suite of free, secure online PDF, image, and developer tools.",
+  "description": "Free, privacy-first browser-based PDF tools to edit, merge, split, compress, convert, and protect PDFs locally.",
   "icons": [
     {
       "src": "/static/logo2.png",

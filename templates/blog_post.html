@@ -8,8 +8,8 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "{{ blog.title }}",
-  "description": "{{ blog.content | striptags | truncate(155) }}",
+  "headline": {{ blog.title | tojson }},
+  "description": {{ (blog.content | striptags | truncate(155)) | tojson }},
   {% if blog.image_path %}
   "image": "{{ url_for('static', filename=blog.image_path.replace('/static/', ''), _external=True) if not blog.image_path.startswith('http') else blog.image_path }}",
   {% endif %}
@@ -58,7 +58,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "{{ blog.title }}",
+      "name": {{ blog.title | tojson }},
       "item": "{{ request.base_url }}"
     }
   ]
@@ -201,10 +201,11 @@
         </div>
     </div>
     {% else %}
-    <div class="comments-section text-center">
-        <p style="color: #64748b; font-size: 1.05rem; font-weight: 600; padding: 30px; background: #f8fafc; border-radius: 12px;">
-            Comments are disabled for this post.
-        </p>
+    <div class="comments-section">
+        <div class="p-4 rounded-4 border bg-light text-center">
+            <h3 class="h5 fw-bold text-dark mb-2">Questions or Corrections for This Guide?</h3>
+            <p class="text-muted mb-0">To keep every tutorial clean and spam-free, reader feedback is reviewed directly by our editorial team. Email <a href="mailto:support@freeqube.com" class="fw-semibold">support@freeqube.com</a> or visit our <a href="/contact" class="fw-semibold">Contact Page</a>.</p>
+        </div>
     </div>
     {% endif %}
 

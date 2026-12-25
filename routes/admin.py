@@ -7,8 +7,8 @@ from flask import Blueprint, render_template, request, jsonify, redirect, url_fo
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
-ADMIN_USER = "dhwaniakhilesh@gmail.com"
-ADMIN_PASS = "itsformyfamily"
+ADMIN_USER = os.environ.get("ADMIN_USER", "dhwaniakhilesh@gmail.com")
+ADMIN_PASS = os.environ.get("ADMIN_PASS", "itsformyfamily")
 
 
 FEATURE_GROUPS = [
