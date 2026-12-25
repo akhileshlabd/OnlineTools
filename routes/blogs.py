@@ -1,3 +1,4 @@
+import re
 import sqlite3
 from flask import Blueprint, render_template, request, redirect, url_for, abort
 
@@ -115,5 +116,9 @@ def view_blog(slug):
     related_blogs = c.fetchall()
     
     conn.close()
-    
-    return render_template('blog_post.html', blog=blog, comments=comments, comments_allowed=comments_allowed, related_blogs=related_blogs)
+
+    plain_text = re.sub(r'<[^>]+>', ' ', blog['content'] or '')
+    word_count = len(plain_text.split())
+    read_time = max(1, round(word_count / 210))
+
+    return render_template('blog_post.html', blog=blog, comments=comments, comments_allowed=comments_allowed, related_blogs=related_blogs, read_time=read_time)

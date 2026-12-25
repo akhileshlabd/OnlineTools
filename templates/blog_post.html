@@ -129,7 +129,7 @@
             </div>
             <div class="text-muted small ms-auto d-flex align-items-center gap-3">
                 <span><i class="far fa-calendar-alt me-1"></i> {{ blog.created_at.split(' ')[0] if blog.created_at else '2026' }}</span>
-                <span><i class="far fa-clock me-1"></i> 5 min read</span>
+                <span><i class="far fa-clock me-1"></i> {{ read_time | default(5) }} min read</span>
                 <span class="badge bg-light text-primary border">Technical Guide</span>
             </div>
         </div>
