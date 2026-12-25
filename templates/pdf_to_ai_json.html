@@ -98,6 +98,10 @@
         <summary class="fw-bold" style="cursor:pointer;">What metadata is included in each chunk?</summary>
         <p class="mt-2 text-muted mb-0">Each chunk includes <code>chunk_id</code>, <code>source_file</code>, <code>page</code>, <code>char_count</code>, and <code>text</code>.</p>
     </details>
+
+    <h3 class="h5 fw-bold mt-4">Preparing Clean RAG Chunks Locally</h3>
+    <p class="text-muted">Developers building Retrieval-Augmented Generation (RAG) pipelines, semantic search indexes, or LLM evaluation datasets need predictable JSON chunks with page numbers, character counts, and clean whitespace—without sending proprietary company PDFs to third-party parsing APIs. Free Qube&#39;s AI JSON Chunker parses your PDF locally with <code>PDF.js</code> and outputs structured, ready-to-embed JSON segments.</p>
+    <p class="text-muted mb-0">You control chunk size and overlap directly in the browser, making it effortless to prepare internal SOPs, legal clauses, or product manuals for vector databases privately.</p>
 </article>
 {% endblock %}
 

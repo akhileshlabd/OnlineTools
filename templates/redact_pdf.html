@@ -85,6 +85,10 @@
         <summary class="fw-bold" style="cursor:pointer;">Can I undo a redaction box if I draw in the wrong spot?</summary>
         <p class="mt-2 text-muted mb-0">Yes. Click <em>Undo Box</em> or <em>Clear Page</em> before exporting.</p>
     </details>
+
+    <h3 class="h5 fw-bold mt-4">True Pixel Redaction vs. Drawing Black Boxes</h3>
+    <p class="text-muted">A common security mistake is covering sensitive text with a black rectangle in a basic PDF viewer—leaving the underlying text selectable and searchable in the PDF stream. Free Qube&#39;s Redact PDF tool is designed for permanent removal: once you mark out Social Security numbers, bank account details, medical record IDs, or confidential contract clauses, the redacted regions are flattened and burned into the page so hidden text cannot be copied or extracted.</p>
+    <p class="text-muted mb-0">Everything runs strictly inside your browser&#39;s sandbox memory. For maximum hygiene before legal discovery or public release, pair redaction with our <a href="/pdf/metadata-scrubber" class="text-primary fw-semibold">Metadata Scrubber</a>.</p>
 </article>
 {% endblock %}
 

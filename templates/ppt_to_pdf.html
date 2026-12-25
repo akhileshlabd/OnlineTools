@@ -74,6 +74,10 @@
         <summary class="fw-bold" style="cursor:pointer;">Does Free Qube add any watermarks?</summary>
         <p class="mt-2 text-muted mb-0">No. Exported PDFs are completely clean.</p>
     </details>
+
+    <h3 class="h5 fw-bold mt-4">Practical Use Cases &amp; Technical Conversion Notes</h3>
+    <p class="text-muted">Converting PowerPoint (<code>.pptx</code>) decks to PDF locally is ideal before emailing client pitch decks, uploading lecture slides to university portals, or archiving quarterly board presentations so slide text never shifts across devices. Free Qube unpacks the OpenXML slide archive directly inside your browser via <code>JSZip</code>, extracts each slide&#39;s headings and bullet paragraphs in order, and renders clean 16:9 widescreen PDF pages with <code>jsPDF</code>.</p>
+    <p class="text-muted mb-0">Because conversion happens entirely in browser memory, confidential sales forecasts and internal roadmaps stay private. For legacy binary <code>.ppt</code> files, save them as <code>.pptx</code> in PowerPoint, LibreOffice, or Google Slides first.</p>
 </article>
 {% endblock %}
 

@@ -98,6 +98,10 @@
         <summary class="fw-bold" style="cursor:pointer;">Can I extract non-consecutive page ranges?</summary>
         <p class="mt-2 text-muted">Yes, you can extract exact ranges or single key pages by defining target intervals, and re-run extraction as needed with zero limits.</p>
     </details>
+
+    <h3 class="h5 fw-bold mt-4">Practical Use Cases &amp; Technical Specifications</h3>
+    <p class="text-muted">Splitting large PDFs locally is ideal when you need to separate a single signed contract from a 100-page legal bundle, extract individual monthly invoices from a combined accounting packet, or isolate specific study chapters before sharing with classmates. Because <code>pdf-lib</code> copies the original page object trees directly inside your browser's memory, vector fonts, clickable hyperlinks, and embedded form fields remain intact without rasterization.</p>
+    <p class="text-muted mb-0">For best performance on mobile or older laptops, split documents under 150 MB at a time and verify that you enter valid 1-based page numbers within the document's total page count.</p>
 </div>
 
 <div class="ad-slot-container ad-slot-responsive my-4"></div>

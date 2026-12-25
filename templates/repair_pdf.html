@@ -74,6 +74,10 @@
         <summary class="fw-bold" style="cursor:pointer;">Is this repair tool completely free?</summary>
         <p class="mt-2 text-muted mb-0">Yes, with zero watermarks or fees.</p>
     </details>
+
+    <h3 class="h5 fw-bold mt-4">How Two-Stage PDF Recovery Works</h3>
+    <p class="text-muted">Corrupted PDFs often fail to open when an email attachment truncates mid-transfer or an older generator writes broken cross-reference (<code>XRef</code>) offsets. Free Qube&#39;s Repair PDF tool uses a two-stage client-side pipeline: first, it attempts lossless structural rebuilding via <code>pdf-lib</code> to reconstruct the page tree and preserve selectable vector text; if the header or object table is too damaged, Stage 2 falls back to <code>PDF.js</code> page-by-page visual recovery.</p>
+    <p class="text-muted mb-0">This makes it easy to rescue unreadable tax forms, invoices, or scanned contracts locally without uploading broken sensitive files to third-party repair servers.</p>
 </article>
 {% endblock %}
 

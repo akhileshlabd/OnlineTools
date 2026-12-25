@@ -147,6 +147,9 @@
         </details>
     </div>
 
+    <h3 class="h5 fw-bold mt-4">Common Use Cases &amp; Browser Engine Notes</h3>
+    <p class="text-muted">Fixing upside-down or sideways pages is one of the most common tasks when dealing with scanned receipts, architectural drawings, or mixed portrait-and-landscape reports. Instead of re-exporting from your scanner or desktop software, Free Qube's Rotate PDF updates each page dictionary's orientation metadata (<code>90°</code>, <code>180°</code>, or <code>270°</code>) directly in RAM. You can preview the live page orientation before saving, ensuring every page reads naturally on both desktop viewers and mobile screens. For multi-page documents where only a few pages are sideways, combine this workflow with <a href="/pdf/organize-pdf" class="text-danger fw-semibold">Organize PDF</a> to reorder and rotate individual sheets cleanly.</p>
+
     {% elif tool.id == 'remove_page' %}
     <h2 class="fw-bold mb-3">Remove Unwanted Pages from Any PDF</h2>
     <p class="text-muted">Clean up bloated PDFs by deleting blank separator sheets, outdated cover pages, or confidential appendices locally in your browser before sharing.</p>
@@ -179,6 +182,9 @@
             <p class="mt-2 text-muted mb-0">Encrypted PDFs prevent structural edits unless unlocked in your authorized PDF reader first.</p>
         </details>
     </div>
+
+    <h3 class="h5 fw-bold mt-4">Common Use Cases &amp; Browser Engine Notes</h3>
+    <p class="text-muted">Removing unwanted pages locally is essential when preparing client-ready proposals, stripping internal cover sheets from exported accounting statements, or deleting accidental blank pages created by duplex document feeders. Using <code>pdf-lib</code> inside your browser sandbox, Free Qube rebuilds the page tree cleanly without altering the remaining pages' embedded fonts, annotations, or interactive form fields. Always double-check the 1-based page index in your PDF viewer before processing, and if you need to remove multiple non-consecutive pages or rearrange chapters at once, try our visual <a href="/pdf/organize-pdf" class="text-danger fw-semibold">Organize PDF</a> workspace.</p>
 
     {% elif tool.id == 'add_blank' %}
     <h2 class="fw-bold mb-3">Add a Blank Page to Your PDF Document</h2>
@@ -213,6 +219,9 @@
         </details>
     </div>
 
+    <h3 class="h5 fw-bold mt-4">Common Use Cases &amp; Browser Engine Notes</h3>
+    <p class="text-muted">Appending a blank page to a PDF is a fast fix for print shops, legal teams, and students preparing bound reports or double-sided handouts. When a document has an odd number of pages, adding a spacer sheet prevents the back cover or the first page of a merged appendix from printing on the reverse side of the final text page. It is also handy when you need a dedicated blank sheet at the end for wet-ink signatures, notary stamps, or reviewer notes. Because the new page is created as a lightweight vector object in browser RAM, your file size stays virtually unchanged.</p>
+
     {% else %}
     <h2 class="fw-bold mb-3">Stamp Custom Text Watermarks on PDF Pages</h2>
     <p class="text-muted">Protect draft proposals, mark internal invoices as <strong>PAID</strong>, or label confidential contracts directly in your browser using client-side vector text stamping.</p>
@@ -245,6 +254,9 @@
             <p class="mt-2 text-muted mb-0">Never. Only the exact watermark text you type is applied to your PDF.</p>
         </details>
     </div>
+
+    <h3 class="h5 fw-bold mt-4">Common Use Cases &amp; Browser Engine Notes</h3>
+    <p class="text-muted">Adding a clear text watermark helps teams prevent confusion between draft and final versions of contracts, label sample portfolios before client sign-off, and deter unauthorized redistribution of proprietary manuals or invoices. Free Qube stamps your custom text as crisp vector typography across every page in your browser's memory, so zooming in never looks pixelated and underlying text remains selectable. For sensitive documents, consider pairing your watermark with <a href="/pdf/flatten-pdf" class="text-danger fw-semibold">Flatten PDF</a> or <a href="/pdf/lock-pdf" class="text-primary fw-semibold">Lock PDF</a> before emailing, ensuring recipients cannot easily alter the document.</p>
     {% endif %}
 
     <div class="border-top pt-3 mt-4 text-muted small">

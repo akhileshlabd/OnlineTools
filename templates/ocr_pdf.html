@@ -90,6 +90,10 @@
         <summary class="fw-bold" style="cursor:pointer;">Is there a page limit?</summary>
         <p class="mt-2 text-muted mb-0">There is no server quota; for very large 50+ page scans, splitting into smaller ranges first keeps browser memory fast.</p>
     </details>
+
+    <h3 class="h5 fw-bold mt-4">How Local WebAssembly OCR Unlocks Scanned PDFs</h3>
+    <p class="text-muted">Scanned contracts, photographed book pages, and faxed forms store text strictly as flat pixels, making Ctrl+F search and copy-paste impossible. Free Qube runs the open-source <code>Tesseract.js</code> WebAssembly OCR engine directly inside your browser to recognize printed characters page by page and output selectable, searchable text.</p>
+    <p class="text-muted mb-0">Because OCR executes locally on your CPU, sensitive medical records, bank statements, and legal scans stay on your device. For best accuracy, use clear 200–300 DPI scans with upright text.</p>
 </article>
 {% endblock %}
 
